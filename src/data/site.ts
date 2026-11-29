@@ -18,6 +18,23 @@ export const siteConfig = {
     "Développeur freelance en Île-de-France. Je conçois et développe sites web, boutiques e-commerce et applications sur mesure. Découvrez mes réalisations.",
 } as const;
 
+/**
+ * The availability line of the hero and of the contact page. Set `enabled`
+ * to false to remove it from both.
+ */
+export const availability = {
+  enabled: true,
+  text: {
+    fr: "Disponible pour une mission freelance à partir de janvier 2027",
+    en: "Available for a freelance engagement from January 2027",
+  },
+  linkLabel: {
+    fr: "Voir mon profil Malt",
+    en: "View my Malt profile",
+  },
+  href: siteConfig.malt,
+} as const;
+
 export const externalLinks = [
   { label: "LinkedIn", href: siteConfig.linkedin },
   { label: "Malt", href: siteConfig.malt },
