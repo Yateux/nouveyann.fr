@@ -48,7 +48,7 @@ export function GET() {
     "## Parcours",
     "",
     ...jobs.map(
-      (j) => `- ${j.period} : ${j.role}, ${j.company}. ${j.description}`,
+      (j) => `- ${j.period} : ${j.role}${j.team ? ` — ${j.team}` : ""}, ${j.company}. ${j.description}`,
     ),
     "",
     "## Contact",
