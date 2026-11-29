@@ -9,12 +9,12 @@ export type Job = {
 
 export const jobs: Job[] = [
   {
-    period: "sept. 2023 → aujourd’hui",
-    role: "Développeur fullstack React / Next.js",
+    period: "févr. 2023 → aujourd’hui",
+    role: "Développeur React / Next.js Senior",
     team: "Équipe plateforme IA",
     company: "BNP Paribas Personal Finance",
     description:
-      "Les interfaces d’une plateforme MLOps interne utilisée par les data scientists : déploiement de LLM en libre-service, VS Code intégré au navigateur, vues graphe des pipelines et logs en temps réel. Et le portail de documentation en Next.js et Strapi v5, versionné et cherchable sous Meilisearch, avec formulaires et génération de code.",
+      "Les interfaces de la plateforme MLOps interne utilisée par les data scientists : déploiement et gestion de LLM en libre-service, VS Code intégré au navigateur, pipelines visualisés en graphe, logs en temps réel. Et la plateforme de documentation en Next.js et Strapi : modules Strapi sur mesure, plusieurs versions en parallèle, recherche avec Meilisearch.",
   },
   {
     period: "sept. 2022 → déc. 2022",
