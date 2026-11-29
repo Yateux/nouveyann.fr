@@ -4,7 +4,11 @@ export type Service = {
   short?: string;
   description: string;
   exampleSlug?: string;
+  /** The animation of a service with no project to show. */
+  visual?: ServiceVisualKind;
 };
+
+export type ServiceVisualKind = "extract" | "takeover" | "redesign" | "upkeep";
 
 export const services: Service[] = [
   {
@@ -26,6 +30,19 @@ export const services: Service[] = [
     exampleSlug: "wooskill",
   },
   {
+    title: "Intégration IA",
+    description:
+      "Un LLM branché dans vos outils : extraction, assistants, automatisation.",
+    visual: "extract",
+  },
+  {
+    title: "Reprise d’app faite avec l’IA",
+    short: "Reprise d’app IA",
+    description:
+      "Votre app faite avec l’IA, auditée et rendue fiable en production.",
+    visual: "takeover",
+  },
+  {
     title: "Applications mobiles",
     short: "Apps mobiles",
     description:
@@ -36,11 +53,13 @@ export const services: Service[] = [
     title: "Refonte",
     description:
       "Moderniser un site existant : son image, sa vitesse, son expérience.",
+    visual: "redesign",
   },
   {
     title: "Maintenance",
     description:
       "Mises à jour, correctifs et évolutions une fois le site en ligne.",
+    visual: "upkeep",
   },
 ];
 

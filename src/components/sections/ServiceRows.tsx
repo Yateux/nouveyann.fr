@@ -158,7 +158,7 @@ export function ServiceRows({
                 ))}
               </ul>
             ) : (
-              <ServiceVisual order={loop ?? 0} locale={locale} />
+              <ServiceVisual kind={service.visual} locale={locale} />
             )}
           </Arm>
         );

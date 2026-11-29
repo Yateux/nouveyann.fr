@@ -41,7 +41,7 @@ export default async function ExpertisePage({
 
   return (
     <>
-      {/* The six services, named once before they are shown: the list below
+      {/* The services, named once before they are shown: the list below
           then reads as the answer to its own title. */}
       <PageHeader title={t.expertise.title} lead={t.expertise.lead}>
         <nav

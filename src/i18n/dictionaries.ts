@@ -51,6 +51,8 @@ export type Dictionary = {
     technologies: string;
     redesign: { before: string; after: string };
     maintenance: [string, string, string];
+    extract: [string, string, string];
+    takeover: { before: string; after: string };
   };
   projects: {
     metaTitle: string;
@@ -214,6 +216,8 @@ const fr: Dictionary = {
     technologies: "Technologies",
     redesign: { before: "Avant", after: "Après" },
     maintenance: ["Mises à jour", "Correctifs", "Évolutions"],
+    extract: ["Nom", "Date", "Lieu"],
+    takeover: { before: "Prototype", after: "Production" },
   },
   projects: {
     metaTitle: "Projets",
@@ -399,6 +403,8 @@ const en: Dictionary = {
     technologies: "Stack",
     redesign: { before: "Before", after: "After" },
     maintenance: ["Updates", "Fixes", "New features"],
+    extract: ["Name", "Date", "Place"],
+    takeover: { before: "Prototype", after: "Production" },
   },
   projects: {
     metaTitle: "Work",

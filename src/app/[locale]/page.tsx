@@ -92,7 +92,6 @@ const RECENT_JOBS = 4;
 function showcase(locale: Locale) {
   const t = getDictionary(locale);
   const projects = getProjects(locale);
-  let withoutCaptures = 0;
 
   return (locale === "fr" ? services : servicesEn).map((service, index) => {
     const example = projects.find(
@@ -100,7 +99,6 @@ function showcase(locale: Locale) {
     );
 
     if (!example) {
-      const order = withoutCaptures++;
       return {
         title: service.title,
         tab: service.short ?? service.title,
@@ -110,7 +108,7 @@ function showcase(locale: Locale) {
           label: t.home.detail,
         },
         shots: [],
-        visual: <ServiceVisual order={order} locale={locale} />,
+        visual: <ServiceVisual kind={service.visual} locale={locale} />,
       };
     }
 

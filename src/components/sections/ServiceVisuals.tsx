@@ -1,5 +1,6 @@
 import type { CSSProperties } from "react";
 import { Check } from "lucide-react";
+import type { ServiceVisualKind } from "@/data/expertise";
 import { defaultLocale, type Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 
@@ -74,25 +75,115 @@ function MaintenanceVisual({
 }
 
 /**
- * The animation of a service that has no project to show, by its rank among
- * them: the redesign first, then maintenance. Used wherever the services are
- * listed, so each one looks the same everywhere.
+ * AI integration: a message in free text on one side, the fields read out of
+ * it on the other, each one ticked once filled. Decorative, like the others.
+ */
+function ExtractVisual({ fields }: { fields: readonly string[] }) {
+  return (
+    <div className="fx fx-pull" aria-hidden="true">
+      <div className="fx-panel fx-split">
+        <div className="fx-msg">
+          <i />
+          <i />
+          <i />
+          <i />
+        </div>
+        <ul>
+          {fields.map((field, index) => (
+            <li key={field} style={delay(index)}>
+              <span className="fx-name">{field}</span>
+              <span className="fx-track">
+                <i />
+              </span>
+              <span className="fx-check">
+                <Check strokeWidth={3} />
+              </span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  );
+}
+
+/** The lines of the code sheet: width, indent, and whether it gets mended. */
+const CODE_LINES: { width: string; indent: string; flaw?: number }[] = [
+  { width: "46%", indent: "0%" },
+  { width: "58%", indent: "8%", flaw: 0 },
+  { width: "34%", indent: "8%" },
+  { width: "50%", indent: "16%", flaw: 1 },
+  { width: "40%", indent: "8%", flaw: 2 },
+];
+
+/**
+ * Takeover of an AI-built app: the code is already there, a few lines of it
+ * are mended one after the other, and the prototype becomes production.
+ */
+function TakeoverVisual({
+  before,
+  after,
+}: {
+  before: string;
+  after: string;
+}) {
+  return (
+    <div className="fx fx-fix" aria-hidden="true">
+      <span className="fx-tag">
+        <span className="fx-before">{before}</span>
+        <span className="fx-after">{after}</span>
+      </span>
+      <ul className="fx-code">
+        {CODE_LINES.map((line, index) => (
+          <li
+            key={index}
+            style={
+              {
+                "--i": line.flaw ?? 0,
+                "--w": line.width,
+                "--in": line.indent,
+              } as CSSProperties
+            }
+          >
+            <i className={line.flaw === undefined ? "fx-ln" : "fx-ln fx-flaw"} />
+            {line.flaw === undefined ? null : (
+              <span className="fx-check">
+                <Check strokeWidth={3} />
+              </span>
+            )}
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+/**
+ * The animation of a service that has no project to show, named by the
+ * service itself. Used wherever the services are listed, so each one looks
+ * the same everywhere.
  */
 export function ServiceVisual({
-  order,
+  kind = "redesign",
   locale = defaultLocale,
 }: {
-  order: number;
+  kind?: ServiceVisualKind;
   locale?: Locale;
 }) {
   const t = getDictionary(locale);
 
-  return order % 2 === 0 ? (
-    <RedesignVisual {...t.expertise.redesign} />
-  ) : (
-    <MaintenanceVisual
-      tasks={t.expertise.maintenance}
-      live={t.home.demo.live}
-    />
-  );
+  switch (kind) {
+    case "extract":
+      return <ExtractVisual fields={t.expertise.extract} />;
+    case "takeover":
+      return <TakeoverVisual {...t.expertise.takeover} />;
+    case "upkeep":
+      return (
+        <MaintenanceVisual
+          tasks={t.expertise.maintenance}
+          live={t.home.demo.live}
+        />
+      );
+    default:
+      return <RedesignVisual {...t.expertise.redesign} />;
+  }
 }
