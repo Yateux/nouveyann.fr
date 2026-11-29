@@ -1,7 +1,7 @@
 import { isPlaceholder, profileUrls, siteConfig } from "@/data/site";
 import type { Project } from "@/data/projects";
 import { getCategories } from "@/i18n/getProjects";
-import { services, technologies } from "@/data/expertise";
+import { services } from "@/data/expertise";
 import { servicesEn } from "@/data/expertise.en";
 import {
   defaultLocale,
@@ -39,7 +39,7 @@ export function personJsonLd(locale: Locale = defaultLocale) {
       { "@type": "AdministrativeArea", name: siteConfig.region },
       { "@type": "Country", name: "France" },
     ],
-    knowsAbout: technologies.map((tech) => tech.name),
+    knowsAbout: getDictionary(locale).jsonLd.knowsAbout,
   };
 }
 

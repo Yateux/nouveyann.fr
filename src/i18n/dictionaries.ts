@@ -161,7 +161,7 @@ export type Dictionary = {
     privacy: string;
   };
   skills: { label: string };
-  jsonLd: { jobTitle: string };
+  jsonLd: { jobTitle: string; knowsAbout: string[] };
 };
 
 const fr: Dictionary = {
@@ -182,9 +182,9 @@ const fr: Dictionary = {
     switchLanguage: "English",
   },
   home: {
-    metaTitle: "Yann Nouve, développeur web freelance en Île-de-France",
+    metaTitle: "Yann Nouve — Lead dev fullstack React/Node.js · Intégration IA",
     metaDescription:
-      "Développeur freelance en Île-de-France. Je conçois et développe sites web, boutiques e-commerce et applications sur mesure. Découvrez mes réalisations.",
+      "Lead développeur fullstack freelance en Île-de-France et à distance : sites, e-commerce, applications web et mobiles, intégration de l’IA dans vos outils.",
     headline: { name: "Yann Nouve,", role: "lead développeur fullstack." },
     title: {
       lead: "Du premier appel à la mise en ligne,",
@@ -358,7 +358,17 @@ const fr: Dictionary = {
     privacy: "Politique de confidentialité",
   },
   skills: { label: "Compétences" },
-  jsonLd: { jobTitle: "Développeur freelance" },
+  jsonLd: {
+    jobTitle: "Lead développeur fullstack freelance",
+    knowsAbout: [
+      "React",
+      "Next.js",
+      "Node.js",
+      "NestJS",
+      "React Native",
+      "intégration de LLM",
+    ],
+  },
 };
 
 const en: Dictionary = {
@@ -379,9 +389,10 @@ const en: Dictionary = {
     switchLanguage: "Français",
   },
   home: {
-    metaTitle: "Yann Nouve, freelance full-stack web developer in Paris",
+    metaTitle:
+      "Yann Nouve — Lead full-stack developer React/Node.js · AI integration",
     metaDescription:
-      "Freelance web developer based near Paris, France. I design and build websites, online stores and custom applications, end to end. See the work.",
+      "Freelance lead full-stack developer near Paris and remote: websites, e-commerce, web and mobile apps, AI integrated into your tools.",
     headline: { name: "Yann Nouve,", role: "lead full-stack developer." },
     title: {
       lead: "From the first call to launch day,",
@@ -552,7 +563,17 @@ const en: Dictionary = {
     privacy: "Privacy policy",
   },
   skills: { label: "Skills" },
-  jsonLd: { jobTitle: "Freelance full-stack developer" },
+  jsonLd: {
+    jobTitle: "Freelance lead full-stack developer",
+    knowsAbout: [
+      "React",
+      "Next.js",
+      "Node.js",
+      "NestJS",
+      "React Native",
+      "LLM integration",
+    ],
+  },
 };
 
 const dictionaries: Record<Locale, Dictionary> = { fr, en };

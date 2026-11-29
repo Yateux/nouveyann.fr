@@ -15,7 +15,7 @@ export const siteConfig = {
   linkedin: "https://www.linkedin.com/in/nouve-yann/",
   malt: "https://www.malt.fr/profile/nouveyann",
   description:
-    "Développeur freelance en Île-de-France. Je conçois et développe sites web, boutiques e-commerce et applications sur mesure. Découvrez mes réalisations.",
+    "Lead développeur fullstack freelance en Île-de-France et à distance : sites, e-commerce, applications web et mobiles, intégration de l’IA dans vos outils.",
 } as const;
 
 /**

@@ -28,7 +28,8 @@ const mono = JetBrains_Mono({
 
 export const revalidate = 86_400;
 
-const HOME_TITLE = "Yann Nouve, développeur web freelance en Île-de-France";
+const HOME_TITLE = 
+  "Yann Nouve — Lead dev fullstack React/Node.js · Intégration IA";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
