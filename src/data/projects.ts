@@ -1,5 +1,21 @@
 export type ProjectCategory = "site" | "ecommerce" | "app-web" | "app-mobile";
 
+/**
+ * One more chapter of a case study, on a single feature. A draft until
+ * `published` is true: absent from the built site, shown by `next dev` only.
+ * The content guard refuses to publish it while a [placeholder] is left.
+ */
+export type ProjectFeature = {
+  published: boolean;
+  title: string;
+  problem: string;
+  solution: string;
+  data: string;
+  stack: string;
+  result: string;
+  takeaway: string;
+};
+
 export type Project = {
   slug: string;
   name: string;
@@ -17,6 +33,7 @@ export type Project = {
     development: string;
     result: string;
   };
+  feature?: ProjectFeature;
 };
 
 export const categories: Record<
@@ -115,6 +132,22 @@ export const projects: Project[] = [
         "React Native pour iOS et Android, une API NestJS avec PostgreSQL et Redis côté serveur. Géolocalisation pour trouver les annonces dans un rayon donné, et notifications push dès qu’une annonce est publiée.",
       result:
         "Une diffusion immédiate et fiable, et une administration simple pour les personnes qui publient.",
+    },
+    feature: {
+      // Passer à true pour publier la section, une fois les [crochets] remplis
+      // ici et dans projects.en.ts.
+      published: false,
+      title: "Fonctionnalité IA : extraction automatique des annonces",
+      problem:
+        "Les annonces arrivent par WhatsApp, en texte libre, et je les ressaisissais à la main.",
+      solution:
+        "Un LLM extrait les informations dans un format imposé (sortie structurée), le serveur les valide, je relis et je publie en un clic. Rien n’est publié sans validation humaine.",
+      data: "Numéros de téléphone masqués avant l’appel au LLM, fournisseur qui n’entraîne pas ses modèles sur mes données.",
+      stack:
+        "NestJS, [fournisseur LLM], sortie structurée, React (back-office), PostgreSQL.",
+      result:
+        "[X] % de champs corrects sur 20 messages réels, [Y] secondes par annonce au lieu de [Z] minutes.",
+      takeaway: "[à compléter].",
     },
   },
   {

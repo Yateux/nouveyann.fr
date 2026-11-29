@@ -1,4 +1,9 @@
-import { categories, projects, type Project } from "@/data/projects";
+import {
+  categories,
+  projects,
+  type Project,
+  type ProjectFeature,
+} from "@/data/projects";
 import { categoriesEn, projectsEn } from "@/data/projects.en";
 import type { Locale } from "@/i18n/config";
 
@@ -14,12 +19,35 @@ export function getProjects(locale: Locale): Project[] {
       tagline: copy.tagline,
       sector: copy.sector,
       study: copy.study,
+      feature:
+        project.feature && copy.feature
+          ? { ...project.feature, ...copy.feature }
+          : project.feature,
     };
   });
 }
 
 export function getProject(slug: string, locale: Locale): Project | undefined {
   return getProjects(locale).find((project) => project.slug === slug);
+}
+
+/**
+ * The feature chapter of a case study, when it may be shown: once published,
+ * or as a draft under `next dev`. A build never contains a draft.
+ */
+export function getVisibleFeature(
+  project: Project,
+): (ProjectFeature & { draft: boolean }) | undefined {
+  const feature = project.feature;
+  if (!feature) return undefined;
+  if (feature.published) return { ...feature, draft: false };
+  if (process.env.NODE_ENV === "development") return { ...feature, draft: true };
+  return undefined;
+}
+
+/** The [placeholders] still left in a text, such as [X] or [à compléter]. */
+export function placeholdersIn(text: string): string[] {
+  return text.match(/\[[^\[\]]+\]/g) ?? [];
 }
 
 export function getCategories(locale: Locale) {

@@ -1,9 +1,15 @@
-import type { Project, ProjectCategory } from "@/data/projects";
+import type {
+  Project,
+  ProjectCategory,
+  ProjectFeature,
+} from "@/data/projects";
 
 export type ProjectCopy = {
   sector?: string;
   tagline: string;
   study: Project["study"];
+  /** Whether it is published is decided once, in the French file. */
+  feature?: Omit<ProjectFeature, "published">;
 };
 
 export const categoriesEn: Record<
@@ -79,6 +85,19 @@ export const projectsEn: Record<string, ProjectCopy> = {
         "React Native for iOS and Android, a NestJS API backed by PostgreSQL and Redis. Geolocation finds announcements within a given radius, and push notifications fire as soon as one is published.",
       result:
         "Delivery that is immediate and reliable, and an admin simple enough for the people who publish.",
+    },
+    feature: {
+      title: "AI feature: automatic extraction of announcements",
+      problem:
+        "Announcements come in over WhatsApp, as free text, and I used to retype them by hand.",
+      solution:
+        "An LLM extracts the information into an enforced format (structured output), the server validates it, I review and publish in one click. Nothing is published without human validation.",
+      data: "Phone numbers masked before the call to the LLM, and a provider that does not train its models on my data.",
+      stack:
+        "NestJS, [LLM provider], structured output, React (back office), PostgreSQL.",
+      result:
+        "[X]% of fields correct on 20 real messages, [Y] seconds per announcement instead of [Z] minutes.",
+      takeaway: "[to be completed].",
     },
   },
   "fine-art-numismatics": {

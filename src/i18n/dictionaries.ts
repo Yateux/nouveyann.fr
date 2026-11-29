@@ -83,6 +83,15 @@ export type Dictionary = {
       development: string;
       result: string;
     };
+    feature: {
+      problem: string;
+      solution: string;
+      data: string;
+      stack: string;
+      result: string;
+      takeaway: string;
+      draft: string;
+    };
     gallery: (name: string) => string;
     views: { desktop: string; mobile: string };
     chaptersLabel: string;
@@ -248,6 +257,15 @@ const fr: Dictionary = {
       design: "Le design",
       development: "Le développement",
       result: "Le résultat",
+    },
+    feature: {
+      problem: "Problème",
+      solution: "Solution",
+      data: "Données",
+      stack: "Stack",
+      result: "Résultat",
+      takeaway: "Ce que j’en retiens",
+      draft: "brouillon",
     },
     gallery: (name) => `Galerie du projet ${name}`,
     views: { desktop: "vue sur ordinateur", mobile: "vue sur mobile" },
@@ -435,6 +453,15 @@ const en: Dictionary = {
       design: "The design",
       development: "The build",
       result: "The outcome",
+    },
+    feature: {
+      problem: "Problem",
+      solution: "Solution",
+      data: "Data",
+      stack: "Stack",
+      result: "Result",
+      takeaway: "What I take from it",
+      draft: "draft",
     },
     gallery: (name) => `${name} project gallery`,
     views: { desktop: "desktop view", mobile: "mobile view" },
