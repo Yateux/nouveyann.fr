@@ -1,34 +1,17 @@
-.bar {
-  position: sticky;
-  top: 0;
-  z-index: 10;
-  border-radius: 999px;
-  margin-top: clamp(20px, 3vw, 32px);
+/* A quiet line under the agent tabs: it says the demo is simulated without
+   shouting it. */
+.note {
   display: flex;
   align-items: center;
-  justify-content: center;
-  gap: 10px;
-  min-height: 40px;
-  padding: 8px 16px;
-  background: var(--ink);
-  color: var(--on-accent);
+  gap: 8px;
+  margin: 2px 2px 14px;
+  color: var(--muted);
   font-size: 0.88rem;
-  font-weight: 600;
-  line-height: 1.3;
-  text-align: center;
+  line-height: 1.4;
 }
 
-/* From the width where the site header stays pinned, the badge sits under it. */
-@media (min-width: 1024px) {
-  .bar {
-    top: 84px;
-  }
-}
-
-.dot {
+.note svg {
   flex: none;
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: #ffc857;
+  width: 15px;
+  height: 15px;
 }

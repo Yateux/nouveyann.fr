@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { DemoBadge } from "@/demo/components/DemoBadge";
 import {
   AGENT_LIST,
   SURFACE_LABELS,
@@ -10,7 +11,8 @@ import styles from "./AgentTabs.module.css";
 /** From one demo to the next: three agents, three places an agent can live. */
 export function AgentTabs({ current }: { current: AgentId }) {
   return (
-    <nav aria-label="Les agents de la démo" className={styles.agents}>
+    <>
+      <nav aria-label="Les agents de la démo" className={styles.agents}>
       {AGENT_LIST.map((agent) => (
         <Link
           key={agent.id}
@@ -29,6 +31,8 @@ export function AgentTabs({ current }: { current: AgentId }) {
           </span>
         </Link>
       ))}
-    </nav>
+      </nav>
+      <DemoBadge />
+    </>
   );
 }

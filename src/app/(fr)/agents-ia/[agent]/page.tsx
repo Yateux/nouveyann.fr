@@ -5,7 +5,6 @@ import { ArrowLeft, ArrowRight } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { CTA } from "@/components/sections/CTA";
-import { DemoBadge } from "@/demo/components/DemoBadge";
 import { HowItWorks } from "@/demo/components/HowItWorks";
 import { MailAgent } from "@/demo/components/MailAgent";
 import { ShopAssistant } from "@/demo/components/ShopAssistant";
@@ -59,8 +58,6 @@ export default async function AgentDemoPage({ params }: Params) {
   return (
     <>
       <Container className={theme.root}>
-        <DemoBadge />
-
         <header className="in flex flex-col gap-4 pt-[clamp(24px,4vw,44px)] pb-[clamp(20px,3vw,32px)]">
           <Link
             href={agentsPath}

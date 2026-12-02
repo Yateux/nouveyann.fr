@@ -1,11 +1,12 @@
+import { Info } from "lucide-react";
 import styles from "./DemoBadge.module.css";
 
-/** Always on screen: nobody should take the demo for a real company. */
+/** Said once, just above the demo: nobody should take it for a real company. */
 export function DemoBadge() {
   return (
-    <p className={styles.bar}>
-      <span className={styles.dot} aria-hidden="true" />
-      Démo simulée · entreprise et données fictives
+    <p className={styles.note}>
+      <Info aria-hidden="true" />
+      Démo simulée : entreprise et données fictives, aucune IA n’est appelée.
     </p>
   );
 }
