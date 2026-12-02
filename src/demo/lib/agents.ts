@@ -25,6 +25,8 @@ export type Agent = {
   /** What it does, in one sentence. */
   role: string;
   company: { name: string; fictional: string; activity: string };
+  /** What it would be plugged into at a customer's, in place of the demo data. */
+  plugs: string[];
   /** The title and the introduction of its page. */
   page: {
     title: string;
@@ -47,6 +49,11 @@ export const AGENTS: Record<AgentId, Agent> = {
       fictional: COMPANY.fictional,
       activity: "Artisan plombier",
     },
+    plugs: [
+      "Votre grille tarifaire et vos conditions, écrites dans le code",
+      "Votre messagerie : le brouillon arrive là où vous répondez déjà",
+      "Votre outil de devis et de facturation, pour ne rien ressaisir",
+    ],
     page: {
       title: "Du mail au devis, sans ressaisie.",
       lede: "Un client écrit pour demander un prix. L’agent lit sa demande, calcule le devis avec votre grille tarifaire et prépare la réponse. Vous relisez, vous validez.",
@@ -67,6 +74,11 @@ export const AGENTS: Record<AgentId, Agent> = {
       fictional: SHOP.fictional,
       activity: SHOP.activity,
     },
+    plugs: [
+      "Votre base de commandes et votre catalogue, en lecture",
+      "Vos règles : délais de retour, seuils, cas à transmettre à l’équipe",
+      "Votre site, WooCommerce, Next.js ou autre : la fenêtre s’y intègre",
+    ],
     page: {
       title: "Sur votre site, il répond et il guide.",
       lede: "Un visiteur pose sa question dans la fenêtre de discussion. L’assistant retrouve sa commande dans la base, répond avec vos règles et l’amène sur la bonne page : suivi, retour, demande.",
@@ -87,6 +99,11 @@ export const AGENTS: Record<AgentId, Agent> = {
       fictional: PRACTICE.fictional,
       activity: PRACTICE.activity,
     },
+    plugs: [
+      "Votre agenda existant : Google Agenda, Outlook ou logiciel métier",
+      "Vos horaires, vos durées de séance, vos règles de réservation",
+      "Un écran de confirmation : rien n’est écrit sans votre accord",
+    ],
     page: {
       title: "Votre agenda, à la voix.",
       lede: "Vous dites ce que vous voulez, l’agent le comprend, cherche dans l’agenda et propose. Vous confirmez d’un geste : c’est seulement là qu’il écrit.",

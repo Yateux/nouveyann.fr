@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, ArrowRight } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { CTA } from "@/components/sections/CTA";
@@ -13,7 +13,7 @@ import { VoiceAgenda } from "@/demo/components/VoiceAgenda";
 import theme from "@/demo/components/theme.module.css";
 import { AGENT_LIST, agentBySlug } from "@/demo/lib/agents";
 import { breadcrumbJsonLd } from "@/lib/jsonLd";
-import { demoPath } from "@/i18n/config";
+import { demoPath, path } from "@/i18n/config";
 
 type Params = { params: Promise<{ agent: string }> };
 
@@ -67,7 +67,7 @@ export default async function AgentDemoPage({ params }: Params) {
             className="go go-back self-start font-normal text-ink-muted"
           >
             <ArrowLeft aria-hidden="true" className="ico" />
-            <span className="link-underline">Toutes les démos</span>
+            <span className="link-underline">Agents IA : tous les exemples</span>
           </Link>
           <h1 className="max-w-[20ch] text-display-lg">{agent.page.title}</h1>
           <p className="max-w-[40rem] text-body-lg text-ink-muted">
@@ -83,17 +83,49 @@ export default async function AgentDemoPage({ params }: Params) {
           <VoiceAgenda />
         )}
 
+        <section className="sec" aria-labelledby="chez-vous-title">
+          <div className="grid gap-x-[clamp(24px,4vw,64px)] gap-y-5 min-[901px]:grid-cols-[minmax(0,4fr)_minmax(0,8fr)]">
+            <div className="flex flex-col items-start gap-3">
+              <h2 id="chez-vous-title" className="text-headline-lg">
+                Et chez vous ?
+              </h2>
+              <p className="text-ink-muted">
+                Cette démo tourne sur des données fictives. Chez vous, je
+                branche le même agent sur vos outils et vos règles.
+              </p>
+              <Link href={path("contact", "fr")} className="go">
+                <span className="link-underline">Parlons de votre cas</span>
+                <ArrowRight aria-hidden="true" className="ico" />
+              </Link>
+            </div>
+            <ul>
+              {agent.plugs.map((plug) => (
+                <li
+                  key={plug}
+                  className="border-t border-rule py-4 text-body-lg first:border-t-0 first:pt-0"
+                >
+                  {plug}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
         <div className="sec">
           <HowItWorks />
         </div>
       </Container>
 
-      <CTA locale="fr" />
+      <CTA
+        locale="fr"
+        title="Une tâche qui revient tous les jours ?"
+        description="Trente minutes au téléphone, sans engagement : vous me décrivez la tâche, je vous dis si un agent peut la prendre en charge, et comment."
+      />
 
       <JsonLd
         data={breadcrumbJsonLd([
           { name: "Accueil", path: "/" },
-          { name: "Démos", path: demoPath },
+          { name: "Agents IA", path: demoPath },
           { name: agent.name, path: `${demoPath}/${agent.slug}` },
         ])}
       />

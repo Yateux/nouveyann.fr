@@ -23,7 +23,7 @@ export function GET() {
     `- [Expertise](${url(path("expertise", "fr"))}) : types de projets, méthode, technologies`,
     `- [À propos](${url(path("about", "fr"))}) : présentation, parcours, compétences`,
     `- [Contact](${url(path("contact", "fr"))}) : formulaire et réservation d'appel`,
-    `- [Démos](${url(demoPath)}) : trois agents IA à essayer (par mail, sur un site, à la voix), simulés avec des données fictives`,
+    `- [Agents IA](${url(demoPath)}) : mise en place d’agents IA dans les outils d’une entreprise, avec trois exemples à essayer (par mail, sur un site, à la voix), simulés avec des données fictives`,
     ...AGENT_LIST.map(
       (a) => `  - [${a.name}](${url(`${demoPath}/${a.slug}`)}) : ${a.page.lede}`,
     ),

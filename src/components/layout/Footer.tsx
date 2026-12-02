@@ -19,7 +19,7 @@ export function Footer({ locale = defaultLocale }: { locale?: Locale } = {}) {
   });
 
   const legal = [
-    ...(locale === "fr" ? [{ href: demoPath, label: "Démos d’agents IA" }] : []),
+    ...(locale === "fr" ? [{ href: demoPath, label: "Agents IA" }] : []),
     { href: path("legalNotice", locale), label: t.footer.legalNotice },
     { href: path("privacy", locale), label: t.footer.privacy },
   ];
