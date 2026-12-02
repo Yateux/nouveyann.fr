@@ -1,4 +1,4 @@
-import { formatDuration } from "@/demo/components/AgentSteps";
+import { formatDuration } from "@/demo/lib/format";
 import type { LogEntry } from "@/demo/lib/workspace";
 import styles from "./AgentLog.module.css";
 import ui from "./ui.module.css";
@@ -6,9 +6,9 @@ import ui from "./ui.module.css";
 /** Every step taken, when, and how long it pretended to take. */
 export function AgentLog({ entries }: { entries: LogEntry[] }) {
   return (
-    <section className={ui.card} aria-labelledby="log-title">
+    <section aria-labelledby="log-title">
       <div className={ui.cardHead}>
-        <h2 id="log-title" className={ui.cardTitle}>
+        <h2 id="log-title" className={styles.title}>
           Journal de l’agent
         </h2>
         <p className={ui.hint}>
@@ -18,10 +18,14 @@ export function AgentLog({ entries }: { entries: LogEntry[] }) {
         </p>
       </div>
 
+      <p className={styles.about}>
+        Chaque action de l’agent est horodatée. En production, c’est cette
+        trace qui permet de vérifier après coup ce qu’il a fait, et pourquoi.
+      </p>
+
       {entries.length === 0 ? (
         <p className={ui.hint}>
-          Chaque étape s’inscrit ici avec son heure et sa durée simulée, dès que
-          l’agent est lancé.
+          Lancez un agent : ses étapes s’inscrivent ici au fur et à mesure.
         </p>
       ) : (
         // A table wider than a phone scrolls sideways: it must be reachable
@@ -45,7 +49,10 @@ export function AgentLog({ entries }: { entries: LogEntry[] }) {
               {entries.map((entry) => (
                 <tr key={entry.id}>
                   <td className={styles.time}>{entry.time}</td>
-                  <td className={styles.subject}>{entry.subject}</td>
+                  <td className={styles.subject}>
+                    {entry.subject}
+                    <span className={styles.detail}>{entry.agent}</span>
+                  </td>
                   <td>
                     <span
                       className={entry.duration === null ? styles.human : ""}

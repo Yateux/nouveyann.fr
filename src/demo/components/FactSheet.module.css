@@ -1,16 +1,23 @@
+/* The sheet sizes itself on the room it is given, not on the screen: it sits
+   in a reading pane that is narrow even on a wide display. */
+.frame {
+  container-type: inline-size;
+}
+
 .grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 20px;
 }
 
-@media (min-width: 640px) {
+@container (min-width: 540px) {
   .grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
 .groupTitle {
+  font-family: var(--font-sans);
   margin-bottom: 8px;
   color: var(--muted);
   font-size: 0.8rem;
@@ -26,8 +33,20 @@
 
 .field {
   display: grid;
-  grid-template-columns: 7.5rem minmax(0, 1fr);
+  grid-template-columns: 6.2rem minmax(0, 1fr);
   gap: 10px;
+}
+
+/* Too narrow for two columns of text: the name goes above its value. */
+@container (max-width: 380px) {
+  .field {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+
+  .field dt {
+    font-size: 0.82rem;
+  }
 }
 
 .field dt {

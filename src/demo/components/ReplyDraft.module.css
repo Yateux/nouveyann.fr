@@ -1,35 +1,92 @@
-.label {
-  display: block;
-  margin-bottom: 8px;
-  font-weight: 600;
+/* The answer as a mail client shows it: who, what about, what is attached,
+   then the text. */
+.composer {
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+}
+
+.rows {
+  display: grid;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 4.2rem minmax(0, 1fr);
+  gap: 8px;
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--line-soft);
+  font-size: 0.93rem;
+}
+
+.row dt {
+  color: var(--muted);
+}
+
+.row dd {
+  overflow-wrap: anywhere;
+}
+
+.attachment {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font-family: var(--mono);
+  font-size: 0.82rem;
+}
+
+.attachment svg {
+  width: 14px;
+  height: 14px;
+  color: var(--muted);
+}
+
+.simulated {
+  margin-left: 8px;
+  color: var(--muted);
+  font-size: 0.82rem;
 }
 
 .text {
   display: block;
   width: 100%;
-  padding: 14px 16px;
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  background: var(--bg);
+  padding: 16px;
+  border: 0;
+  background: transparent;
   line-height: 1.55;
   resize: vertical;
 }
 
+.text:focus-visible {
+  outline-offset: -3px;
+}
+
 .text:not([readonly]) {
-  border-color: var(--accent);
-  background: var(--surface);
+  background: var(--bg);
 }
 
 .foot {
   display: grid;
   gap: 10px;
-  margin-top: 14px;
+  padding: 14px 16px;
+  border-top: 1px solid var(--line-soft);
 }
 
 .sent {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: 8px;
   color: var(--ok);
   font-weight: 600;
+}
+
+.sent svg {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
 }

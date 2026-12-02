@@ -5,17 +5,6 @@ import { prepareOutcome } from "@/demo/lib/quote";
 import { draftReply } from "@/demo/lib/reply";
 import type { Email, Extraction, Outcome } from "@/demo/lib/types";
 
-/** The steps of the agent, in order. The last one hands over to a human. */
-export const STEPS = [
-  { id: "read", label: "Lecture du mail" },
-  { id: "extract", label: "Extraction de la demande" },
-  { id: "quote", label: "Calcul du devis" },
-  { id: "reply", label: "Brouillon de réponse" },
-  { id: "await", label: "En attente de validation" },
-] as const;
-
-export type StepId = (typeof STEPS)[number]["id"];
-
 /**
  * How long a step pretends to take, in milliseconds, between 500 and 1500.
  * Derived from the email and the step, so a run always reads the same.

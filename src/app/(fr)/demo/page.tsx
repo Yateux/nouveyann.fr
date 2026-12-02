@@ -9,9 +9,9 @@ import theme from "@/demo/components/theme.module.css";
 import { breadcrumbJsonLd } from "@/lib/jsonLd";
 import { demoPath } from "@/i18n/config";
 
-const TITLE = "Démo : agent devis → facture";
+const TITLE = "Démo : des agents IA sur une boîte mail";
 const DESCRIPTION =
-  "Démo simulée : de la demande de devis reçue par mail au devis, puis à la facture, avec validation humaine. Entreprise et données fictives, aucune IA appelée.";
+  "Démo simulée de deux agents : du mail au devis puis à la facture, et le support client d’une boutique en ligne. Validation humaine, entreprises et données fictives.";
 
 // The demo exists in French only: no English alternate to announce.
 export const metadata: Metadata = {

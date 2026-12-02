@@ -1,3 +1,4 @@
+import { Check } from "lucide-react";
 import { DocumentSheet } from "@/demo/components/DocumentSheet";
 import { formatDay } from "@/demo/lib/dates";
 import { invoiceMentions } from "@/demo/lib/invoice";
@@ -56,11 +57,11 @@ export function FollowUp({
 
   if (outcome.kind === "visit") {
     return (
-      <section className={`${ui.card} ${ui.reveal}`} aria-labelledby="next-title">
+      <section className={`${styles.next} ${ui.reveal}`} aria-labelledby="next-title">
         <div className={ui.cardHead}>
-          <h3 id="next-title" className={ui.cardTitle}>
+          <h4 id="next-title" className={ui.cardTitle}>
             La suite (simulée)
-          </h3>
+          </h4>
         </div>
         <p>
           La proposition de rendez-vous est partie. Le devis sera établi après
@@ -74,11 +75,11 @@ export function FollowUp({
   const paid = run.status === "paid";
 
   return (
-    <section className={`${ui.card} ${ui.reveal}`} aria-labelledby="next-title">
+    <section className={`${styles.next} ${ui.reveal}`} aria-labelledby="next-title">
       <div className={ui.cardHead}>
-        <h3 id="next-title" className={ui.cardTitle}>
+        <h4 id="next-title" className={ui.cardTitle}>
           La suite (simulée)
-        </h3>
+        </h4>
         <p className={ui.hint}>
           Devis {outcome.quote.number} envoyé le {formatDay(sentOn)}
         </p>
@@ -86,7 +87,7 @@ export function FollowUp({
 
       <div className={styles.stack}>
         <div>
-          <h4 className={ui.srOnly}>Relances programmées</h4>
+          <h5 className={ui.srOnly}>Relances programmées</h5>
           <ul className={styles.reminders}>
             <Reminder
               name={`Relance du devis non signé, à J+${QUOTE_REMINDER_DAYS}`}
@@ -149,7 +150,7 @@ export function FollowUp({
 
             {paid ? (
               <p className={styles.paid}>
-                <span aria-hidden="true">✓</span>
+                <Check aria-hidden="true" />
                 Paiement reçu (simulé). Le dossier est clos.
               </p>
             ) : (

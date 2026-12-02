@@ -1,23 +1,29 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { Check, Paperclip } from "lucide-react";
 import type { RunStatus } from "@/demo/lib/workspace";
 import styles from "./ReplyDraft.module.css";
 import ui from "./ui.module.css";
 
 /**
- * The draft answer and the one gate of the journey: nothing leaves until a
- * human has read it, changed it if needed, and said so.
+ * The draft answer, laid out as a mail about to leave, and the one gate of
+ * the journey: nothing is sent until a human has read it, changed it if
+ * needed, and said so.
  */
 export function ReplyDraft({
   reply,
-  recipient,
+  to,
+  subject,
+  attachment,
   status,
   onChange,
   onSend,
 }: {
   reply: string;
-  recipient: string;
+  to: { name: string; email: string };
+  subject: string;
+  attachment?: string;
   status: RunStatus;
   onChange: (reply: string) => void;
   onSend: () => void;
@@ -32,22 +38,40 @@ export function ReplyDraft({
   }, [editing]);
 
   return (
-    <section className={`${ui.card} ${ui.reveal}`} aria-labelledby="reply-title">
-      <div className={ui.cardHead}>
-        <h3 id="reply-title" className={ui.cardTitle}>
-          Brouillon de réponse
-        </h3>
-        <p className={ui.hint}>Rédigé par un template, à partir de la fiche</p>
-      </div>
+    <div className={`${styles.composer} ${ui.reveal}`}>
+      <dl className={styles.rows}>
+        <div className={styles.row}>
+          <dt>À</dt>
+          <dd>
+            {to.name} &lt;{to.email}&gt;
+          </dd>
+        </div>
+        <div className={styles.row}>
+          <dt>Objet</dt>
+          <dd>Re: {subject}</dd>
+        </div>
+        {attachment ? (
+          <div className={styles.row}>
+            <dt>Joint</dt>
+            <dd>
+              <span className={styles.attachment}>
+                <Paperclip aria-hidden="true" />
+                {attachment}
+              </span>
+              <span className={styles.simulated}>simulé</span>
+            </dd>
+          </div>
+        ) : null}
+      </dl>
 
-      <label htmlFor="reply-text" className={styles.label}>
-        Message à {recipient}
+      <label htmlFor="reply-text" className={ui.srOnly}>
+        Texte de la réponse à {to.name}
       </label>
       <textarea
         id="reply-text"
         ref={field}
         className={styles.text}
-        rows={Math.min(22, reply.split("\n").length + 3)}
+        rows={Math.min(20, reply.split("\n").length + 2)}
         value={reply}
         readOnly={!editing || !awaiting}
         onChange={(event) => onChange(event.target.value)}
@@ -56,40 +80,34 @@ export function ReplyDraft({
       <div className={styles.foot}>
         {sent ? (
           <p className={styles.sent}>
-            <span aria-hidden="true">✓</span>
+            <Check aria-hidden="true" />
             Validé par un humain, puis envoyé (simulé : aucun mail n’est parti).
           </p>
         ) : (
-          <>
-            <div className={ui.actions}>
-              <button
-                type="button"
-                className={ui.btn}
-                disabled={!awaiting}
-                aria-pressed={editing}
-                onClick={() => setEditing((value) => !value)}
-              >
-                {editing ? "Terminer la modification" : "Modifier"}
-              </button>
-              <button
-                type="button"
-                className={`${ui.btn} ${ui.btnPrimary}`}
-                disabled={!awaiting}
-                onClick={() => {
-                  setEditing(false);
-                  onSend();
-                }}
-              >
-                Valider et envoyer (simulé)
-              </button>
-            </div>
-            <p className={ui.hint}>
-              Validation humaine obligatoire : l’agent n’envoie rien de
-              lui-même.
-            </p>
-          </>
+          <div className={ui.actions}>
+            <button
+              type="button"
+              className={`${ui.btn} ${ui.btnPrimary}`}
+              disabled={!awaiting}
+              onClick={() => {
+                setEditing(false);
+                onSend();
+              }}
+            >
+              Valider et envoyer (simulé)
+            </button>
+            <button
+              type="button"
+              className={ui.btn}
+              disabled={!awaiting}
+              aria-pressed={editing}
+              onClick={() => setEditing((value) => !value)}
+            >
+              {editing ? "Terminer la modification" : "Modifier"}
+            </button>
+          </div>
         )}
       </div>
-    </section>
+    </div>
   );
 }

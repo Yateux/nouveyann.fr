@@ -1,18 +1,10 @@
-.page {
-  min-width: 0;
-}
-
 .header {
   padding: clamp(24px, 4vw, 44px) 0 clamp(20px, 3vw, 32px);
 }
 
-.company {
-  color: var(--muted);
-  font-weight: 600;
-}
-
 .title {
-  margin: 4px 0 8px;
+  max-width: 18ch;
+  margin-bottom: 14px;
   font-size: var(--text-display-lg);
   line-height: 1.05;
   font-weight: 700;
@@ -20,163 +12,236 @@
 }
 
 .lede {
-  max-width: 60ch;
+  max-width: 58ch;
   color: var(--muted);
-  font-size: 1.05rem;
-}
-
-.main {
-  display: grid;
-  /* A lone track grows to its widest content unless its minimum is zero:
-     without this, a wide table stretches the page on a phone. */
-  grid-template-columns: minmax(0, 1fr);
-  gap: clamp(20px, 3vw, 32px);
-  align-items: start;
-}
-
-@media (min-width: 900px) {
-  .main {
-    grid-template-columns: 320px minmax(0, 1fr);
-  }
-
-  .inbox {
-    position: sticky;
-    top: 64px;
-  }
-}
-
-@media (min-width: 1024px) {
-  .inbox {
-    top: 148px;
-  }
-}
-
-.sectionTitle {
-  font-weight: 600;
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 12px;
-  margin-bottom: 12px;
   font-size: 1.1rem;
-  line-height: 1.3;
 }
 
-.count {
-  color: var(--muted);
-  font-size: 0.9rem;
-  font-weight: 400;
-}
+/* ---------- Which agent ---------- */
 
-.detail {
+.agents {
   display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 16px;
-  min-width: 0;
-  scroll-margin-top: 64px;
+  gap: 10px;
+  margin-bottom: 16px;
 }
 
-.detail:focus {
-  outline: none;
+@media (min-width: 640px) {
+  .agents {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
-.mailHead {
+.agentTab {
   display: grid;
   gap: 2px;
-  padding-bottom: 14px;
-  margin-bottom: 14px;
-  border-bottom: 1px solid var(--line-soft);
+  padding: 14px 18px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface);
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background-color 180ms ease,
+    border-color 180ms ease,
+    color 180ms ease;
 }
 
-.mailSubject {
-  font-weight: 600;
-  font-size: 1.25rem;
+.agentTab:hover {
+  border-color: var(--ink);
+}
+
+.agentTab[aria-selected="true"] {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--on-accent);
+}
+
+.agentName {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
   line-height: 1.3;
+  font-weight: 600;
 }
 
-.mailFrom {
+.agentFor {
   color: var(--muted);
-  font-size: 0.93rem;
-  overflow-wrap: anywhere;
+  font-size: 0.9rem;
 }
 
-.mailBody {
-  max-width: 68ch;
-  white-space: pre-line;
+.agentTab[aria-selected="true"] .agentFor {
+  color: inherit;
+  opacity: 0.8;
 }
 
-.agentTop {
+/* ---------- The mailbox: one window, a list and a reading pane ---------- */
+
+.app {
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--surface);
+}
+
+.bar {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
+  gap: 8px 16px;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--line);
+  background: var(--bg);
+}
+
+.owner {
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr);
   gap: 12px;
-}
-
-.agentBody {
-  margin-top: 16px;
-}
-
-.settings {
-  display: flex;
-  flex-wrap: wrap;
   align-items: center;
-  gap: 10px 20px;
-  margin-top: 18px;
-  padding-top: 14px;
-  border-top: 1px solid var(--line-soft);
-  font-size: 0.93rem;
 }
 
-.setting {
-  display: flex;
-  align-items: center;
-  gap: 8px;
+.ownerMark {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  border-radius: 9px;
+  background: var(--ink);
+  color: var(--on-accent);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.ownerName {
+  font-weight: 650;
+  line-height: 1.3;
+}
+
+.ownerMail {
+  overflow: hidden;
   color: var(--muted);
+  font-size: 0.85rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
-.select {
-  min-height: 36px;
-  padding: 0 8px;
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  background: var(--surface);
-  color: var(--ink);
-}
-
-.linkBtn {
+.reset {
   min-height: 36px;
   padding: 0 4px;
-  border: 0;
-  background: none;
-  color: var(--accent);
+  color: var(--muted);
+  font-size: 0.9rem;
   font-weight: 600;
   text-decoration: underline;
   text-underline-offset: 3px;
   cursor: pointer;
 }
 
-.visit {
+.reset:hover {
+  color: var(--ink);
+}
+
+.body {
   display: grid;
+  /* A lone track grows to its widest content unless its minimum is zero:
+     without this, a wide table stretches the page on a phone. */
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.listHead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
   gap: 12px;
-}
-
-.slots {
-  display: grid;
-  gap: 8px;
-}
-
-.slot {
-  padding: 10px 14px;
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  font-weight: 600;
-}
-
-.slot::first-letter {
+  padding: 12px 16px 8px;
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  font-weight: 650;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
+  color: var(--muted);
+}
+
+.count {
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.list {
+  border-bottom: 1px solid var(--line);
+}
+
+@media (min-width: 900px) {
+  .body {
+    grid-template-columns: 320px minmax(0, 1fr);
+    align-items: start;
+  }
+
+  .list {
+    border-right: 1px solid var(--line);
+    border-bottom: 0;
+    align-self: stretch;
+  }
+}
+
+.reader {
+  min-width: 0;
+  padding: clamp(16px, 2.6vw, 28px);
+  scroll-margin-top: 64px;
+}
+
+.reader:focus {
+  outline: none;
+}
+
+.subject {
+  font-size: clamp(1.3rem, 2.4vw, 1.6rem);
+  line-height: 1.25;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.sender {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr);
+  gap: 12px;
+  align-items: center;
+  margin: 16px 0 18px;
+}
+
+.avatar {
+  display: grid;
+  width: 40px;
+  height: 40px;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--line-soft);
+  color: var(--muted);
+  font-size: 0.82rem;
+  font-weight: 650;
+}
+
+.senderName {
+  font-weight: 650;
+  overflow-wrap: anywhere;
+}
+
+.senderMail {
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.senderMeta {
+  color: var(--muted);
+  font-size: 0.88rem;
+  overflow-wrap: anywhere;
+}
+
+.mailBody {
+  max-width: 66ch;
+  white-space: pre-line;
 }
 
 .log {
-  margin-top: clamp(20px, 3vw, 32px);
+  margin-top: clamp(40px, 6vw, 72px);
 }

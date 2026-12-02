@@ -2,19 +2,19 @@
 
 import { useEffect, useMemo, useReducer, useRef } from "react";
 import { AgentLog } from "@/demo/components/AgentLog";
-import { AgentSteps } from "@/demo/components/AgentSteps";
-import { DocumentSheet } from "@/demo/components/DocumentSheet";
-import { ExtractionCard } from "@/demo/components/ExtractionCard";
-import { FollowUp } from "@/demo/components/FollowUp";
-import { Inbox } from "@/demo/components/Inbox";
-import { ReplyDraft } from "@/demo/components/ReplyDraft";
-import { simulatedDuration, STEPS } from "@/demo/lib/agent";
-import { COMPANY, DEMO_TODAY, VAT_RATES } from "@/demo/lib/company";
-import { formatDay, formatSlot } from "@/demo/lib/dates";
-import { EMAILS } from "@/demo/lib/emails";
+import { AgentPanel } from "@/demo/components/AgentPanel";
+import { MailList } from "@/demo/components/MailList";
+import { simulatedDuration } from "@/demo/lib/agent";
+import { AGENT_LIST, AGENTS, type Agent } from "@/demo/lib/agents";
+import { DEMO_TODAY } from "@/demo/lib/company";
+import { formatDay } from "@/demo/lib/dates";
 import { DemoExtractionProvider } from "@/demo/lib/extraction/demoProvider";
 import type { ExtractionProvider } from "@/demo/lib/extraction/provider";
-import { formatRate } from "@/demo/lib/money";
+import { initials } from "@/demo/lib/format";
+import {
+  DemoTriageProvider,
+  type TriageProvider,
+} from "@/demo/lib/support/provider";
 import { initialState, reducer } from "@/demo/lib/workspace";
 import type { Email } from "@/demo/lib/types";
 import styles from "./Workspace.module.css";
@@ -25,16 +25,22 @@ const wait = (ms: number) =>
 
 const now = () => new Date().toLocaleTimeString("fr-FR");
 
-/** The whole journey, from the inbox to the paid invoice. */
+/** The demo: pick an agent, open a mail of its inbox, watch it work. */
 export function Workspace() {
   const [state, dispatch] = useReducer(reducer, undefined, initialState);
-  // The one place the extraction comes from. Swap the provider for one that
-  // calls a model and the rest of the screen stays as it is.
-  const provider = useMemo<ExtractionProvider>(
-    () => new DemoExtractionProvider(),
+  // The two places an AI would be called. Swap a provider for one that calls
+  // a model and the rest of the screen stays as it is.
+  const providers = useMemo<{
+    extraction: ExtractionProvider;
+    triage: TriageProvider;
+  }>(
+    () => ({
+      extraction: new DemoExtractionProvider(),
+      triage: new DemoTriageProvider(),
+    }),
     [],
   );
-  const detail = useRef<HTMLDivElement>(null);
+  const reader = useRef<HTMLDivElement>(null);
   // Bumped on reset and on leaving the page: a run started before it stops
   // reporting its steps.
   const generation = useRef(0);
@@ -46,19 +52,24 @@ export function Workspace() {
     [],
   );
 
-  const email = EMAILS.find((item) => item.id === state.selected) ?? EMAILS[0]!;
+  const agent = AGENTS[state.agent];
+  const email =
+    agent.emails.find((item) => item.id === state.selected[agent.id]) ??
+    agent.emails[0]!;
   const run = state.runs[email.id]!;
-  const started = run.status !== "idle";
-  const current = STEPS[Math.min(run.done, STEPS.length - 1)]!;
 
-  async function launch(target: Email) {
+  async function launch(owner: Agent, target: Email) {
     const mine = generation.current;
     dispatch({ type: "start", emailId: target.id });
 
-    for (let index = 0; index < STEPS.length; index++) {
+    for (let index = 0; index < owner.steps.length; index++) {
+      const step = owner.steps[index]!;
       const duration = simulatedDuration(target.id, index);
-      const [extraction] = await Promise.all([
-        STEPS[index]!.id === "extract" ? provider.extract(target) : undefined,
+      const [extraction, triage] = await Promise.all([
+        step.id === "extract"
+          ? providers.extraction.extract(target)
+          : undefined,
+        step.id === "classify" ? providers.triage.triage(target) : undefined,
         wait(duration),
       ]);
       if (generation.current !== mine) return;
@@ -69,6 +80,7 @@ export function Workspace() {
         duration,
         time: now(),
         extraction,
+        triage,
       });
     }
   }
@@ -78,7 +90,7 @@ export function Workspace() {
     // On a phone the mail opens below the list: bring it into view, and the
     // keyboard with it.
     if (window.matchMedia("(max-width: 899px)").matches) {
-      requestAnimationFrame(() => detail.current?.focus());
+      requestAnimationFrame(() => reader.current?.focus());
     }
   }
 
@@ -87,206 +99,134 @@ export function Workspace() {
     dispatch({ type: "reset" });
   }
 
+  const step = agent.steps[Math.min(run.done, agent.steps.length - 1)]!;
   const announcement =
     run.status === "running"
-      ? `Étape ${Math.min(run.done + 1, STEPS.length)} sur ${STEPS.length} : ${current.label}`
+      ? `Étape ${Math.min(run.done + 1, agent.steps.length)} sur ${agent.steps.length} : ${step.label}`
       : run.status === "awaiting"
         ? "L’agent a terminé. Le brouillon attend votre validation."
         : "";
 
   return (
-    <div className={styles.page}>
+    <div>
       <header className={styles.header}>
-        <p className={styles.company}>
-          {COMPANY.name} ({COMPANY.fictional})
-        </p>
-        <h1 className={styles.title}>
-          Agent devis <span aria-hidden="true">→</span>
-          <span className={ui.srOnly}>vers</span> facture
-        </h1>
+        <h1 className={styles.title}>L’agent prépare, vous validez.</h1>
         <p className={styles.lede}>
-          De la demande reçue par mail au devis, puis à la facture. L’agent
-          prépare, vous validez : rien ne part sans votre accord. Lancez-le
-          sur un des cinq mails.
+          Deux agents à essayer, chacun sur la boîte mail d’une entreprise
+          fictive. Ouvrez un message, lancez l’agent : il lit, prépare la
+          réponse et s’arrête avant l’envoi.
         </p>
       </header>
 
-      <main className={styles.main}>
-        <section className={styles.inbox} aria-labelledby="inbox-title">
-          <h2 id="inbox-title" className={styles.sectionTitle}>
-            Boîte de réception
-            <span className={styles.count}>{EMAILS.length} demandes</span>
-          </h2>
-          <Inbox
-            emails={EMAILS}
-            runs={state.runs}
-            selected={email.id}
-            onSelect={select}
-          />
-        </section>
+      <div role="tablist" aria-label="Agent à essayer" className={styles.agents}>
+        {AGENT_LIST.map((item) => (
+          <button
+            key={item.id}
+            type="button"
+            role="tab"
+            id={`agent-tab-${item.id}`}
+            aria-selected={item.id === agent.id}
+            aria-controls="mailbox"
+            className={styles.agentTab}
+            onClick={() => dispatch({ type: "agent", agent: item.id })}
+          >
+            <span className={styles.agentName}>{item.name}</span>
+            <span className={styles.agentFor}>
+              {item.company.name} · {item.company.activity.toLowerCase()}
+            </span>
+          </button>
+        ))}
+      </div>
 
-        <div
-          ref={detail}
-          className={styles.detail}
-          tabIndex={-1}
-          aria-label={`Demande de ${email.from.name}`}
-        >
-          <article className={ui.card}>
-            <div className={styles.mailHead}>
-              <h2 className={styles.mailSubject}>{email.subject}</h2>
-              <p className={styles.mailFrom}>
-                De {email.from.name} &lt;{email.from.email}&gt;, reçu le{" "}
-                {formatDay(DEMO_TODAY)} à {email.receivedAt}
+      <div
+        id="mailbox"
+        role="tabpanel"
+        aria-labelledby={`agent-tab-${agent.id}`}
+        className={styles.app}
+      >
+        <div className={styles.bar}>
+          <div className={styles.owner}>
+            <span className={styles.ownerMark} aria-hidden="true">
+              {initials(agent.company.name)}
+            </span>
+            <div>
+              <p className={styles.ownerName}>
+                {agent.company.name} ({agent.company.fictional})
               </p>
+              <p className={styles.ownerMail}>{agent.company.email}</p>
             </div>
-            <p className={styles.mailBody}>{email.body}</p>
-          </article>
+          </div>
+          <button type="button" className={styles.reset} onClick={reset}>
+            Réinitialiser la démo
+          </button>
+        </div>
 
-          <section className={ui.card} aria-labelledby="agent-title">
-            <div className={styles.agentTop}>
-              <h2 id="agent-title" className={ui.cardTitle}>
-                Agent
-              </h2>
-              <button
-                type="button"
-                className={`${ui.btn} ${ui.btnPrimary}`}
-                disabled={started}
-                onClick={() => launch(email)}
-              >
-                {run.status === "idle"
-                  ? "Lancer l’agent"
-                  : run.status === "running"
-                    ? "Agent en cours…"
-                    : "Agent terminé"}
-              </button>
-            </div>
+        <div className={styles.body}>
+          <section className={styles.list} aria-labelledby="inbox-title">
+            <h2 id="inbox-title" className={styles.listHead}>
+              Boîte de réception
+              <span className={styles.count}>
+                {agent.emails.length} messages
+              </span>
+            </h2>
+            <MailList
+              emails={agent.emails}
+              runs={state.runs}
+              selected={email.id}
+              onSelect={select}
+            />
+          </section>
+
+          <div
+            ref={reader}
+            className={styles.reader}
+            tabIndex={-1}
+            aria-label={`Message de ${email.from.name}`}
+          >
+            <article>
+              <h2 className={styles.subject}>{email.subject}</h2>
+              <div className={styles.sender}>
+                <span className={styles.avatar} aria-hidden="true">
+                  {initials(email.from.name)}
+                </span>
+                <div>
+                  <p className={styles.senderName}>
+                    {email.from.name}{" "}
+                    <span className={styles.senderMail}>
+                      &lt;{email.from.email}&gt;
+                    </span>
+                  </p>
+                  <p className={styles.senderMeta}>
+                    à {agent.company.email} · {formatDay(DEMO_TODAY)},{" "}
+                    {email.receivedAt}
+                  </p>
+                </div>
+              </div>
+              <p className={styles.mailBody}>{email.body}</p>
+            </article>
 
             <p className={ui.srOnly} role="status" aria-live="polite">
               {announcement}
             </p>
 
-            <div className={styles.agentBody}>
-              {started ? (
-                <AgentSteps run={run} />
-              ) : (
-                <p className={ui.hint}>
-                  L’agent lit le mail, en extrait la demande, calcule le devis
-                  et prépare la réponse. Il s’arrête avant l’envoi.
-                </p>
-              )}
-            </div>
-
-            <div className={styles.settings}>
-              <label className={styles.setting}>
-                TVA des prochains devis
-                <select
-                  className={styles.select}
-                  value={state.vatRate}
-                  onChange={(event) =>
-                    dispatch({ type: "vat", rate: Number(event.target.value) })
-                  }
-                >
-                  {VAT_RATES.map((rate) => (
-                    <option key={rate} value={rate}>
-                      {formatRate(rate)}
-                    </option>
-                  ))}
-                </select>
-              </label>
-              <button type="button" className={styles.linkBtn} onClick={reset}>
-                Réinitialiser la démo
-              </button>
-            </div>
-          </section>
-
-          {run.extraction ? (
-            <ExtractionCard extraction={run.extraction} source={provider.name} />
-          ) : null}
-
-          {run.extraction && run.outcome?.kind === "quote" ? (
-            <DocumentSheet
-              kind="Devis"
-              number={run.outcome.quote.number}
-              status={
-                run.status === "signed" || run.status === "paid"
-                  ? { label: "Signé", className: `${ui.chip} ${ui.chipOk}` }
-                  : run.status === "sent"
-                    ? {
-                        label: "Envoyé",
-                        className: `${ui.chip} ${ui.chipAccent}`,
-                      }
-                    : { label: "Brouillon", className: ui.chip }
-              }
-              meta={[
-                {
-                  term: "Date",
-                  value: formatDay(run.outcome.quote.issuedOn),
-                },
-                {
-                  term: "Validité",
-                  value: `${run.outcome.quote.validityDays} jours, jusqu’au ${formatDay(run.outcome.quote.validUntil)}`,
-                },
-              ]}
-              client={run.extraction.client}
-              lines={run.outcome.quote.lines}
-              totals={run.outcome.quote.totals}
-              note={run.outcome.quote.note}
-              mentions={[
-                "Prix issus d’une grille fictive. Devis gratuit, sans valeur contractuelle : démonstration.",
-              ]}
-            />
-          ) : null}
-
-          {run.outcome?.kind === "visit" ? (
-            <section
-              className={`${ui.card} ${ui.reveal}`}
-              aria-labelledby="visit-title"
-            >
-              <div className={ui.cardHead}>
-                <h3 id="visit-title" className={ui.cardTitle}>
-                  Devis sur visite
-                </h3>
-                <span className={`${ui.chip} ${ui.chipAccent}`}>
-                  Rendez-vous proposé
-                </span>
-              </div>
-              <div className={styles.visit}>
-                <p>{run.outcome.appointment.reason}</p>
-                <p className={ui.hint}>
-                  Aucun prix n’est avancé : l’agent propose deux créneaux.
-                </p>
-                <ul className={styles.slots}>
-                  {run.outcome.appointment.slots.map((slot) => (
-                    <li key={slot.day} className={styles.slot}>
-                      {formatSlot(slot)}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </section>
-          ) : null}
-
-          {run.extraction && run.reply !== undefined ? (
-            <ReplyDraft
+            <AgentPanel
               key={email.id}
-              reply={run.reply}
-              recipient={run.extraction.client.name}
-              status={run.status}
-              onChange={(reply) =>
+              agent={agent}
+              email={email}
+              run={run}
+              vatRate={state.vatRate}
+              sources={{
+                extraction: providers.extraction.name,
+                triage: providers.triage.name,
+              }}
+              onLaunch={() => launch(agent, email)}
+              onVat={(rate) => dispatch({ type: "vat", rate })}
+              onEdit={(reply) =>
                 dispatch({ type: "edit", emailId: email.id, reply })
               }
               onSend={() =>
                 dispatch({ type: "send", emailId: email.id, time: now() })
               }
-            />
-          ) : null}
-
-          {run.status === "sent" ||
-          run.status === "signed" ||
-          run.status === "paid" ? (
-            <FollowUp
-              run={run}
-              sentOn={DEMO_TODAY}
               onSign={() =>
                 dispatch({ type: "sign", emailId: email.id, time: now() })
               }
@@ -294,9 +234,9 @@ export function Workspace() {
                 dispatch({ type: "pay", emailId: email.id, time: now() })
               }
             />
-          ) : null}
+          </div>
         </div>
-      </main>
+      </div>
 
       <div className={styles.log}>
         <AgentLog entries={state.log} />

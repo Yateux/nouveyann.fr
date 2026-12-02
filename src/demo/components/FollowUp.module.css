@@ -54,3 +54,13 @@
   color: var(--ok);
   font-weight: 600;
 }
+
+.next {
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+}
+
+.paid svg {
+  width: 18px;
+  height: 18px;
+}

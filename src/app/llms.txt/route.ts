@@ -22,7 +22,7 @@ export function GET() {
     `- [Expertise](${url(path("expertise", "fr"))}) : types de projets, méthode, technologies`,
     `- [À propos](${url(path("about", "fr"))}) : présentation, parcours, compétences`,
     `- [Contact](${url(path("contact", "fr"))}) : formulaire et réservation d'appel`,
-    `- [Démo](${url(demoPath)}) : agent devis → facture, démo simulée avec une entreprise et des données fictives`,
+    `- [Démo](${url(demoPath)}) : deux agents (devis → facture, support client), démo simulée avec des entreprises et des données fictives`,
     "",
     "## English",
     "",

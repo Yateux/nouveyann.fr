@@ -23,6 +23,11 @@ export function addBusinessDays(day: string, count: number): string {
   return current;
 }
 
+/** Whole days from one ISO day to another; negative when `to` is earlier. */
+export function daysBetween(from: string, to: string): number {
+  return Math.round((parse(to).getTime() - parse(from).getTime()) / DAY);
+}
+
 export function yearOf(day: string): number {
   return parse(day).getUTCFullYear();
 }

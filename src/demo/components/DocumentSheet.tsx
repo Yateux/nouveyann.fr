@@ -29,13 +29,13 @@ export function DocumentSheet({
   return (
     <div className={`${styles.sheet} ${ui.reveal}`}>
       <div className={styles.head}>
-        <h3 className={styles.kind}>
+        <h4 className={styles.kind}>
           {kind}
           <span className={styles.number}>
             <span className={ui.srOnly}> numéro </span>
             {number}
           </span>
-        </h3>
+        </h4>
         {status ? <span className={status.className}>{status.label}</span> : null}
       </div>
 

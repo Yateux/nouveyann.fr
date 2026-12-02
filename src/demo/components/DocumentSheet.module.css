@@ -1,7 +1,7 @@
 .sheet {
   padding: clamp(16px, 2.6vw, 28px);
   border: 1px solid var(--line);
-  border-radius: var(--radius);
+  border-radius: 12px;
   background: var(--surface);
 }
 
@@ -16,6 +16,7 @@
 }
 
 .kind {
+  font-family: var(--font-display);
   font-size: 1.35rem;
   line-height: 1.2;
   font-weight: 700;
@@ -159,8 +160,8 @@
 .note {
   margin-top: 16px;
   padding: 10px 14px;
-  border-left: 3px solid var(--accent);
-  background: var(--accent-soft);
+  border-radius: 10px;
+  background: var(--bg);
   font-size: 0.93rem;
 }
 

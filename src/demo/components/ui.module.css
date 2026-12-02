@@ -17,8 +17,18 @@
   padding: clamp(16px, 2.4vw, 24px);
 }
 
+/* A result laid on the agent's panel: a white sheet, like a document on a
+   desk. */
+.sheet {
+  padding: clamp(14px, 2vw, 20px);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+}
+
 .cardTitle {
-  font-size: 1.1rem;
+  font-family: var(--font-sans);
+  font-size: 1.05rem;
   line-height: 1.3;
   font-weight: 650;
 }
@@ -128,4 +138,31 @@
     opacity: 0;
     transform: translateY(6px);
   }
+}
+
+.rule {
+  display: grid;
+  gap: 4px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: var(--bg);
+}
+
+.ruleLabel {
+  font-weight: 650;
+}
+
+.ruleEscalated {
+  background: var(--warn-soft);
+  color: var(--warn);
+}
+
+.ruleOk {
+  background: var(--ok-soft);
+  color: var(--ok);
+}
+
+.ruleNext {
+  color: var(--muted);
+  font-size: 0.93rem;
 }
