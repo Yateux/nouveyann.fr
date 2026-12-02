@@ -1,0 +1,56 @@
+.stack {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+}
+
+.reminders {
+  display: grid;
+  gap: 10px;
+}
+
+.reminder {
+  display: grid;
+  gap: 2px 12px;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+
+@media (min-width: 560px) {
+  .reminder {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+  }
+}
+
+.reminderName {
+  font-weight: 600;
+}
+
+.reminderWhen {
+  color: var(--muted);
+  font-size: 0.93rem;
+}
+
+.cancelled .reminderName,
+.cancelled .reminderWhen {
+  color: var(--muted);
+  text-decoration: line-through;
+}
+
+.facturx {
+  padding: 12px 14px;
+  border: 1px dashed var(--line);
+  border-radius: 10px;
+  color: var(--muted);
+  font-size: 0.93rem;
+}
+
+.paid {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--ok);
+  font-weight: 600;
+}

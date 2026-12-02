@@ -48,6 +48,7 @@ export type Dictionary = {
     title: string;
     lead: string;
     seeProjects: (count: number) => string;
+    seeDemo: string;
     technologies: string;
     redesign: { before: string; after: string };
     maintenance: [string, string, string];
@@ -222,6 +223,7 @@ const fr: Dictionary = {
     lead: "J’accompagne directement les entrepreneurs, les commerces et les entreprises dans la création de leurs produits digitaux : sites web, boutiques en ligne, applications web et mobiles.",
     seeProjects: (count) =>
       count > 1 ? `Voir les ${count} projets` : "Voir le projet",
+    seeDemo: "Essayer la démo devis → facture",
     technologies: "Technologies",
     redesign: { before: "Avant", after: "Après" },
     maintenance: ["Mises à jour", "Correctifs", "Évolutions"],
@@ -428,6 +430,7 @@ const en: Dictionary = {
     lead: "I work directly with founders, local businesses and companies on their digital products: websites, online stores, web and mobile applications.",
     seeProjects: (count) =>
       count > 1 ? `See all ${count} projects` : "See the project",
+    seeDemo: "Try the quote-to-invoice demo (in French)",
     technologies: "Stack",
     redesign: { before: "Before", after: "After" },
     maintenance: ["Updates", "Fixes", "New features"],

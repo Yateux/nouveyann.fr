@@ -103,10 +103,12 @@ function showcase(locale: Locale) {
         title: service.title,
         tab: service.short ?? service.title,
         description: service.description,
-        link: {
-          href: `${path("expertise", locale)}#${serviceAnchor(index)}`,
-          label: t.home.detail,
-        },
+        link: service.demoHref
+          ? { href: service.demoHref, label: t.expertise.seeDemo }
+          : {
+              href: `${path("expertise", locale)}#${serviceAnchor(index)}`,
+              label: t.home.detail,
+            },
         shots: [],
         visual: <ServiceVisual kind={service.visual} locale={locale} />,
       };

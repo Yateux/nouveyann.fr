@@ -1,0 +1,69 @@
+/* The demo was built on its own small set of tokens. Here they take their
+   values from the site's, so it follows the site in both themes. */
+.root {
+  --bg: var(--color-soft);
+  --surface: var(--color-canvas);
+  --ink: var(--color-ink);
+  --muted: var(--color-ink-muted);
+  --line: var(--color-line-strong);
+  --line-soft: var(--color-rule);
+  --accent: var(--color-ink);
+  --accent-strong: var(--color-ink-hover);
+  --accent-soft: var(--color-soft);
+  --on-accent: var(--color-on-ink);
+  --ok: #17693c;
+  --ok-soft: #e3f3e9;
+  --warn: #8a4a00;
+  --warn-soft: #fff3de;
+  --radius: var(--radius-card, 12px);
+  --mono: var(--font-mono);
+}
+
+:global(:root[data-theme="dark"]) .root {
+  --ok: #7fd6a2;
+  --ok-soft: #12291c;
+  --warn: #f0b962;
+  --warn-soft: #2e2210;
+}
+
+.title {
+  font-size: clamp(1.3rem, 2.4vw, 1.7rem);
+  line-height: 1.2;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  margin-bottom: 10px;
+}
+
+.text {
+  max-width: 62ch;
+  color: var(--muted);
+}
+
+.steps {
+  display: grid;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+@media (min-width: 720px) {
+  .steps {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.step {
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--bg);
+}
+
+.stepWho {
+  display: block;
+  font-weight: 650;
+}
+
+.stepWhat {
+  color: var(--muted);
+  font-size: 0.93rem;
+}

@@ -1,7 +1,13 @@
 import type { MetadataRoute } from "next";
 import { siteConfig } from "@/data/site";
 import { projects } from "@/data/projects";
-import { locales, path, projectPath, type Locale } from "@/i18n/config";
+import {
+  demoPath,
+  locales,
+  path,
+  projectPath,
+  type Locale,
+} from "@/i18n/config";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const lastModified = new Date();
@@ -34,7 +40,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
     })),
   );
 
-  return [...pages, ...caseStudies].map((entry) => ({
+  // French only: no alternates.
+  const demo = {
+    url: url(demoPath),
+    changeFrequency: "yearly" as const,
+    priority: 0.7,
+  };
+
+  return [...pages, demo, ...caseStudies].map((entry) => ({
     ...entry,
     lastModified,
   }));

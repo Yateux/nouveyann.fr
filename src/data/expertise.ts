@@ -1,3 +1,5 @@
+import { demoPath } from "@/i18n/config";
+
 export type Service = {
   title: string;
   /** A shorter name, for labels with little room. Defaults to the title. */
@@ -6,6 +8,8 @@ export type Service = {
   exampleSlug?: string;
   /** The animation of a service with no project to show. */
   visual?: ServiceVisualKind;
+  /** A demo to try, on the site itself. */
+  demoHref?: string;
 };
 
 export type ServiceVisualKind = "flow" | "redesign" | "upkeep";
@@ -34,6 +38,7 @@ export const services: Service[] = [
     description:
       "Automatiser des tâches et brancher l’IA dans vos outils : mails, documents, devis.",
     visual: "flow",
+    demoHref: demoPath,
   },
   {
     title: "Applications mobiles",

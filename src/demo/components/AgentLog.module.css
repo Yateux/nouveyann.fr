@@ -1,0 +1,51 @@
+.scroll {
+  /* Positioned, so the visually hidden labels inside scroll with the table
+     instead of widening the page. */
+  position: relative;
+  overflow-x: auto;
+}
+
+.table {
+  width: 100%;
+  min-width: 560px;
+  border-collapse: collapse;
+  font-size: 0.93rem;
+}
+
+.table th,
+.table td {
+  padding: 9px 12px 9px 0;
+  border-bottom: 1px solid var(--line-soft);
+  text-align: left;
+  vertical-align: top;
+}
+
+.table thead th {
+  border-bottom-color: var(--line);
+  color: var(--muted);
+  font-size: 0.82rem;
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+.time,
+.duration {
+  font-family: var(--mono);
+  font-size: 0.85rem;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.subject {
+  color: var(--muted);
+}
+
+.detail {
+  display: block;
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+.human {
+  font-weight: 600;
+}

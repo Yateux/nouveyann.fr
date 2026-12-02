@@ -2,7 +2,7 @@ import { siteConfig } from "@/data/site";
 import { projects, categories } from "@/data/projects";
 import { jobs } from "@/data/experience";
 import { getSkills } from "@/data/skills";
-import { path, projectPath } from "@/i18n/config";
+import { demoPath, path, projectPath } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 
 export const dynamic = "force-static";
@@ -22,6 +22,7 @@ export function GET() {
     `- [Expertise](${url(path("expertise", "fr"))}) : types de projets, méthode, technologies`,
     `- [À propos](${url(path("about", "fr"))}) : présentation, parcours, compétences`,
     `- [Contact](${url(path("contact", "fr"))}) : formulaire et réservation d'appel`,
+    `- [Démo](${url(demoPath)}) : agent devis → facture, démo simulée avec une entreprise et des données fictives`,
     "",
     "## English",
     "",

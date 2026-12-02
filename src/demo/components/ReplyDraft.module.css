@@ -1,0 +1,35 @@
+.label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 600;
+}
+
+.text {
+  display: block;
+  width: 100%;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--bg);
+  line-height: 1.55;
+  resize: vertical;
+}
+
+.text:not([readonly]) {
+  border-color: var(--accent);
+  background: var(--surface);
+}
+
+.foot {
+  display: grid;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.sent {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--ok);
+  font-weight: 600;
+}
