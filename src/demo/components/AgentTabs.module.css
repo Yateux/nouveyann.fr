@@ -6,9 +6,34 @@
   margin-bottom: 10px;
 }
 
-@media (min-width: 760px) {
+@media (min-width: 640px) {
   .agents {
     grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* On a phone the three sit side by side and the row is swiped: the next one
+   shows its edge, which is the invitation to swipe. */
+@media (max-width: 639px) {
+  .agents {
+    display: flex;
+    gap: 8px;
+    margin-inline: -20px;
+    padding-inline: 20px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-padding-inline: 20px;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+
+  .agents::-webkit-scrollbar {
+    display: none;
+  }
+
+  .agentTab {
+    flex: 0 0 min(72%, 270px);
+    scroll-snap-align: start;
   }
 }
 

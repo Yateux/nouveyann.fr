@@ -37,6 +37,15 @@ const now = () => new Date().toLocaleTimeString("fr-FR");
 
 const STEPS = 4;
 
+/** What the assistant is doing at each stage, and who does it. */
+const STAGE_DOING = [
+  "comprend la question…",
+  "cherche dans la boutique…",
+  "applique vos règles…",
+  "rédige la réponse…",
+];
+const STAGE_WHO = ["IA", "Code", "Code", "IA"] as const;
+
 /** One question and what became of it. */
 type Turn = {
   question: Question;
@@ -265,6 +274,64 @@ function ShopPageView({ page }: { page: ShopPage }) {
   );
 }
 
+type Stage = {
+  name: string;
+  who: "IA" | "Code";
+  explain: string;
+  result?: React.ReactNode;
+};
+
+/** The four stages behind an answer, with what each produced for a turn. */
+function stagesOf(turn: Turn | undefined): Stage[] {
+  const understanding = turn?.question.understanding;
+  return [
+    {
+      name: "Comprendre",
+      who: "IA",
+      explain:
+        "Le modèle dit ce que veut le visiteur et relève ce qui compte : un numéro de commande, un budget, une matière.",
+      result: understanding ? (
+        <>
+          {INTENT_LABELS[understanding.intent]}
+          {understanding.orderNumber
+            ? ` · commande ${understanding.orderNumber}`
+            : understanding.criteria
+              ? ` · ${criteriaLabels(understanding.criteria).join(", ").toLowerCase()}`
+              : ""}{" "}
+          · confiance {Math.round(understanding.confidence * 100)} %
+        </>
+      ) : undefined,
+    },
+    {
+      name: "Chercher",
+      who: "Code",
+      explain:
+        "Le code interroge votre boutique : commandes, catalogue, stocks. Le modèle n’y a pas accès directement.",
+      result: turn?.answer.found,
+    },
+    {
+      name: "Appliquer vos règles",
+      who: "Code",
+      explain:
+        "Délais de retour, seuils, budget : vos règles, écrites une fois et appliquées à chaque fois.",
+      result: turn?.answer.rule,
+    },
+    {
+      name: "Répondre",
+      who: "IA",
+      explain:
+        "La réponse est rédigée à partir de ces seuls éléments. Avant d’agir sur une commande, l’assistant demande.",
+      result: turn
+        ? turn.answer.escalated
+          ? "Réponse envoyée, dossier transmis à un humain."
+          : turn.answer.confirm
+            ? "Réponse envoyée, confirmation demandée avant d’agir."
+            : "Réponse envoyée, avec le lien vers la bonne page."
+        : undefined,
+    },
+  ];
+}
+
 /** The shop's site with its assistant: ask, watch it work, follow its link. */
 export function ShopAssistant() {
   const [turns, setTurns] = useState<Turn[]>([]);
@@ -376,58 +443,7 @@ export function ShopAssistant() {
     setLog([]);
   }
 
-  const understanding = last?.question.understanding;
-  const stages: {
-    name: string;
-    who: "IA" | "Code";
-    explain: string;
-    result?: React.ReactNode;
-  }[] = [
-    {
-      name: "Comprendre",
-      who: "IA",
-      explain:
-        "Le modèle dit ce que veut le visiteur et relève ce qui compte : un numéro de commande, un budget, une matière.",
-      result: understanding ? (
-        <>
-          {INTENT_LABELS[understanding.intent]}
-          {understanding.orderNumber
-            ? ` · commande ${understanding.orderNumber}`
-            : understanding.criteria
-              ? ` · ${criteriaLabels(understanding.criteria).join(", ").toLowerCase()}`
-              : ""}{" "}
-          · confiance {Math.round(understanding.confidence * 100)} %
-        </>
-      ) : undefined,
-    },
-    {
-      name: "Chercher",
-      who: "Code",
-      explain:
-        "Le code interroge votre boutique : commandes, catalogue, stocks. Le modèle n’y a pas accès directement.",
-      result: last?.answer.found,
-    },
-    {
-      name: "Appliquer vos règles",
-      who: "Code",
-      explain:
-        "Délais de retour, seuils, budget : vos règles, écrites une fois et appliquées à chaque fois.",
-      result: last?.answer.rule,
-    },
-    {
-      name: "Répondre",
-      who: "IA",
-      explain:
-        "La réponse est rédigée à partir de ces seuls éléments. Avant d’agir sur une commande, l’assistant demande.",
-      result: last
-        ? last.answer.escalated
-          ? "Réponse envoyée, dossier transmis à un humain."
-          : last.answer.confirm
-            ? "Réponse envoyée, confirmation demandée avant d’agir."
-            : "Réponse envoyée, avec le lien vers la bonne page."
-        : undefined,
-    },
-  ];
+  const stages = stagesOf(last);
 
   return (
     <div>
@@ -546,6 +562,24 @@ export function ShopAssistant() {
                               Transmis à {SHOP.signature}
                             </span>
                           ) : null}
+                          <details className={styles.how}>
+                            <summary>Comment il a trouvé</summary>
+                            <ol>
+                              {stagesOf(turn).map((stage) => (
+                                <li key={stage.name}>
+                                  <span className={styles.howHead}>
+                                    {stage.name}
+                                    <span
+                                      className={`${styles.who} ${stage.who === "IA" ? styles.whoAi : ""}`}
+                                    >
+                                      {stage.who}
+                                    </span>
+                                  </span>
+                                  {stage.result}
+                                </li>
+                              ))}
+                            </ol>
+                          </details>
                           {link || (action && !turn.confirmed) ? (
                             <span className={styles.bubbleActions}>
                               {action && !turn.confirmed ? (
@@ -571,11 +605,18 @@ export function ShopAssistant() {
                           ) : null}
                         </>
                       ) : (
-                        <span className={styles.typing}>
-                          <span className={ui.srOnly}>L’assistant cherche…</span>
-                          <i />
-                          <i />
-                          <i />
+                        <span className={styles.working}>
+                          <span className={styles.typing} aria-hidden="true">
+                            <i />
+                            <i />
+                            <i />
+                          </span>
+                          <span
+                            className={`${styles.who} ${STAGE_WHO[turn.done] === "IA" ? styles.whoAi : ""}`}
+                          >
+                            {STAGE_WHO[turn.done]}
+                          </span>
+                          {STAGE_DOING[turn.done]}
                         </span>
                       )}
                     </div>

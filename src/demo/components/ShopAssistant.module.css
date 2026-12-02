@@ -613,6 +613,8 @@
 }
 
 .who {
+  flex: none;
+  white-space: nowrap;
   padding: 2px 8px;
   border: 1px solid var(--line);
   border-radius: 999px;
@@ -694,4 +696,57 @@
   .captionHint {
     flex-basis: 100%;
   }
+}
+
+/* ---------- In the conversation: what the assistant is doing ---------- */
+
+.working {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+/* The stages behind an answer, folded under it: on a phone the section that
+   details them is a long way down. */
+.how {
+  margin-top: 10px;
+  font-size: 0.88rem;
+}
+
+.how summary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  color: var(--muted);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.how ol {
+  display: grid;
+  gap: 10px;
+  margin-top: 6px;
+  padding: 12px;
+  border-radius: 12px;
+  background: var(--surface);
+}
+
+.how li {
+  display: grid;
+  gap: 2px;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
+.howHead {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--ink);
+  font-weight: 650;
 }

@@ -1,3 +1,6 @@
+"use client";
+
+import { useEffect, useRef } from "react";
 import Link from "next/link";
 import { DemoBadge } from "@/demo/components/DemoBadge";
 import {
@@ -10,9 +13,27 @@ import styles from "./AgentTabs.module.css";
 
 /** From one demo to the next: three agents, three places an agent can live. */
 export function AgentTabs({ current }: { current: AgentId }) {
+  const row = useRef<HTMLElement>(null);
+
+  // On a phone the row scrolls sideways: open it on the agent of the page.
+  useEffect(() => {
+    const element = row.current;
+    const tab = element?.querySelector<HTMLElement>('[aria-current="page"]');
+    if (!element || !tab || element.scrollWidth <= element.clientWidth) return;
+    element.scrollLeft =
+      tab.getBoundingClientRect().left -
+      element.getBoundingClientRect().left +
+      element.scrollLeft -
+      20;
+  }, [current]);
+
   return (
     <>
-      <nav aria-label="Les agents de la démo" className={styles.agents}>
+      <nav
+        ref={row}
+        aria-label="Les agents de la démo"
+        className={styles.agents}
+      >
       {AGENT_LIST.map((agent) => (
         <Link
           key={agent.id}
