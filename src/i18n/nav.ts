@@ -1,5 +1,5 @@
 import {
-  demoPath,
+  agentsPath,
   path,
   routes,
   type Locale,
@@ -16,7 +16,7 @@ export function getNav(locale: Locale): NavLink[] {
     { href: path("projects", locale), label: t.projects },
     { href: path("expertise", locale), label: t.expertise },
     // The demos exist in French only: no entry in the English menu.
-    ...(locale === "fr" ? [{ href: demoPath, label: "Agents IA" }] : []),
+    ...(locale === "fr" ? [{ href: agentsPath, label: "Agents IA" }] : []),
     { href: path("about", locale), label: t.about },
     { href: path("contact", locale), label: t.contact },
   ];

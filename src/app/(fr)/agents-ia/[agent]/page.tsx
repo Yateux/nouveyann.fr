@@ -13,7 +13,7 @@ import { VoiceAgenda } from "@/demo/components/VoiceAgenda";
 import theme from "@/demo/components/theme.module.css";
 import { AGENT_LIST, agentBySlug } from "@/demo/lib/agents";
 import { breadcrumbJsonLd } from "@/lib/jsonLd";
-import { demoPath, path } from "@/i18n/config";
+import { agentsPath, path } from "@/i18n/config";
 
 type Params = { params: Promise<{ agent: string }> };
 
@@ -28,7 +28,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const agent = agentBySlug((await params).agent);
   if (!agent) return { title: "404" };
 
-  const url = `${demoPath}/${agent.slug}`;
+  const url = `${agentsPath}/${agent.slug}`;
   const { metaTitle: title, metaDescription: description } = agent.page;
 
   // The demos exist in French only: no English alternate to announce.
@@ -63,7 +63,7 @@ export default async function AgentDemoPage({ params }: Params) {
 
         <header className="in flex flex-col gap-4 pt-[clamp(24px,4vw,44px)] pb-[clamp(20px,3vw,32px)]">
           <Link
-            href={demoPath}
+            href={agentsPath}
             className="go go-back self-start font-normal text-ink-muted"
           >
             <ArrowLeft aria-hidden="true" className="ico" />
@@ -125,8 +125,8 @@ export default async function AgentDemoPage({ params }: Params) {
       <JsonLd
         data={breadcrumbJsonLd([
           { name: "Accueil", path: "/" },
-          { name: "Agents IA", path: demoPath },
-          { name: agent.name, path: `${demoPath}/${agent.slug}` },
+          { name: "Agents IA", path: agentsPath },
+          { name: agent.name, path: `${agentsPath}/${agent.slug}` },
         ])}
       />
     </>

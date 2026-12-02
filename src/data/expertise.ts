@@ -1,4 +1,4 @@
-import { demoPath } from "@/i18n/config";
+import { agentsPath } from "@/i18n/config";
 
 export type Service = {
   title: string;
@@ -38,7 +38,7 @@ export const services: Service[] = [
     description:
       "Automatiser des tâches et brancher l’IA dans vos outils : mails, documents, devis.",
     visual: "flow",
-    demoHref: demoPath,
+    demoHref: agentsPath,
   },
   {
     title: "Applications mobiles",

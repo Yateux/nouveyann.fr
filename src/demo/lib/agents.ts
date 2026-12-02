@@ -24,6 +24,8 @@ export type Agent = {
   audience: string;
   /** What it does, in one sentence. */
   role: string;
+  /** The same, shorter, for the list of agents. */
+  pitch: string;
   company: { name: string; fictional: string; activity: string };
   /** What it would be plugged into at a customer's, in place of the demo data. */
   plugs: string[];
@@ -43,6 +45,7 @@ export const AGENTS: Record<AgentId, Agent> = {
     surface: "mail",
     name: "Devis → facture",
     audience: "Artisans, prestataires, tout métier qui chiffre à la demande",
+    pitch: "Une demande arrive par mail : il calcule le devis avec votre grille et prépare la réponse.",
     role: "Il transforme une demande reçue par mail en devis chiffré, prépare la réponse, puis suit le dossier jusqu’à la facture payée.",
     company: {
       name: COMPANY.name,
@@ -68,6 +71,7 @@ export const AGENTS: Record<AgentId, Agent> = {
     surface: "site",
     name: "Assistant de boutique",
     audience: "Boutiques en ligne, sites avec un espace client",
+    pitch: "Il répond aux visiteurs de votre boutique : commande, retour, recherche de produit.",
     role: "Il répond aux visiteurs sur le site : il retrouve la commande dans votre base, applique vos règles et ouvre la bonne page. Il demande avant d’agir, et passe la main quand il le faut.",
     company: {
       name: SHOP.name,
@@ -93,6 +97,7 @@ export const AGENTS: Record<AgentId, Agent> = {
     surface: "voix",
     name: "Agenda à la voix",
     audience: "Cabinets, salons, artisans : tous ceux qui ont les mains prises",
+    pitch: "Vous parlez, il cherche dans votre agenda et propose. Il n’écrit qu’après votre accord.",
     role: "Vous parlez, il cherche dans votre agenda : trouver un créneau, déplacer un rendez-vous, lire la journée. Il n’écrit rien sans votre accord.",
     company: {
       name: PRACTICE.name,

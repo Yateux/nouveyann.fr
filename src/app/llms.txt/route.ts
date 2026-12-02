@@ -3,7 +3,7 @@ import { AGENT_LIST } from "@/demo/lib/agents";
 import { projects, categories } from "@/data/projects";
 import { jobs } from "@/data/experience";
 import { getSkills } from "@/data/skills";
-import { demoPath, path, projectPath } from "@/i18n/config";
+import { agentsPath, path, projectPath } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 
 export const dynamic = "force-static";
@@ -23,9 +23,9 @@ export function GET() {
     `- [Expertise](${url(path("expertise", "fr"))}) : types de projets, méthode, technologies`,
     `- [À propos](${url(path("about", "fr"))}) : présentation, parcours, compétences`,
     `- [Contact](${url(path("contact", "fr"))}) : formulaire et réservation d'appel`,
-    `- [Agents IA](${url(demoPath)}) : mise en place d’agents IA dans les outils d’une entreprise, avec trois exemples à essayer (par mail, sur un site, à la voix), simulés avec des données fictives`,
+    `- [Agents IA](${url(agentsPath)}) : mise en place d’agents IA dans les outils d’une entreprise, avec trois exemples à essayer (par mail, sur un site, à la voix), simulés avec des données fictives`,
     ...AGENT_LIST.map(
-      (a) => `  - [${a.name}](${url(`${demoPath}/${a.slug}`)}) : ${a.page.lede}`,
+      (a) => `  - [${a.name}](${url(`${agentsPath}/${a.slug}`)}) : ${a.page.lede}`,
     ),
     "",
     "## English",

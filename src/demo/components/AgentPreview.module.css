@@ -1,0 +1,247 @@
+/* A small picture of each agent's screen, for the list of agents: enough to
+   recognise the place it works in. Decorative, the text beside it says it. */
+.frame {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border: 1px solid var(--line-soft);
+  border-radius: var(--radius);
+  background: var(--bg);
+  container-type: inline-size;
+  font-size: clamp(0.62rem, 2.05cqw, 0.92rem);
+  line-height: 1.35;
+}
+
+@media (min-width: 901px) {
+  .frame {
+    aspect-ratio: 2 / 1;
+  }
+}
+
+.window {
+  position: absolute;
+  inset: 9% 7%;
+  display: grid;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 1em;
+  background: var(--surface);
+  box-shadow: 0 0.8em 2em rgb(12 18 24 / 0.08);
+}
+
+.bar {
+  display: block;
+  height: 0.5em;
+  border-radius: 999px;
+  background: var(--line);
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  padding: 0.35em 0.8em;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--on-accent);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.chipLine {
+  border: 1px solid var(--ink);
+  background: var(--surface);
+  color: var(--ink);
+}
+
+.chip svg {
+  width: 1em;
+  height: 1em;
+}
+
+.strong {
+  font-weight: 650;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+/* ---------- Mail ---------- */
+
+.mail {
+  grid-template-columns: 34% minmax(0, 1fr);
+}
+
+.mailList {
+  display: grid;
+  align-content: start;
+  border-right: 1px solid var(--line-soft);
+}
+
+.mailRow {
+  display: grid;
+  grid-template-columns: 1.6em minmax(0, 1fr);
+  gap: 0.6em;
+  align-items: center;
+  padding: 0.8em 0.9em;
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.mailRow[data-on] {
+  background: var(--bg);
+}
+
+.dot {
+  width: 1.6em;
+  height: 1.6em;
+  border-radius: 50%;
+  background: var(--line);
+}
+
+.mailRow[data-on] .dot {
+  background: var(--ink);
+}
+
+.lines {
+  display: grid;
+  gap: 0.45em;
+}
+
+.mailBody {
+  display: grid;
+  align-content: center;
+  gap: 0.8em;
+  padding: 1em 1.1em;
+}
+
+.quote {
+  display: grid;
+  gap: 0.5em;
+  padding: 0.8em 0.9em;
+  border-radius: 0.8em;
+  background: var(--bg);
+}
+
+.quoteRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1em;
+}
+
+/* ---------- Site ---------- */
+
+.site {
+  grid-template-rows: auto minmax(0, 1fr);
+}
+
+.siteBar {
+  display: flex;
+  align-items: center;
+  gap: 0.4em;
+  padding: 0.6em 0.9em;
+  border-bottom: 1px solid var(--line-soft);
+  background: var(--bg);
+}
+
+.siteBar i {
+  width: 0.55em;
+  height: 0.55em;
+  border-radius: 50%;
+  background: var(--line);
+}
+
+.siteBody {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  align-content: start;
+  gap: 0.8em;
+  padding: 1em 42% 1em 1.1em;
+}
+
+.tile {
+  aspect-ratio: 1;
+  border-radius: 0.6em;
+  background: var(--bg);
+}
+
+.chat {
+  position: absolute;
+  right: 4%;
+  bottom: 8%;
+  display: grid;
+  gap: 0.5em;
+  width: 37%;
+  padding: 0.8em;
+  border: 1px solid var(--line);
+  border-radius: 1em;
+  background: var(--surface);
+  box-shadow: 0 0.6em 1.6em rgb(12 18 24 / 0.14);
+}
+
+.bubble {
+  padding: 0.5em 0.75em;
+  border-radius: 0.9em;
+  background: var(--bg);
+}
+
+.bubbleMe {
+  justify-self: end;
+  background: var(--ink);
+  color: var(--on-accent);
+}
+
+/* ---------- Voice ---------- */
+
+.voice {
+  grid-template-columns: minmax(0, 1fr) 36%;
+}
+
+.week {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 0.35em;
+  padding: 1em 0.9em;
+  border-right: 1px solid var(--line-soft);
+}
+
+.day {
+  display: grid;
+  grid-template-rows: repeat(6, 1fr);
+  gap: 0.3em;
+}
+
+.slot {
+  border-radius: 0.35em;
+  background: var(--ink);
+}
+
+.slotGhost {
+  border: 0.12em dashed var(--ink);
+  background: transparent;
+}
+
+.speak {
+  display: grid;
+  align-content: center;
+  justify-items: start;
+  gap: 0.8em;
+  padding: 1em;
+}
+
+.mic {
+  display: grid;
+  width: 3em;
+  height: 3em;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--on-accent);
+}
+
+.mic svg {
+  width: 1.4em;
+  height: 1.4em;
+}

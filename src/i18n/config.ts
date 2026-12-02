@@ -23,8 +23,8 @@ export const routes = {
   privacy: { fr: "/politique-de-confidentialite", en: "/en/privacy-policy" },
 } as const;
 
-/** The demo of the quote agent. French only, so it is not in the table. */
-export const demoPath = "/demo";
+/** The AI agents page and its demos. French only, so not in the table. */
+export const agentsPath = "/agents-ia";
 
 export type RouteKey = keyof typeof routes;
 

@@ -5,7 +5,7 @@ import { NewTab } from "@/components/ui/NewTab";
 import { externalLinks, isPlaceholder, siteConfig } from "@/data/site";
 import { safeUrl } from "@/lib/safeUrl";
 import { emailHref } from "@/lib/links";
-import { defaultLocale, demoPath, path, type Locale } from "@/i18n/config";
+import { defaultLocale, agentsPath, path, type Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 
 export function Footer({ locale = defaultLocale }: { locale?: Locale } = {}) {
@@ -19,7 +19,7 @@ export function Footer({ locale = defaultLocale }: { locale?: Locale } = {}) {
   });
 
   const legal = [
-    ...(locale === "fr" ? [{ href: demoPath, label: "Agents IA" }] : []),
+    ...(locale === "fr" ? [{ href: agentsPath, label: "Agents IA" }] : []),
     { href: path("legalNotice", locale), label: t.footer.legalNotice },
     { href: path("privacy", locale), label: t.footer.privacy },
   ];

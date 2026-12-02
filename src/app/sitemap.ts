@@ -3,7 +3,7 @@ import { siteConfig } from "@/data/site";
 import { projects } from "@/data/projects";
 import { AGENT_LIST } from "@/demo/lib/agents";
 import {
-  demoPath,
+  agentsPath,
   locales,
   path,
   projectPath,
@@ -42,7 +42,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   );
 
   // French only: no alternates.
-  const demos = [demoPath, ...AGENT_LIST.map((a) => `${demoPath}/${a.slug}`)].map(
+  const demos = [agentsPath, ...AGENT_LIST.map((a) => `${agentsPath}/${a.slug}`)].map(
     (p) => ({
       url: url(p),
       changeFrequency: "yearly" as const,
