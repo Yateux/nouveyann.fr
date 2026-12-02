@@ -8,7 +8,7 @@ export type Service = {
   visual?: ServiceVisualKind;
 };
 
-export type ServiceVisualKind = "extract" | "redesign" | "upkeep";
+export type ServiceVisualKind = "flow" | "redesign" | "upkeep";
 
 export const services: Service[] = [
   {
@@ -33,7 +33,7 @@ export const services: Service[] = [
     title: "Intégration IA",
     description:
       "Automatiser des tâches et brancher l’IA dans vos outils : mails, documents, devis.",
-    visual: "extract",
+    visual: "flow",
   },
   {
     title: "Applications mobiles",
