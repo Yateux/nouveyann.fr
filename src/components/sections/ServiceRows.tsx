@@ -111,7 +111,7 @@ export function ServiceRows({
                   <ArrowRight aria-hidden="true" className="ico" />
                 </Link>
               ) : (
-                <>
+                <div className="flex flex-wrap gap-x-6 gap-y-2 whitespace-nowrap">
                   {service.demoHref ? (
                     <Link href={service.demoHref} className="go">
                       <span className="link-underline">
@@ -121,7 +121,7 @@ export function ServiceRows({
                     </Link>
                   ) : null}
                   {conversations[(loop ?? 0) % conversations.length]}
-                </>
+                </div>
               )}
             </div>
 

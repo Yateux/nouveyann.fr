@@ -265,6 +265,30 @@
     transform: scale(0.97);
   }
 
+  /* Two buttons that go together stay on one line, on a phone too: they
+     share the width instead of stacking. */
+  .btn-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  @media (max-width: 560px) {
+    .btn-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .btn-row .btn {
+      min-width: 0;
+      padding-inline: 12px;
+      gap: 6px;
+      font-size: 0.9rem;
+      white-space: nowrap;
+    }
+  }
+
   .btn:disabled {
     opacity: 0.6;
     cursor: default;
@@ -385,9 +409,9 @@
     left: calc(12px + env(safe-area-inset-left, 0px));
     bottom: calc(clamp(12px, 2vh, 20px) + env(safe-area-inset-bottom, 0px));
     z-index: 40;
-    /* As wide as its five entries, never wider: they sit close together. */
+    /* As wide as its entries, never wider: they sit close together. */
     display: flex;
-    max-width: 336px;
+    max-width: 384px;
     margin-inline: auto;
     padding: 6px 8px;
     border-radius: 999px;
@@ -421,7 +445,7 @@
     height: var(--dock-height);
     border-radius: 999px;
     font-weight: 600;
-    font-size: 0.64rem;
+    font-size: 0.62rem;
     line-height: 1;
     white-space: nowrap;
     transition:

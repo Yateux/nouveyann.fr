@@ -77,7 +77,7 @@ export default function AgentsPage() {
             où elle se fait : votre boîte mail, votre site, votre agenda.
           </p>
           <div
-            className="flex flex-wrap gap-3 pt-2"
+            className="btn-row pt-2"
             style={{ "--i": 2 } as CSSProperties}
           >
             <a href="#exemples" className="btn btn-solid">

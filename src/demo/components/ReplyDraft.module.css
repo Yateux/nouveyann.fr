@@ -90,3 +90,23 @@
   height: 18px;
   margin-top: 2px;
 }
+
+/* On a phone the two buttons share one line: the reminder that nothing is
+   really sent stays in the message that follows. */
+@media (max-width: 560px) {
+  .foot :global(button) {
+    min-width: 0;
+    padding-inline: 14px;
+    font-size: 0.9rem;
+    white-space: nowrap;
+  }
+
+  .foot > div {
+    flex-wrap: nowrap;
+    gap: 8px;
+  }
+
+  .wide {
+    display: none;
+  }
+}

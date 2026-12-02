@@ -94,7 +94,8 @@ export function ReplyDraft({
                 onSend();
               }}
             >
-              Valider et envoyer (simulé)
+              Valider et envoyer
+              <span className={styles.wide}> (simulé)</span>
             </button>
             <button
               type="button"

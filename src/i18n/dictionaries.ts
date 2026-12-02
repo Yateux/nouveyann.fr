@@ -217,13 +217,13 @@ const fr: Dictionary = {
   expertise: {
     metaTitle: "Expertise : sites web, e-commerce et applications",
     metaDescription:
-      "Sites web, e-commerce, applications web et mobiles, intégration IA, refonte et maintenance : ce que conçoit et développe Yann Nouve, lead développeur fullstack freelance.",
+      "Sites web, e-commerce, applications web et mobiles, agents IA, refonte et maintenance : ce que conçoit et développe Yann Nouve, lead développeur fullstack freelance.",
     label: "Expertise",
     title: "Ce que je fais.",
     lead: "J’accompagne directement les entrepreneurs, les commerces et les entreprises dans la création de leurs produits digitaux : sites web, boutiques en ligne, applications web et mobiles.",
     seeProjects: (count) =>
       count > 1 ? `Voir les ${count} projets` : "Voir le projet",
-    seeDemo: "Voir des agents en démo",
+    seeDemo: "Voir les démos",
     technologies: "Technologies",
     redesign: { before: "Avant", after: "Après" },
     maintenance: ["Mises à jour", "Correctifs", "Évolutions"],
@@ -425,13 +425,13 @@ const en: Dictionary = {
   expertise: {
     metaTitle: "Expertise: websites, online stores and apps",
     metaDescription:
-      "Websites, online stores, web and mobile apps, AI integration, redesign and maintenance: what Yann Nouve, freelance lead full-stack developer near Paris, builds.",
+      "Websites, online stores, web and mobile apps, AI agents, redesign and maintenance: what Yann Nouve, freelance lead full-stack developer near Paris, builds.",
     label: "Expertise",
     title: "What I do.",
     lead: "I work directly with founders, local businesses and companies on their digital products: websites, online stores, web and mobile applications.",
     seeProjects: (count) =>
       count > 1 ? `See all ${count} projects` : "See the project",
-    seeDemo: "See agents in demo (in French)",
+    seeDemo: "See the demos (French)",
     technologies: "Stack",
     redesign: { before: "Before", after: "After" },
     maintenance: ["Updates", "Fixes", "New features"],
