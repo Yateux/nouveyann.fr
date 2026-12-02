@@ -170,3 +170,11 @@
 .log {
   margin-top: 16px;
 }
+
+/* On a phone every pixel of width counts: the reading pane gives its
+   margins to what it holds. */
+@media (max-width: 560px) {
+  .reader {
+    padding: 14px 12px;
+  }
+}

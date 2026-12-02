@@ -1,5 +1,7 @@
 .sheet {
-  padding: clamp(16px, 2.6vw, 28px);
+  /* The sheet adapts to the room it is given, not to the screen. */
+  container-type: inline-size;
+  padding: clamp(14px, 2.6vw, 28px);
   border: 1px solid var(--line);
   border-radius: 12px;
   background: var(--surface);
@@ -174,4 +176,28 @@
   color: var(--muted);
   font-size: 0.84rem;
   line-height: 1.5;
+}
+
+/* Too narrow for four columns: the designation and its total stay, the
+   quantity and the unit price step aside. Nothing is cut at the edge. */
+@container (max-width: 430px) {
+  .table th:nth-child(2),
+  .table td:nth-child(2),
+  .table th:nth-child(3),
+  .table td:nth-child(3) {
+    display: none;
+  }
+
+  .table {
+    font-size: 0.92rem;
+  }
+
+  .totals {
+    width: 100%;
+  }
+
+  .meta {
+    display: grid;
+    gap: 4px;
+  }
 }

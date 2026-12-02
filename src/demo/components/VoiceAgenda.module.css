@@ -5,14 +5,28 @@
   align-items: start;
 }
 
+/* On a wide screen the diary holds the left, the voice and its workings the
+   right. On a phone they follow each other: voice, diary right under the
+   answer, then the workings. */
 @media (min-width: 1040px) {
   .stage {
     grid-template-columns: minmax(0, 1fr) 400px;
+    grid-template-areas:
+      "diary voice"
+      "diary hood";
+    grid-template-rows: auto 1fr;
   }
 
-  /* The diary on the left, where the eye goes to check what was said. */
   .voice {
-    order: 2;
+    grid-area: voice;
+  }
+
+  .diary {
+    grid-area: diary;
+  }
+
+  .hood {
+    grid-area: hood;
   }
 }
 
@@ -169,6 +183,8 @@
 .exchange {
   display: grid;
   gap: 14px;
+  /* Brought to the top of the screen on a phone, clear of its edge. */
+  scroll-margin-top: 12px;
   margin-top: 20px;
   padding-top: 18px;
   border-top: 1px solid var(--line);
@@ -327,6 +343,15 @@
   box-shadow: inset 0 -2px 0 var(--ink);
 }
 
+/* The hours stay in sight while the week slides sideways. */
+.hours,
+.corner {
+  position: sticky;
+  left: 0;
+  z-index: 2;
+  background: var(--surface);
+}
+
 .hours {
   display: grid;
   grid-template-rows: repeat(18, var(--slot));
@@ -456,4 +481,73 @@
 
 .log {
   margin-top: 16px;
+}
+
+.thinking {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--muted);
+  font-size: 0.93rem;
+}
+
+.spinner {
+  width: 14px;
+  height: 14px;
+  border: 2px solid var(--line);
+  border-top-color: var(--ink);
+  border-radius: 50%;
+  animation: spin 800ms linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ---------- Under the hood ---------- */
+
+.hood {
+  padding: clamp(16px, 2.4vw, 22px);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--bg);
+}
+
+.hoodTitle {
+  font-size: 1.15rem;
+  line-height: 1.3;
+  font-weight: 600;
+}
+
+.hoodText {
+  margin: 4px 0 18px;
+  color: var(--muted);
+  font-size: 0.93rem;
+}
+
+/* On a phone the week is kept short, so the answer above it and the slot it
+   is about fit on one screen. */
+@media (max-width: 1039px) {
+  .week {
+    --slot: 20px;
+    min-width: 600px;
+  }
+
+  .appt {
+    font-size: 0.7rem;
+  }
+
+  .appt span {
+    display: none;
+  }
+
+  .dayHead {
+    padding: 8px 6px 6px;
+  }
+
+  .diaryHead {
+    padding: 10px 14px;
+  }
 }

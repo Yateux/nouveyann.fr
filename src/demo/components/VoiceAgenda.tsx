@@ -56,21 +56,31 @@ type Exchange = {
 };
 
 /** The week of the practice, with what the voice just changed or proposes. */
-function Week({ shown, focus }: { shown: Shown[]; focus: string | null }) {
+function Week({
+  shown,
+  focus,
+  region,
+}: {
+  shown: Shown[];
+  focus: string | null;
+  region: React.RefObject<HTMLDivElement | null>;
+}) {
   return (
     <div
+      ref={region}
       className={styles.scroll}
       tabIndex={0}
       role="region"
       aria-label="Agenda de la semaine"
     >
       <div className={styles.week}>
-        <span />
+        <span className={styles.corner} />
         {WEEK.map((day) => (
           <h3
             key={day}
             className={styles.dayHead}
             data-focus={day === focus ? "" : undefined}
+            data-mark={day === focus ? "" : undefined}
           >
             {dayName(day)}
             <span>{dayNumber.format(new Date(`${day}T00:00:00Z`))}</span>
@@ -108,6 +118,7 @@ function Week({ shown, focus }: { shown: Shown[]; focus: string | null }) {
                   key={`${appointment.id}-${appointment.state ?? ""}`}
                   className={styles.appt}
                   data-state={appointment.state}
+                  data-mark={appointment.state ? "" : undefined}
                   style={{
                     gridRow: `${rowOf(appointment.start)} / span ${appointment.duration / HOURS.step}`,
                   }}
@@ -141,7 +152,11 @@ export function VoiceAgenda() {
   const [exchange, setExchange] = useState<Exchange | null>(null);
   const [used, setUsed] = useState<string[]>([]);
   const [log, setLog] = useState<LogEntry[]>([]);
+  /** Between the click on a confirmation and the diary being written. */
+  const [writing, setWriting] = useState(false);
   const generation = useRef(0);
+  const exchangeRef = useRef<HTMLDivElement>(null);
+  const region = useRef<HTMLDivElement>(null);
 
   useEffect(
     () => () => {
@@ -149,6 +164,38 @@ export function VoiceAgenda() {
     },
     [],
   );
+
+  const settled = exchange !== null && exchange.done >= STEPS;
+  const outcomeText = exchange?.outcome?.text;
+
+  // On a phone the diary sits under the answer and is wider than the screen.
+  // When there is something to look at (a proposal, then the change itself),
+  // the answer goes to the top of the screen, the diary right under it, and
+  // the week slides to the day concerned. The page is never moved sideways.
+  useEffect(() => {
+    if (!settled) return;
+    const frame = requestAnimationFrame(() => {
+      const scroller = region.current;
+      // What is new comes first: the proposed or changed slot, before the
+      // one it replaces.
+      const mark =
+        scroller?.querySelector<HTMLElement>(
+          '[data-state="ghost"], [data-state="changed"]',
+        ) ?? scroller?.querySelector<HTMLElement>("[data-mark]");
+      if (scroller && mark && scroller.scrollWidth > scroller.clientWidth) {
+        const left =
+          mark.getBoundingClientRect().left -
+          scroller.getBoundingClientRect().left +
+          scroller.scrollLeft -
+          (scroller.clientWidth - mark.offsetWidth) / 2;
+        scroller.scrollTo({ left, behavior: "smooth" });
+      }
+      if (window.matchMedia("(max-width: 1039px)").matches) {
+        exchangeRef.current?.scrollIntoView({ block: "start" });
+      }
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [settled, outcomeText, changed]);
 
   const agent = AGENTS.agenda;
   const ready = exchange !== null && exchange.done >= STEPS;
@@ -221,11 +268,10 @@ export function VoiceAgenda() {
     }
   }
 
-  function accept(choice?: Appointment) {
+  async function accept(choice?: Appointment) {
     if (!exchange) return;
+    const mine = generation.current;
     const result = apply(appointments, exchange.proposal, choice);
-    setAppointments(result.appointments);
-    setChanged(result.changed);
     const text =
       exchange.proposal.kind === "cancel"
         ? `${exchange.proposal.list.length} rendez-vous annulés, ${exchange.proposal.list.length} SMS préparés pour les patients (simulé).`
@@ -234,11 +280,19 @@ export function VoiceAgenda() {
           : choice
             ? `${choice.who} est noté ${dayName(choice.day)} à ${formatTime(choice.start)} (simulé).`
             : "";
-    setExchange({ ...exchange, outcome: { text } });
     record(exchange.command, {
       label: `Confirmé à l’écran : ${text}`,
       duration: null,
     });
+    // The diary is written a beat after the click, so the change is seen
+    // happening rather than found already done.
+    setWriting(true);
+    await wait(650);
+    if (generation.current !== mine) return;
+    setAppointments(result.appointments);
+    setChanged(result.changed);
+    setWriting(false);
+    setExchange((current) => current && { ...current, outcome: { text } });
   }
 
   function decline() {
@@ -260,6 +314,7 @@ export function VoiceAgenda() {
     setExchange(null);
     setUsed([]);
     setLog([]);
+    setWriting(false);
   }
 
   // What the diary shows: what is written, plus what is only proposed.
@@ -376,7 +431,7 @@ export function VoiceAgenda() {
                 key={command.id}
                 type="button"
                 className={styles.phrase}
-                disabled={busy || pending || used.includes(command.id)}
+                disabled={busy || pending || writing || used.includes(command.id)}
                 onClick={() => say(command)}
               >
                 <Quote aria-hidden="true" />
@@ -394,8 +449,15 @@ export function VoiceAgenda() {
           </p>
 
           {exchange && !exchange.listening ? (
-            <div className={styles.exchange}>
+            <div ref={exchangeRef} className={styles.exchange}>
               <p className={styles.heard}>« {exchange.command.text} »</p>
+
+              {busy ? (
+                <p className={styles.thinking}>
+                  <span className={styles.spinner} aria-hidden="true" />
+                  {steps[Math.min(exchange.done, STEPS - 1)]!.label}…
+                </p>
+              ) : null}
 
               {ready && proposal ? (
                 <div className={styles.reply}>
@@ -403,7 +465,7 @@ export function VoiceAgenda() {
                   <div>
                     <p>{proposal.say}</p>
 
-                    {pending && proposal.kind === "slots" ? (
+                    {pending && !writing && proposal.kind === "slots" ? (
                       <div className={styles.choices}>
                         {proposal.options.map((option) => (
                           <button
@@ -426,6 +488,7 @@ export function VoiceAgenda() {
                     ) : null}
 
                     {pending &&
+                    !writing &&
                     (proposal.kind === "move" || proposal.kind === "cancel") ? (
                       <div className={styles.choices}>
                         <button
@@ -447,6 +510,13 @@ export function VoiceAgenda() {
                       </div>
                     ) : null}
 
+                    {writing ? (
+                      <p className={styles.thinking} style={{ marginTop: 10 }}>
+                        <span className={styles.spinner} aria-hidden="true" />
+                        J’écris dans l’agenda…
+                      </p>
+                    ) : null}
+
                     {exchange.outcome ? (
                       <p
                         className={`${styles.outcome} ${exchange.outcome.quiet ? styles.outcomeQuiet : ""}`}
@@ -460,19 +530,8 @@ export function VoiceAgenda() {
                   </div>
                 </div>
               ) : null}
-              <p className={styles.sayLabel}>Sous le capot</p>
-              <Trace
-                steps={steps}
-                done={exchange.done}
-                running={busy}
-                durations={exchange.durations}
-              />
             </div>
           ) : null}
-
-          <button type="button" className={styles.reset} onClick={reset}>
-            Réinitialiser la démo
-          </button>
         </section>
 
         <section className={styles.diary} aria-labelledby="diary-title">
@@ -484,7 +543,7 @@ export function VoiceAgenda() {
               {PRACTICE.activity} · semaine du 11 au 15 janvier 2027
             </p>
           </div>
-          <Week shown={shown} focus={focus} />
+          <Week shown={shown} focus={focus} region={region} />
           <p className={styles.legend}>
             <span>
               <i aria-hidden="true" />
@@ -500,6 +559,26 @@ export function VoiceAgenda() {
             </span>
           </p>
         </section>
+
+        <aside className={styles.hood} aria-labelledby="hood-title">
+          <h2 id="hood-title" className={styles.hoodTitle}>
+            Sous le capot
+          </h2>
+          <p className={styles.hoodText}>
+            {exchange
+              ? "Ce qui s’est passé entre la phrase et la proposition."
+              : "Dites une phrase : chaque étape s’éclaire ici, avec qui la fait."}
+          </p>
+          <Trace
+            steps={steps}
+            done={exchange?.done ?? 0}
+            running={busy}
+            durations={exchange?.durations ?? []}
+          />
+          <button type="button" className={styles.reset} onClick={reset}>
+            Réinitialiser la démo
+          </button>
+        </aside>
       </div>
 
       <div className={styles.log}>
