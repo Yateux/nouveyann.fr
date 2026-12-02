@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { siteConfig } from "@/data/site";
 import { projects } from "@/data/projects";
+import { AGENT_LIST } from "@/demo/lib/agents";
 import {
   demoPath,
   locales,
@@ -41,13 +42,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
   );
 
   // French only: no alternates.
-  const demo = {
-    url: url(demoPath),
-    changeFrequency: "yearly" as const,
-    priority: 0.7,
-  };
+  const demos = [demoPath, ...AGENT_LIST.map((a) => `${demoPath}/${a.slug}`)].map(
+    (p) => ({
+      url: url(p),
+      changeFrequency: "yearly" as const,
+      priority: 0.7,
+    }),
+  );
 
-  return [...pages, demo, ...caseStudies].map((entry) => ({
+  return [...pages, ...demos, ...caseStudies].map((entry) => ({
     ...entry,
     lastModified,
   }));

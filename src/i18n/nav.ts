@@ -1,4 +1,10 @@
-import { path, routes, type Locale, type RouteKey } from "@/i18n/config";
+import {
+  demoPath,
+  path,
+  routes,
+  type Locale,
+  type RouteKey,
+} from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 
 export type NavLink = { href: string; label: string };
@@ -9,6 +15,8 @@ export function getNav(locale: Locale): NavLink[] {
   return [
     { href: path("projects", locale), label: t.projects },
     { href: path("expertise", locale), label: t.expertise },
+    // The demos exist in French only: no entry in the English menu.
+    ...(locale === "fr" ? [{ href: demoPath, label: "Démos" }] : []),
     { href: path("about", locale), label: t.about },
     { href: path("contact", locale), label: t.contact },
   ];

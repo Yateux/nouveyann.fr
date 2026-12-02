@@ -1,11 +1,18 @@
 "use client";
 
 import { useEffect, useMemo, useReducer, useRef } from "react";
+import Link from "next/link";
 import { AgentLog } from "@/demo/components/AgentLog";
 import { AgentPanel } from "@/demo/components/AgentPanel";
 import { MailList } from "@/demo/components/MailList";
 import { simulatedDuration } from "@/demo/lib/agent";
-import { AGENT_LIST, AGENTS, type Agent } from "@/demo/lib/agents";
+import {
+  AGENT_LIST,
+  AGENTS,
+  type Agent,
+  type AgentId,
+} from "@/demo/lib/agents";
+import { DemoPaperProvider, type PaperProvider } from "@/demo/lib/admin/provider";
 import { DEMO_TODAY } from "@/demo/lib/company";
 import { formatDay } from "@/demo/lib/dates";
 import { DemoExtractionProvider } from "@/demo/lib/extraction/demoProvider";
@@ -25,18 +32,20 @@ const wait = (ms: number) =>
 
 const now = () => new Date().toLocaleTimeString("fr-FR");
 
-/** The demo: pick an agent, open a mail of its inbox, watch it work. */
-export function Workspace() {
-  const [state, dispatch] = useReducer(reducer, undefined, initialState);
-  // The two places an AI would be called. Swap a provider for one that calls
-  // a model and the rest of the screen stays as it is.
+/** One agent on its inbox: open a mail, launch the agent, watch it work. */
+export function Workspace({ agentId }: { agentId: AgentId }) {
+  const [state, dispatch] = useReducer(reducer, agentId, initialState);
+  // The places an AI would be called, one per agent. Swap a provider for one
+  // that calls a model and the rest of the screen stays as it is.
   const providers = useMemo<{
     extraction: ExtractionProvider;
     triage: TriageProvider;
+    paper: PaperProvider;
   }>(
     () => ({
       extraction: new DemoExtractionProvider(),
       triage: new DemoTriageProvider(),
+      paper: new DemoPaperProvider(),
     }),
     [],
   );
@@ -54,7 +63,7 @@ export function Workspace() {
 
   const agent = AGENTS[state.agent];
   const email =
-    agent.emails.find((item) => item.id === state.selected[agent.id]) ??
+    agent.emails.find((item) => item.id === state.selected) ??
     agent.emails[0]!;
   const run = state.runs[email.id]!;
 
@@ -65,11 +74,12 @@ export function Workspace() {
     for (let index = 0; index < owner.steps.length; index++) {
       const step = owner.steps[index]!;
       const duration = simulatedDuration(target.id, index);
-      const [extraction, triage] = await Promise.all([
+      const [extraction, triage, paper] = await Promise.all([
         step.id === "extract"
           ? providers.extraction.extract(target)
           : undefined,
         step.id === "classify" ? providers.triage.triage(target) : undefined,
+        step.id === "parse" ? providers.paper.read(target) : undefined,
         wait(duration),
       ]);
       if (generation.current !== mine) return;
@@ -81,6 +91,7 @@ export function Workspace() {
         time: now(),
         extraction,
         triage,
+        paper,
       });
     }
   }
@@ -104,46 +115,30 @@ export function Workspace() {
     run.status === "running"
       ? `Étape ${Math.min(run.done + 1, agent.steps.length)} sur ${agent.steps.length} : ${step.label}`
       : run.status === "awaiting"
-        ? "L’agent a terminé. Le brouillon attend votre validation."
+        ? "L’agent a terminé. Sa proposition attend votre validation."
         : "";
 
   return (
     <div>
-      <header className={styles.header}>
-        <h1 className={styles.title}>L’agent prépare, vous validez.</h1>
-        <p className={styles.lede}>
-          Deux agents à essayer, chacun sur la boîte mail d’une entreprise
-          fictive. Ouvrez un message, lancez l’agent : il lit, prépare la
-          réponse et s’arrête avant l’envoi.
-        </p>
-      </header>
-
-      <div role="tablist" aria-label="Agent à essayer" className={styles.agents}>
+      <nav aria-label="Les agents de la démo" className={styles.agents}>
         {AGENT_LIST.map((item) => (
-          <button
+          <Link
             key={item.id}
-            type="button"
-            role="tab"
-            id={`agent-tab-${item.id}`}
-            aria-selected={item.id === agent.id}
-            aria-controls="mailbox"
+            href={`/demo/${item.slug}`}
+            aria-current={item.id === agent.id ? "page" : undefined}
             className={styles.agentTab}
-            onClick={() => dispatch({ type: "agent", agent: item.id })}
+            // Changing agent keeps the reader where the mailbox is.
+            scroll={false}
           >
             <span className={styles.agentName}>{item.name}</span>
             <span className={styles.agentFor}>
               {item.company.name} · {item.company.activity.toLowerCase()}
             </span>
-          </button>
+          </Link>
         ))}
-      </div>
+      </nav>
 
-      <div
-        id="mailbox"
-        role="tabpanel"
-        aria-labelledby={`agent-tab-${agent.id}`}
-        className={styles.app}
-      >
+      <div className={styles.app}>
         <div className={styles.bar}>
           <div className={styles.owner}>
             <span className={styles.ownerMark} aria-hidden="true">
@@ -218,6 +213,7 @@ export function Workspace() {
               sources={{
                 extraction: providers.extraction.name,
                 triage: providers.triage.name,
+                paper: providers.paper.name,
               }}
               onLaunch={() => launch(agent, email)}
               onVat={(rate) => dispatch({ type: "vat", rate })}

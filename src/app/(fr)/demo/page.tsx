@@ -1,19 +1,22 @@
 import type { Metadata } from "next";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { JsonLd } from "@/components/ui/JsonLd";
+import { PageHeader } from "@/components/ui/PageHeader";
 import { CTA } from "@/components/sections/CTA";
 import { DemoBadge } from "@/demo/components/DemoBadge";
 import { HowItWorks } from "@/demo/components/HowItWorks";
-import { Workspace } from "@/demo/components/Workspace";
 import theme from "@/demo/components/theme.module.css";
+import { AGENT_LIST } from "@/demo/lib/agents";
 import { breadcrumbJsonLd } from "@/lib/jsonLd";
 import { demoPath } from "@/i18n/config";
 
-const TITLE = "Démo : des agents IA sur une boîte mail";
+const TITLE = "Démos : trois agents IA à essayer";
 const DESCRIPTION =
-  "Démo simulée de deux agents : du mail au devis puis à la facture, et le support client d’une boutique en ligne. Validation humaine, entreprises et données fictives.";
+  "Trois démos simulées d’agents IA : du mail au devis puis à la facture, le support client d’une boutique, les papiers et les échéances. Validation humaine, données fictives.";
 
-// The demo exists in French only: no English alternate to announce.
+// The demos exist in French only: no English alternate to announce.
 export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
@@ -33,12 +36,46 @@ export const metadata: Metadata = {
   },
 };
 
-export default function DemoPage() {
+export default function DemosPage() {
   return (
     <>
+      <PageHeader
+        title="Trois agents à essayer."
+        lead="Chacun travaille sur la boîte mail d’une entreprise fictive : il lit, prépare, puis s’arrête avant d’agir. C’est vous qui validez."
+      />
+
       <Container className={theme.root}>
         <DemoBadge />
-        <Workspace />
+
+        <ul className="pt-[clamp(20px,3vw,32px)]">
+          {AGENT_LIST.map((agent) => (
+            <li
+              key={agent.id}
+              className="grid gap-x-[clamp(24px,4vw,64px)] gap-y-3 border-t border-rule py-[clamp(24px,3.5vw,40px)] min-[901px]:grid-cols-[minmax(0,4fr)_minmax(0,8fr)]"
+            >
+              <div className="flex min-w-0 flex-col gap-1">
+                <h2 className="text-headline-lg">{agent.name}</h2>
+                <p className="text-ink-muted">
+                  {agent.company.name} ({agent.company.fictional}),{" "}
+                  {agent.company.activity.toLowerCase()}
+                </p>
+              </div>
+              <div className="flex min-w-0 flex-col items-start gap-3">
+                <p className="max-w-[40rem] text-body-lg">{agent.page.lede}</p>
+                <p className="max-w-[40rem] text-ink-muted">
+                  Pour qui : {agent.audience.toLowerCase()}.
+                </p>
+                <Link href={`${demoPath}/${agent.slug}`} className="go">
+                  <span className="link-underline">
+                    Essayer l’agent {agent.name}
+                  </span>
+                  <ArrowRight aria-hidden="true" className="ico" />
+                </Link>
+              </div>
+            </li>
+          ))}
+        </ul>
+
         <div className="sec">
           <HowItWorks />
         </div>
@@ -49,7 +86,7 @@ export default function DemoPage() {
       <JsonLd
         data={breadcrumbJsonLd([
           { name: "Accueil", path: "/" },
-          { name: "Démo", path: demoPath },
+          { name: "Démos", path: demoPath },
         ])}
       />
     </>

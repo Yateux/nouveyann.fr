@@ -237,3 +237,97 @@
     gap: 10px;
   }
 }
+
+/* ---------- The paperwork agent ---------- */
+
+.checks {
+  display: grid;
+  gap: 8px;
+  margin-top: 12px;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.checks li {
+  padding-left: 14px;
+  border-left: 1px solid var(--line);
+}
+
+.actions {
+  display: grid;
+  gap: 2px;
+}
+
+.action {
+  display: grid;
+  grid-template-columns: 20px minmax(0, 1fr);
+  gap: 12px;
+  align-items: start;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.action:last-child {
+  border-bottom: 0;
+}
+
+.action svg {
+  width: 20px;
+  height: 20px;
+  margin-top: 2px;
+  color: var(--muted);
+}
+
+.actionWhat {
+  display: block;
+  font-weight: 600;
+}
+
+.actionWhere {
+  display: block;
+  color: var(--muted);
+  font-size: 0.93rem;
+}
+
+.planFoot {
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line-soft);
+}
+
+.done {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  color: var(--ok);
+  font-weight: 600;
+}
+
+.done svg {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+}
+
+/* ---------- What follows a sent quote, folded ---------- */
+
+.more {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+
+.more summary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.more[open] summary {
+  margin-bottom: 12px;
+}

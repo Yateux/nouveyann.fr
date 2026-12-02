@@ -1,4 +1,5 @@
 import { siteConfig } from "@/data/site";
+import { AGENT_LIST } from "@/demo/lib/agents";
 import { projects, categories } from "@/data/projects";
 import { jobs } from "@/data/experience";
 import { getSkills } from "@/data/skills";
@@ -22,7 +23,10 @@ export function GET() {
     `- [Expertise](${url(path("expertise", "fr"))}) : types de projets, méthode, technologies`,
     `- [À propos](${url(path("about", "fr"))}) : présentation, parcours, compétences`,
     `- [Contact](${url(path("contact", "fr"))}) : formulaire et réservation d'appel`,
-    `- [Démo](${url(demoPath)}) : deux agents (devis → facture, support client), démo simulée avec des entreprises et des données fictives`,
+    `- [Démos](${url(demoPath)}) : trois agents IA à essayer, simulés avec des entreprises et des données fictives`,
+    ...AGENT_LIST.map(
+      (a) => `  - [${a.name}](${url(`${demoPath}/${a.slug}`)}) : ${a.page.lede}`,
+    ),
     "",
     "## English",
     "",

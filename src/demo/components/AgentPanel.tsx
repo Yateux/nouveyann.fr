@@ -1,9 +1,18 @@
 import type { ReactNode } from "react";
-import { Check, CornerUpRight, Sparkles, UserCheck } from "lucide-react";
+import {
+  Archive,
+  CalendarPlus,
+  Check,
+  CornerUpRight,
+  FolderInput,
+  Sparkles,
+  UserCheck,
+} from "lucide-react";
 import { DocumentSheet } from "@/demo/components/DocumentSheet";
 import { FactSheet } from "@/demo/components/FactSheet";
 import { FollowUp } from "@/demo/components/FollowUp";
 import { ReplyDraft } from "@/demo/components/ReplyDraft";
+import type { PaperKind } from "@/demo/lib/admin/types";
 import type { Agent, StepId } from "@/demo/lib/agents";
 import { DEMO_TODAY, VAT_RATES } from "@/demo/lib/company";
 import { formatDay, formatSlot } from "@/demo/lib/dates";
@@ -37,6 +46,13 @@ const TONE: Record<Tone, { label: string; chip: string }> = {
   mécontent: { label: "Mécontent", chip: `${ui.chip} ${ui.chipWarn}` },
 };
 
+const PAPER_KIND: Record<PaperKind, string> = {
+  facture: "Facture",
+  échéance: "Avis d’échéance",
+  cotisations: "Appel de cotisations",
+  publicité: "Publicité",
+};
+
 type StepState = "pending" | "running" | "done" | "waiting";
 
 /**
@@ -61,7 +77,7 @@ export function AgentPanel({
   run: Run;
   vatRate: number;
   /** Where the AI part of each agent comes from, as the provider names it. */
-  sources: { extraction: string; triage: string };
+  sources: { extraction: string; triage: string; paper: string };
   onLaunch: () => void;
   onVat: (rate: number) => void;
   onEdit: (reply: string) => void;
@@ -83,7 +99,120 @@ export function AgentPanel({
   }
 
   function output(id: StepId): ReactNode {
-    const { extraction, outcome, triage, order, decision } = run;
+    const { extraction, outcome, triage, order, decision, paper, plan } = run;
+
+    if (id === "parse" && paper) {
+      return (
+        <FactSheet
+          title="Papier lu"
+          source={sources.paper}
+          groups={[
+            {
+              title: "Document",
+              fields: [
+                { term: "Nature", value: PAPER_KIND[paper.kind] },
+                { term: "Émetteur", value: paper.issuer },
+                { term: "Référence", value: paper.reference },
+              ],
+            },
+            {
+              title: "À retenir",
+              fields: [
+                {
+                  term: "Montant",
+                  value: paper.amount === null ? null : formatEuro(paper.amount),
+                },
+                {
+                  term: "Échéance",
+                  value: paper.dueOn ? formatDay(paper.dueOn) : null,
+                },
+                { term: "Paiement", value: paper.payment },
+              ],
+            },
+          ]}
+          confidence={paper.confidence}
+        />
+      );
+    }
+
+    if (id === "check" && plan) {
+      return (
+        <div className={`${ui.sheet} ${ui.reveal}`}>
+          <div
+            className={`${ui.rule} ${plan.attention ? ui.ruleEscalated : ui.ruleOk}`}
+          >
+            <p className={ui.ruleLabel}>Résultat : {plan.verdict}</p>
+          </div>
+          <ul className={styles.checks}>
+            {plan.checks.map((check) => (
+              <li key={check}>{check}</li>
+            ))}
+          </ul>
+        </div>
+      );
+    }
+
+    if (id === "plan" && plan) {
+      return (
+        <div className={`${ui.sheet} ${ui.reveal}`}>
+          <ul className={styles.actions}>
+            {plan.actions.map((action) =>
+              action.kind === "agenda" ? (
+                <li key={action.title} className={styles.action}>
+                  <CalendarPlus aria-hidden="true" />
+                  <span>
+                    <span className={styles.actionWhat}>{action.title}</span>
+                    <span className={styles.actionWhere}>
+                      Rappel dans l’agenda, le {formatDay(action.day)}
+                    </span>
+                  </span>
+                </li>
+              ) : action.kind === "classement" ? (
+                <li key="classement" className={styles.action}>
+                  <FolderInput aria-hidden="true" />
+                  <span>
+                    <span className={styles.actionWhat}>Classer le papier</span>
+                    <span className={styles.actionWhere}>
+                      Dans « {action.folder} »
+                    </span>
+                  </span>
+                </li>
+              ) : (
+                <li key="archive" className={styles.action}>
+                  <Archive aria-hidden="true" />
+                  <span>
+                    <span className={styles.actionWhat}>
+                      Archiver sans suite
+                    </span>
+                    <span className={styles.actionWhere}>
+                      Aucun rappel, aucun paiement
+                    </span>
+                  </span>
+                </li>
+              ),
+            )}
+          </ul>
+          <div className={styles.planFoot}>
+            {sent ? (
+              <p className={styles.done}>
+                <Check aria-hidden="true" />
+                Validé par un humain, puis appliqué (simulé : rien n’a été
+                ajouté à un vrai agenda).
+              </p>
+            ) : (
+              <button
+                type="button"
+                className={`${ui.btn} ${ui.btnPrimary}`}
+                disabled={run.status !== "awaiting"}
+                onClick={onSend}
+              >
+                Valider et appliquer (simulé)
+              </button>
+            )}
+          </div>
+        </div>
+      );
+    }
 
     if (id === "extract" && extraction) {
       const urgency = URGENCY[extraction.request.urgency];
@@ -398,14 +527,21 @@ export function AgentPanel({
       </ol>
 
       {sent && agent.id === "devis" ? (
-        <div style={{ marginTop: 20 }}>
+        // The demo could stop at the sent quote: what follows is there for
+        // whoever wants to see the invoice, and stays folded otherwise.
+        <details className={`${styles.more} ${ui.reveal}`}>
+          <summary>
+            {run.outcome?.kind === "quote"
+              ? "Voir la suite : signature, facture, relances, paiement"
+              : "Voir la suite"}
+          </summary>
           <FollowUp
             run={run}
             sentOn={DEMO_TODAY}
             onSign={onSign}
             onPay={onPay}
           />
-        </div>
+        </details>
       ) : null}
 
       {sent && agent.id === "support" && run.decision ? (
