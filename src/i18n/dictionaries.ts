@@ -182,7 +182,8 @@ const fr: Dictionary = {
     switchLanguage: "English",
   },
   home: {
-    metaTitle: "Yann Nouve — Lead dev fullstack React/Node.js · Intégration IA",
+    metaTitle:
+      "Yann Nouve, lead développeur fullstack freelance en Île-de-France",
     metaDescription:
       "Lead développeur fullstack freelance en Île-de-France et à distance : sites, e-commerce, applications web et mobiles, intégration de l’IA dans vos outils.",
     headline: { name: "Yann Nouve,", role: "lead développeur fullstack." },
@@ -390,7 +391,7 @@ const en: Dictionary = {
   },
   home: {
     metaTitle:
-      "Yann Nouve — Lead full-stack developer React/Node.js · AI integration",
+      "Yann Nouve, freelance lead full-stack developer near Paris",
     metaDescription:
       "Freelance lead full-stack developer near Paris and remote: websites, e-commerce, web and mobile apps, AI integrated into your tools.",
     headline: { name: "Yann Nouve,", role: "lead full-stack developer." },
