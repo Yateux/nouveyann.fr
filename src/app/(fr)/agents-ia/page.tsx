@@ -11,7 +11,12 @@ import { ServiceVisual } from "@/components/sections/ServiceVisuals";
 import { AgentPreview } from "@/demo/components/AgentPreview";
 import theme from "@/demo/components/theme.module.css";
 import { AGENT_LIST, SURFACE_LABELS } from "@/demo/lib/agents";
-import { breadcrumbJsonLd } from "@/lib/jsonLd";
+import { AGENT_FAQ, OTHER_TASKS } from "@/demo/lib/offer";
+import {
+  agentsServiceJsonLd,
+  breadcrumbJsonLd,
+  faqJsonLd,
+} from "@/lib/jsonLd";
 import { calendlyHref } from "@/lib/links";
 import { agentsPath } from "@/i18n/config";
 
@@ -38,34 +43,6 @@ export const metadata: Metadata = {
     description: DESCRIPTION,
   },
 };
-
-/** Tasks an agent can take on, beyond the three shown. Examples, not a catalogue. */
-const OTHER_TASKS = [
-  {
-    name: "Relancer les factures impayées",
-    text: "Il repère les retards, adapte le ton à leur ancienneté et prépare chaque relance.",
-  },
-  {
-    name: "Trier les demandes entrantes",
-    text: "Il lit chaque demande, la qualifie et l’oriente vers la bonne personne, avec un résumé.",
-  },
-  {
-    name: "Saisir les factures fournisseurs",
-    text: "Il lit la facture, la rapproche du bon de commande et signale les écarts.",
-  },
-  {
-    name: "Chercher dans vos documents",
-    text: "Il répond aux questions de l’équipe à partir de vos procédures et de vos contrats, en citant la source.",
-  },
-  {
-    name: "Rédiger les comptes rendus",
-    text: "Il transforme une réunion en décisions, en tâches et en relances datées.",
-  },
-  {
-    name: "Suivre les papiers et les échéances",
-    text: "Il lit factures et avis d’échéance, note quoi payer et pour quand, et pose les rappels.",
-  },
-];
 
 const METHOD = [
   {
@@ -221,6 +198,29 @@ export default function AgentsPage() {
             ))}
           </ol>
         </section>
+
+        <section className="sec" aria-labelledby="faq-title">
+          <div className="grid gap-x-[clamp(24px,4vw,64px)] gap-y-8 min-[901px]:grid-cols-[minmax(0,4fr)_minmax(0,8fr)]">
+            <h2 id="faq-title" className="text-headline-md">
+              Questions fréquentes
+            </h2>
+            <dl>
+              {AGENT_FAQ.map((item) => (
+                <div
+                  key={item.question}
+                  className="border-t border-rule py-5 first:border-t-0 first:pt-0"
+                >
+                  <dt className="font-display text-[1.15rem] leading-[1.35] font-semibold">
+                    {item.question}
+                  </dt>
+                  <dd className="mt-1.5 max-w-[40rem] text-ink-muted">
+                    {item.answer}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </section>
       </Container>
 
       <CTA
@@ -229,6 +229,8 @@ export default function AgentsPage() {
         description="Trente minutes au téléphone, sans engagement : vous me décrivez la tâche, je vous dis si un agent peut la prendre en charge, et comment."
       />
 
+      <JsonLd data={agentsServiceJsonLd()} />
+      <JsonLd data={faqJsonLd(AGENT_FAQ)} />
       <JsonLd
         data={breadcrumbJsonLd([
           { name: "Accueil", path: "/" },

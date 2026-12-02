@@ -16,6 +16,7 @@ const EN_KEYWORDS = [
   "React freelance developer",
   "React Native freelance",
   "hire a freelance web developer",
+  "freelance AI integration developer",
 ];
 
 const FR_KEYWORDS = [
@@ -25,6 +26,8 @@ const FR_KEYWORDS = [
   "développeur React freelance",
   "freelance React Native",
   "création de site web freelance",
+  "intégration IA freelance",
+  "agent IA sur mesure",
 ];
 
 export function localeParams() {

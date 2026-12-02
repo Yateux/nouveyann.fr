@@ -217,7 +217,7 @@ const fr: Dictionary = {
   expertise: {
     metaTitle: "Expertise : sites web, e-commerce et applications",
     metaDescription:
-      "Sites web, boutiques e-commerce, applications web et mobiles, refonte et maintenance : ce que conçoit et développe Yann Nouve, développeur freelance.",
+      "Sites web, e-commerce, applications web et mobiles, intégration IA, refonte et maintenance : ce que conçoit et développe Yann Nouve, lead développeur fullstack freelance.",
     label: "Expertise",
     title: "Ce que je fais.",
     lead: "J’accompagne directement les entrepreneurs, les commerces et les entreprises dans la création de leurs produits digitaux : sites web, boutiques en ligne, applications web et mobiles.",
@@ -368,6 +368,7 @@ const fr: Dictionary = {
       "NestJS",
       "React Native",
       "intégration de LLM",
+      "agents IA",
     ],
   },
 };
@@ -424,7 +425,7 @@ const en: Dictionary = {
   expertise: {
     metaTitle: "Expertise: websites, online stores and apps",
     metaDescription:
-      "Websites, online stores, web and mobile apps, redesign and maintenance: what Yann Nouve, freelance full-stack developer near Paris, designs and builds.",
+      "Websites, online stores, web and mobile apps, AI integration, redesign and maintenance: what Yann Nouve, freelance lead full-stack developer near Paris, builds.",
     label: "Expertise",
     title: "What I do.",
     lead: "I work directly with founders, local businesses and companies on their digital products: websites, online stores, web and mobile applications.",
@@ -573,6 +574,7 @@ const en: Dictionary = {
       "NestJS",
       "React Native",
       "LLM integration",
+      "AI agents",
     ],
   },
 };

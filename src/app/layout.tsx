@@ -48,6 +48,8 @@ export const metadata: Metadata = {
     "développeur React freelance",
     "freelance React Native",
     "création de site web freelance",
+    "intégration IA freelance",
+    "agent IA sur mesure",
   ],
   alternates: {
     canonical: "/",
