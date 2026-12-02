@@ -192,7 +192,7 @@ const fr: Dictionary = {
     },
     lede: {
       strong: "Yann Nouve, lead développeur fullstack en freelance.",
-      rest: "Je conçois et je développe des sites, des boutiques en ligne et des applications sur mesure.",
+      rest: "Je conçois et je développe des sites, des boutiques en ligne et des applications sur mesure, et j’y intègre l’IA quand elle est utile.",
     },
     demo: {
       label: "Les étapes d’un projet",
@@ -399,7 +399,7 @@ const en: Dictionary = {
     },
     lede: {
       strong: "Yann Nouve, freelance lead full-stack developer.",
-      rest: "I design and build websites, online stores and custom applications.",
+      rest: "I design and build websites, online stores and custom applications, and I bring AI into them when it is useful.",
     },
     demo: {
       label: "The stages of a project",

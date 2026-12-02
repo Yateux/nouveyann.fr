@@ -32,7 +32,7 @@ export const services: Service[] = [
   {
     title: "Intégration IA",
     description:
-      "Un LLM branché dans vos outils : extraction, assistants, automatisation.",
+      "Automatiser des tâches et brancher l’IA dans vos outils : mails, documents, devis.",
     visual: "extract",
   },
   {

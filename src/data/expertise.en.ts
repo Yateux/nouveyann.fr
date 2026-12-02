@@ -18,7 +18,7 @@ const copy: Record<string, { title: string; description: string }> = {
   "Intégration IA": {
     title: "AI integration",
     description:
-      "An LLM wired into your tools: extraction, assistants, automation.",
+      "Automate tasks and wire AI into your tools: emails, documents, quotes.",
   },
   "Applications mobiles": {
     title: "Mobile apps",
