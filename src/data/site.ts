@@ -28,11 +28,6 @@ export const availability = {
     fr: "Disponible pour une mission freelance à partir de janvier 2027",
     en: "Available for a freelance engagement from January 2027",
   },
-  linkLabel: {
-    fr: "Voir mon profil Malt",
-    en: "View my Malt profile",
-  },
-  href: siteConfig.malt,
 } as const;
 
 export const externalLinks = [
