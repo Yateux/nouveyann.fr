@@ -1,0 +1,541 @@
+.stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+
+@media (min-width: 1100px) {
+  .stage {
+    grid-template-columns: minmax(0, 1fr) 360px;
+  }
+}
+
+/* ---------- A browser window on the shop ---------- */
+
+.browser {
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--surface);
+}
+
+.chrome {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--line);
+  background: var(--bg);
+}
+
+.dots {
+  display: flex;
+  gap: 6px;
+}
+
+.dots i {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--line);
+}
+
+.address {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  padding: 6px 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.address b {
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.site {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+@media (min-width: 760px) {
+  .site {
+    grid-template-columns: minmax(0, 1fr) 340px;
+  }
+}
+
+/* ---------- The shop page ---------- */
+
+.page {
+  min-width: 0;
+  scroll-margin-top: 64px;
+}
+
+.page:focus {
+  outline: none;
+}
+
+.shopBar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px 20px;
+  padding: 14px clamp(16px, 2.4vw, 24px);
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.shopName {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.shopNav {
+  display: flex;
+  gap: 16px;
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+.content {
+  padding: clamp(18px, 2.6vw, 28px) clamp(16px, 2.4vw, 24px);
+  animation: page 320ms ease-out both;
+}
+
+@keyframes page {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+.crumb {
+  margin-bottom: 8px;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.pageTitle {
+  font-size: clamp(1.4rem, 2.6vw, 1.8rem);
+  line-height: 1.2;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+
+.product {
+  display: grid;
+  gap: 20px;
+}
+
+@media (min-width: 520px) {
+  .product {
+    grid-template-columns: 150px minmax(0, 1fr);
+    align-items: start;
+  }
+}
+
+/* The lamp, drawn: a cable and a globe. Stands in for a product photo. */
+.lamp {
+  position: relative;
+  aspect-ratio: 1;
+  max-width: 150px;
+  border-radius: 12px;
+  background: var(--bg);
+}
+
+.lamp::before {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 2px;
+  height: 34%;
+  background: var(--muted);
+  content: "";
+}
+
+.lamp::after {
+  position: absolute;
+  top: 34%;
+  left: 50%;
+  width: 44%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--globe, #6b6660);
+  content: "";
+  transform: translateX(-50%);
+  transition: background-color 300ms ease;
+}
+
+.price {
+  margin: 6px 0 14px;
+  font-size: 1.15rem;
+  font-weight: 600;
+}
+
+.variants {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.variant {
+  padding: 6px 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.variant[data-on] {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--on-accent);
+}
+
+.list {
+  display: grid;
+  gap: 6px;
+  color: var(--muted);
+  font-size: 0.93rem;
+}
+
+.track {
+  display: grid;
+  gap: 0;
+  margin-top: 18px;
+}
+
+.trackStep {
+  position: relative;
+  display: grid;
+  grid-template-columns: 18px minmax(0, 1fr);
+  gap: 12px;
+  padding-bottom: 18px;
+}
+
+.trackStep:not(:last-child)::before {
+  position: absolute;
+  top: 18px;
+  bottom: 0;
+  left: 8px;
+  width: 2px;
+  background: var(--line);
+  content: "";
+}
+
+.trackDot {
+  width: 18px;
+  height: 18px;
+  margin-top: 3px;
+  border: 2px solid var(--line);
+  border-radius: 50%;
+  background: var(--surface);
+}
+
+.trackStep[data-state="done"] .trackDot {
+  border-color: var(--ink);
+  background: var(--ink);
+}
+
+.trackStep[data-state="late"] .trackDot {
+  border-color: var(--warn);
+  background: var(--warn-soft);
+}
+
+.trackWhat {
+  font-weight: 600;
+}
+
+.trackStep[data-state="late"] .trackWhat {
+  color: var(--warn);
+}
+
+.trackWhen {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.facts {
+  display: grid;
+  gap: 8px;
+  margin-top: 18px;
+}
+
+.fact {
+  display: grid;
+  grid-template-columns: 7rem minmax(0, 1fr);
+  gap: 10px;
+  font-size: 0.95rem;
+}
+
+.fact dt {
+  color: var(--muted);
+}
+
+/* ---------- The chat widget ---------- */
+
+.widget {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  border-top: 1px solid var(--line);
+  background: var(--bg);
+}
+
+@media (min-width: 760px) {
+  .widget {
+    border-top: 0;
+    border-left: 1px solid var(--line);
+  }
+}
+
+.widgetHead {
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr);
+  gap: 10px;
+  align-items: center;
+  padding: 12px 14px;
+  background: var(--ink);
+  color: var(--on-accent);
+}
+
+.widgetMark {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--on-accent);
+  color: var(--ink);
+}
+
+.widgetMark svg {
+  width: 18px;
+  height: 18px;
+}
+
+.widgetName {
+  font-weight: 650;
+  line-height: 1.3;
+}
+
+.widgetSub {
+  font-size: 0.82rem;
+  opacity: 0.8;
+}
+
+.messages {
+  display: flex;
+  /* A fixed height: the thread scrolls inside the widget, as a chat does,
+     and the questions below stay in reach. */
+  flex: none;
+  flex-direction: column;
+  gap: 10px;
+  height: 440px;
+  padding: 14px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.bubble {
+  max-width: 92%;
+  padding: 10px 13px;
+  border-radius: 14px;
+  font-size: 0.95rem;
+  line-height: 1.45;
+  animation: page 260ms ease-out both;
+}
+
+.fromAgent {
+  align-self: flex-start;
+  border: 1px solid var(--line);
+  border-bottom-left-radius: 4px;
+  background: var(--surface);
+}
+
+.fromVisitor {
+  align-self: flex-end;
+  border-bottom-right-radius: 4px;
+  background: var(--ink);
+  color: var(--on-accent);
+}
+
+.bubbleWho {
+  display: block;
+  margin-bottom: 2px;
+  font-size: 0.75rem;
+  font-weight: 650;
+  opacity: 0.75;
+}
+
+.bubbleActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.bubbleBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 0 12px;
+  border: 1px solid var(--ink);
+  border-radius: 999px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.bubbleBtn svg {
+  width: 14px;
+  height: 14px;
+}
+
+.bubbleBtnSolid {
+  background: var(--ink);
+  color: var(--on-accent);
+}
+
+.handoff {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+  color: var(--warn);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.handoff svg {
+  width: 14px;
+  height: 14px;
+}
+
+.typing {
+  display: inline-flex;
+  gap: 4px;
+  padding: 4px 0;
+}
+
+.typing i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--muted);
+  animation: typing 1s ease-in-out infinite;
+}
+
+.typing i:nth-child(2) {
+  animation-delay: 150ms;
+}
+
+.typing i:nth-child(3) {
+  animation-delay: 300ms;
+}
+
+@keyframes typing {
+  0%,
+  60%,
+  100% {
+    opacity: 0.3;
+    transform: translateY(0);
+  }
+
+  30% {
+    opacity: 1;
+    transform: translateY(-3px);
+  }
+}
+
+.ask {
+  display: grid;
+  gap: 8px;
+  padding: 12px 14px 14px;
+  border-top: 1px solid var(--line);
+}
+
+.askLabel {
+  color: var(--muted);
+  font-size: 0.82rem;
+  font-weight: 650;
+}
+
+.question {
+  display: block;
+  width: 100%;
+  padding: 9px 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  font-size: 0.9rem;
+  line-height: 1.4;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 150ms ease;
+}
+
+.question:hover:not(:disabled) {
+  border-color: var(--ink);
+}
+
+.question:disabled {
+  color: var(--muted);
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.questionWho {
+  display: block;
+  color: var(--muted);
+  font-size: 0.75rem;
+  font-weight: 650;
+}
+
+/* ---------- Under the hood ---------- */
+
+.hood {
+  padding: clamp(16px, 2.4vw, 22px);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--bg);
+}
+
+.hoodTitle {
+  font-size: 1.15rem;
+  line-height: 1.3;
+  font-weight: 600;
+}
+
+.hoodText {
+  margin: 4px 0 18px;
+  color: var(--muted);
+  font-size: 0.93rem;
+}
+
+.reset {
+  min-height: 36px;
+  margin-top: 14px;
+  color: var(--muted);
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.log {
+  margin-top: clamp(40px, 6vw, 72px);
+}

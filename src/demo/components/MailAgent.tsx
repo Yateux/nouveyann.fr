@@ -1,30 +1,21 @@
 "use client";
 
 import { useEffect, useMemo, useReducer, useRef } from "react";
-import Link from "next/link";
 import { AgentLog } from "@/demo/components/AgentLog";
+import { AgentTabs } from "@/demo/components/AgentTabs";
 import { AgentPanel } from "@/demo/components/AgentPanel";
 import { MailList } from "@/demo/components/MailList";
 import { simulatedDuration } from "@/demo/lib/agent";
-import {
-  AGENT_LIST,
-  AGENTS,
-  type Agent,
-  type AgentId,
-} from "@/demo/lib/agents";
-import { DemoPaperProvider, type PaperProvider } from "@/demo/lib/admin/provider";
-import { DEMO_TODAY } from "@/demo/lib/company";
+import { AGENTS, QUOTE_STEPS } from "@/demo/lib/agents";
+import { COMPANY, DEMO_TODAY } from "@/demo/lib/company";
+import { EMAILS } from "@/demo/lib/emails";
 import { formatDay } from "@/demo/lib/dates";
 import { DemoExtractionProvider } from "@/demo/lib/extraction/demoProvider";
 import type { ExtractionProvider } from "@/demo/lib/extraction/provider";
 import { initials } from "@/demo/lib/format";
-import {
-  DemoTriageProvider,
-  type TriageProvider,
-} from "@/demo/lib/support/provider";
 import { initialState, reducer } from "@/demo/lib/workspace";
 import type { Email } from "@/demo/lib/types";
-import styles from "./Workspace.module.css";
+import styles from "./MailAgent.module.css";
 import ui from "./ui.module.css";
 
 const wait = (ms: number) =>
@@ -32,21 +23,13 @@ const wait = (ms: number) =>
 
 const now = () => new Date().toLocaleTimeString("fr-FR");
 
-/** One agent on its inbox: open a mail, launch the agent, watch it work. */
-export function Workspace({ agentId }: { agentId: AgentId }) {
-  const [state, dispatch] = useReducer(reducer, agentId, initialState);
-  // The places an AI would be called, one per agent. Swap a provider for one
-  // that calls a model and the rest of the screen stays as it is.
-  const providers = useMemo<{
-    extraction: ExtractionProvider;
-    triage: TriageProvider;
-    paper: PaperProvider;
-  }>(
-    () => ({
-      extraction: new DemoExtractionProvider(),
-      triage: new DemoTriageProvider(),
-      paper: new DemoPaperProvider(),
-    }),
+/** The quote agent on its inbox: open a mail, launch the agent, watch it work. */
+export function MailAgent() {
+  const [state, dispatch] = useReducer(reducer, undefined, initialState);
+  // The one place an AI would be called. Swap the provider for one that
+  // calls a model and the rest of the screen stays as it is.
+  const provider = useMemo<ExtractionProvider>(
+    () => new DemoExtractionProvider(),
     [],
   );
   const reader = useRef<HTMLDivElement>(null);
@@ -61,25 +44,20 @@ export function Workspace({ agentId }: { agentId: AgentId }) {
     [],
   );
 
-  const agent = AGENTS[state.agent];
-  const email =
-    agent.emails.find((item) => item.id === state.selected) ??
-    agent.emails[0]!;
+  const agent = AGENTS.devis;
+  const email = EMAILS.find((item) => item.id === state.selected) ?? EMAILS[0]!;
   const run = state.runs[email.id]!;
 
-  async function launch(owner: Agent, target: Email) {
+  async function launch(target: Email) {
     const mine = generation.current;
     dispatch({ type: "start", emailId: target.id });
 
-    for (let index = 0; index < owner.steps.length; index++) {
-      const step = owner.steps[index]!;
+    for (let index = 0; index < QUOTE_STEPS.length; index++) {
       const duration = simulatedDuration(target.id, index);
-      const [extraction, triage, paper] = await Promise.all([
-        step.id === "extract"
-          ? providers.extraction.extract(target)
+      const [extraction] = await Promise.all([
+        QUOTE_STEPS[index]!.id === "extract"
+          ? provider.extract(target)
           : undefined,
-        step.id === "classify" ? providers.triage.triage(target) : undefined,
-        step.id === "parse" ? providers.paper.read(target) : undefined,
         wait(duration),
       ]);
       if (generation.current !== mine) return;
@@ -90,8 +68,6 @@ export function Workspace({ agentId }: { agentId: AgentId }) {
         duration,
         time: now(),
         extraction,
-        triage,
-        paper,
       });
     }
   }
@@ -110,33 +86,17 @@ export function Workspace({ agentId }: { agentId: AgentId }) {
     dispatch({ type: "reset" });
   }
 
-  const step = agent.steps[Math.min(run.done, agent.steps.length - 1)]!;
+  const step = QUOTE_STEPS[Math.min(run.done, QUOTE_STEPS.length - 1)]!;
   const announcement =
     run.status === "running"
-      ? `Étape ${Math.min(run.done + 1, agent.steps.length)} sur ${agent.steps.length} : ${step.label}`
+      ? `Étape ${Math.min(run.done + 1, QUOTE_STEPS.length)} sur ${QUOTE_STEPS.length} : ${step.label}`
       : run.status === "awaiting"
         ? "L’agent a terminé. Sa proposition attend votre validation."
         : "";
 
   return (
     <div>
-      <nav aria-label="Les agents de la démo" className={styles.agents}>
-        {AGENT_LIST.map((item) => (
-          <Link
-            key={item.id}
-            href={`/demo/${item.slug}`}
-            aria-current={item.id === agent.id ? "page" : undefined}
-            className={styles.agentTab}
-            // Changing agent keeps the reader where the mailbox is.
-            scroll={false}
-          >
-            <span className={styles.agentName}>{item.name}</span>
-            <span className={styles.agentFor}>
-              {item.company.name} · {item.company.activity.toLowerCase()}
-            </span>
-          </Link>
-        ))}
-      </nav>
+      <AgentTabs current={agent.id} />
 
       <div className={styles.app}>
         <div className={styles.bar}>
@@ -148,7 +108,7 @@ export function Workspace({ agentId }: { agentId: AgentId }) {
               <p className={styles.ownerName}>
                 {agent.company.name} ({agent.company.fictional})
               </p>
-              <p className={styles.ownerMail}>{agent.company.email}</p>
+              <p className={styles.ownerMail}>{COMPANY.email}</p>
             </div>
           </div>
           <button type="button" className={styles.reset} onClick={reset}>
@@ -161,11 +121,11 @@ export function Workspace({ agentId }: { agentId: AgentId }) {
             <h2 id="inbox-title" className={styles.listHead}>
               Boîte de réception
               <span className={styles.count}>
-                {agent.emails.length} messages
+                {EMAILS.length} messages
               </span>
             </h2>
             <MailList
-              emails={agent.emails}
+              emails={EMAILS}
               runs={state.runs}
               selected={email.id}
               onSelect={select}
@@ -192,7 +152,7 @@ export function Workspace({ agentId }: { agentId: AgentId }) {
                     </span>
                   </p>
                   <p className={styles.senderMeta}>
-                    à {agent.company.email} · {formatDay(DEMO_TODAY)},{" "}
+                    à {COMPANY.email} · {formatDay(DEMO_TODAY)},{" "}
                     {email.receivedAt}
                   </p>
                 </div>
@@ -206,16 +166,11 @@ export function Workspace({ agentId }: { agentId: AgentId }) {
 
             <AgentPanel
               key={email.id}
-              agent={agent}
               email={email}
               run={run}
               vatRate={state.vatRate}
-              sources={{
-                extraction: providers.extraction.name,
-                triage: providers.triage.name,
-                paper: providers.paper.name,
-              }}
-              onLaunch={() => launch(agent, email)}
+              source={provider.name}
+              onLaunch={() => launch(email)}
               onVat={(rate) => dispatch({ type: "vat", rate })}
               onEdit={(reply) =>
                 dispatch({ type: "edit", emailId: email.id, reply })

@@ -8,13 +8,13 @@ import { CTA } from "@/components/sections/CTA";
 import { DemoBadge } from "@/demo/components/DemoBadge";
 import { HowItWorks } from "@/demo/components/HowItWorks";
 import theme from "@/demo/components/theme.module.css";
-import { AGENT_LIST } from "@/demo/lib/agents";
+import { AGENT_LIST, SURFACE_LABELS } from "@/demo/lib/agents";
 import { breadcrumbJsonLd } from "@/lib/jsonLd";
 import { demoPath } from "@/i18n/config";
 
 const TITLE = "Démos : trois agents IA à essayer";
 const DESCRIPTION =
-  "Trois démos simulées d’agents IA : du mail au devis puis à la facture, le support client d’une boutique, les papiers et les échéances. Validation humaine, données fictives.";
+  "Trois démos simulées d’agents IA : par mail (devis puis facture), sur un site e-commerce (assistant de boutique) et à la voix (agenda). Données fictives.";
 
 // The demos exist in French only: no English alternate to announce.
 export const metadata: Metadata = {
@@ -41,7 +41,7 @@ export default function DemosPage() {
     <>
       <PageHeader
         title="Trois agents à essayer."
-        lead="Chacun travaille sur la boîte mail d’une entreprise fictive : il lit, prépare, puis s’arrête avant d’agir. C’est vous qui validez."
+        lead="Par mail, sur un site, à la voix : un agent se branche là où le travail se fait. Chacun prépare, propose, et s’arrête avant d’agir."
       />
 
       <Container className={theme.root}>
@@ -54,6 +54,7 @@ export default function DemosPage() {
               className="grid gap-x-[clamp(24px,4vw,64px)] gap-y-3 border-t border-rule py-[clamp(24px,3.5vw,40px)] min-[901px]:grid-cols-[minmax(0,4fr)_minmax(0,8fr)]"
             >
               <div className="flex min-w-0 flex-col gap-1">
+                <p className="tag">{SURFACE_LABELS[agent.surface]}</p>
                 <h2 className="text-headline-lg">{agent.name}</h2>
                 <p className="text-ink-muted">
                   {agent.company.name} ({agent.company.fictional}),{" "}
@@ -63,7 +64,8 @@ export default function DemosPage() {
               <div className="flex min-w-0 flex-col items-start gap-3">
                 <p className="max-w-[40rem] text-body-lg">{agent.page.lede}</p>
                 <p className="max-w-[40rem] text-ink-muted">
-                  Pour qui : {agent.audience.toLowerCase()}.
+                  Pour qui : {agent.audience.charAt(0).toLowerCase()}
+                  {agent.audience.slice(1)}.
                 </p>
                 <Link href={`${demoPath}/${agent.slug}`} className="go">
                   <span className="link-underline">

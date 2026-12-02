@@ -1,0 +1,71 @@
+/* ---------- Which agent ---------- */
+
+.agents {
+  display: grid;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+@media (min-width: 760px) {
+  .agents {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.agentTab {
+  display: grid;
+  gap: 2px;
+  padding: 14px 18px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface);
+  text-align: left;
+  transition:
+    background-color 180ms ease,
+    border-color 180ms ease,
+    color 180ms ease;
+}
+
+.agentTab:hover {
+  border-color: var(--ink);
+}
+
+.agentTab[aria-current="page"] {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--on-accent);
+}
+
+.agentName {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  line-height: 1.3;
+  font-weight: 600;
+}
+
+.agentSurface {
+  font-size: 0.78rem;
+  font-weight: 650;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  opacity: 0.75;
+}
+
+.agentFor {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.agentTab[aria-current="page"] .agentSurface {
+  font-size: 0.78rem;
+  font-weight: 650;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  opacity: 0.75;
+}
+
+.agentFor {
+  color: inherit;
+  opacity: 0.8;
+}
+

@@ -40,7 +40,7 @@ export function AgentLog({ entries }: { entries: LogEntry[] }) {
             <thead>
               <tr>
                 <th scope="col">Heure</th>
-                <th scope="col">Mail</th>
+                <th scope="col">Demande</th>
                 <th scope="col">Étape</th>
                 <th scope="col">Durée simulée</th>
               </tr>

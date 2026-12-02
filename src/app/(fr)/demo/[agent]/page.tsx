@@ -7,7 +7,9 @@ import { JsonLd } from "@/components/ui/JsonLd";
 import { CTA } from "@/components/sections/CTA";
 import { DemoBadge } from "@/demo/components/DemoBadge";
 import { HowItWorks } from "@/demo/components/HowItWorks";
-import { Workspace } from "@/demo/components/Workspace";
+import { MailAgent } from "@/demo/components/MailAgent";
+import { ShopAssistant } from "@/demo/components/ShopAssistant";
+import { VoiceAgenda } from "@/demo/components/VoiceAgenda";
 import theme from "@/demo/components/theme.module.css";
 import { AGENT_LIST, agentBySlug } from "@/demo/lib/agents";
 import { breadcrumbJsonLd } from "@/lib/jsonLd";
@@ -15,7 +17,7 @@ import { demoPath } from "@/i18n/config";
 
 type Params = { params: Promise<{ agent: string }> };
 
-// The three agents and nothing else: any other address is a 404.
+// The agents of the list and nothing else: any other address is a 404.
 export const dynamicParams = false;
 
 export function generateStaticParams() {
@@ -73,8 +75,13 @@ export default async function AgentDemoPage({ params }: Params) {
           </p>
         </header>
 
-        {/* Keyed by agent: going from one to the other starts a fresh inbox. */}
-        <Workspace key={agent.id} agentId={agent.id} />
+        {agent.surface === "mail" ? (
+          <MailAgent />
+        ) : agent.surface === "site" ? (
+          <ShopAssistant />
+        ) : (
+          <VoiceAgenda />
+        )}
 
         <div className="sec">
           <HowItWorks />

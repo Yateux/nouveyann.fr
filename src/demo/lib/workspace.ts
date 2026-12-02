@@ -1,21 +1,12 @@
 import { decide } from "@/demo/lib/agent";
-import { planPaper } from "@/demo/lib/admin/rules";
-import type { Paper, Plan } from "@/demo/lib/admin/types";
-import { AGENTS, agentOf, type AgentId } from "@/demo/lib/agents";
+import { AGENTS, QUOTE_STEPS } from "@/demo/lib/agents";
+import { EMAILS } from "@/demo/lib/emails";
 import { DEFAULT_VAT_RATE, DEMO_TODAY } from "@/demo/lib/company";
 import { yearOf } from "@/demo/lib/dates";
 import { buildInvoice } from "@/demo/lib/invoice";
 import { formatEuro } from "@/demo/lib/money";
 import { issueNumber, NO_DOCUMENTS, type Counters } from "@/demo/lib/numbering";
 import { draftReply } from "@/demo/lib/reply";
-import { findOrder } from "@/demo/lib/support/orders";
-import { draftSupportReply } from "@/demo/lib/support/reply";
-import { decideSupport } from "@/demo/lib/support/rules";
-import type {
-  Order,
-  SupportDecision,
-  Triage,
-} from "@/demo/lib/support/types";
 import type { Extraction, Invoice, Outcome } from "@/demo/lib/types";
 
 export type RunStatus =
@@ -35,17 +26,9 @@ export type Run = {
   done: number;
   durations: number[];
   reply?: string;
-  // The quote agent
   extraction?: Extraction;
   outcome?: Outcome;
   invoice?: Invoice;
-  // The support agent
-  triage?: Triage;
-  order?: Order;
-  decision?: SupportDecision;
-  // The paperwork agent
-  paper?: Paper;
-  plan?: Plan;
 };
 
 /** The label of a mail in the list, once the agent has touched it. */
@@ -58,9 +41,7 @@ export function statusLabel(run: Run): string | null {
     case "awaiting":
       return "À valider";
     case "sent":
-      if (run.outcome) return "Envoyé";
-      if (run.plan) return run.plan.actions.length > 1 ? "Classé" : "Archivé";
-      return run.decision?.escalated ? "Transmis" : "Répondu";
+      return "Envoyé";
     case "signed":
       return "Signé";
     case "paid":
@@ -80,7 +61,6 @@ export type LogEntry = {
 };
 
 export type State = {
-  agent: AgentId;
   selected: string;
   runs: Record<string, Run>;
   counters: Counters;
@@ -99,8 +79,6 @@ export type Action =
       duration: number;
       time: string;
       extraction?: Extraction;
-      triage?: Triage;
-      paper?: Paper;
     }
   | { type: "edit"; emailId: string; reply: string }
   | { type: "send"; emailId: string; time: string }
@@ -110,16 +88,13 @@ export type Action =
 
 const IDLE: Run = { status: "idle", opened: false, done: 0, durations: [] };
 
-/** One agent per page: its inbox, untouched, its first mail open. */
-export function initialState(agent: AgentId): State {
-  const emails = AGENTS[agent].emails;
-  const selected = emails[0]!.id;
+export function initialState(): State {
+  const selected = EMAILS[0]!.id;
   const runs: Record<string, Run> = {};
-  for (const email of emails) runs[email.id] = IDLE;
+  for (const email of EMAILS) runs[email.id] = IDLE;
   runs[selected] = { ...IDLE, opened: true };
 
   return {
-    agent,
     selected,
     runs,
     counters: NO_DOCUMENTS,
@@ -133,12 +108,11 @@ function withLog(
   emailId: string,
   entry: Omit<LogEntry, "id" | "subject" | "agent">,
 ): LogEntry[] {
-  const agent = agentOf(emailId);
   const subject =
-    agent.emails.find((email) => email.id === emailId)?.subject ?? emailId;
+    EMAILS.find((email) => email.id === emailId)?.subject ?? emailId;
   return [
     ...state.log,
-    { ...entry, id: state.log.length + 1, agent: agent.name, subject },
+    { ...entry, id: state.log.length + 1, agent: AGENTS.devis.name, subject },
   ];
 }
 
@@ -151,21 +125,11 @@ function stepDetail(run: Run, stepId: string): string | undefined {
       ? `${run.outcome.quote.number}, ${formatEuro(run.outcome.quote.totals.total)} TTC`
       : "sur visite, rendez-vous proposé";
   }
-  if (stepId === "classify" && run.triage) {
-    return `${run.triage.category}, confiance ${Math.round(run.triage.confidence * 100)} %`;
-  }
-  if (stepId === "parse" && run.paper) {
-    return `${run.paper.kind}, confiance ${Math.round(run.paper.confidence * 100)} %`;
-  }
-  if (stepId === "check" && run.plan) return run.plan.verdict.toLowerCase();
-  if (stepId === "lookup" && run.decision) {
-    return `${run.order?.number ?? "commande introuvable"} : ${run.decision.label.toLowerCase()}`;
-  }
   return undefined;
 }
 
 export function reducer(state: State, action: Action): State {
-  if (action.type === "reset") return initialState(state.agent);
+  if (action.type === "reset") return initialState();
   if (action.type === "vat") return { ...state, vatRate: action.rate };
 
   const run = state.runs[action.emailId];
@@ -187,7 +151,7 @@ export function reducer(state: State, action: Action): State {
     case "step": {
       // A step only counts in its turn: a late or repeated one is dropped.
       if (run.status !== "running" || run.done !== action.index) return state;
-      const step = agentOf(action.emailId).steps[action.index];
+      const step = QUOTE_STEPS[action.index];
       if (!step) return state;
 
       const next: Run = {
@@ -207,25 +171,8 @@ export function reducer(state: State, action: Action): State {
         next.outcome = decision.outcome;
         counters = decision.counters;
       }
-      if (step.id === "classify") next.triage = action.triage;
-      if (step.id === "lookup" && next.triage) {
-        next.order = findOrder(next.triage.orderNumber);
-        next.decision = decideSupport(next.triage, next.order, DEMO_TODAY);
-      }
-      if (step.id === "parse") next.paper = action.paper;
-      if (step.id === "check" && next.paper) {
-        next.plan = planPaper(next.paper, DEMO_TODAY);
-      }
-      if (step.id === "reply") {
-        if (next.extraction && next.outcome) {
-          next.reply = draftReply(next.extraction, next.outcome);
-        } else if (next.triage && next.decision) {
-          next.reply = draftSupportReply(
-            next.triage,
-            next.order,
-            next.decision,
-          );
-        }
+      if (step.id === "reply" && next.extraction && next.outcome) {
+        next.reply = draftReply(next.extraction, next.outcome);
       }
       if (step.id === "await") next.status = "awaiting";
 
@@ -251,11 +198,7 @@ export function reducer(state: State, action: Action): State {
         {
           log: withLog(state, action.emailId, {
             time: action.time,
-            label: run.plan
-              ? "Validation humaine : actions appliquées (simulé)"
-              : run.decision?.escalated
-                ? "Validation humaine : réponse envoyée, dossier transmis (simulé)"
-                : "Validation humaine : réponse envoyée (simulé)",
+            label: "Validation humaine : réponse envoyée (simulé)",
             duration: null,
           }),
         },
