@@ -1,86 +1,104 @@
+"use client";
+
+import { useId, useState } from "react";
+import { ChevronDown, ScrollText, UserCheck } from "lucide-react";
 import { formatDuration } from "@/demo/lib/format";
 import type { LogEntry } from "@/demo/lib/workspace";
 import styles from "./AgentLog.module.css";
 import ui from "./ui.module.css";
 
-/** Every step taken, when, and how long it pretended to take. */
+/**
+ * The log of the agent, behind a bar: closed, it says how many actions were
+ * recorded; open, it lists each one with its time and how long it took.
+ */
 export function AgentLog({ entries }: { entries: LogEntry[] }) {
+  const [open, setOpen] = useState(false);
+  const panel = useId();
+  const count = entries.length;
+
   return (
-    <section aria-labelledby="log-title">
-      <div className={ui.cardHead}>
-        <h2 id="log-title" className={styles.title}>
-          Journal de l’agent
-        </h2>
-        <p className={ui.hint}>
-          {entries.length === 0
-            ? "Vide pour l’instant"
-            : `${entries.length} ${entries.length > 1 ? "entrées" : "entrée"}`}
-        </p>
-      </div>
+    <section
+      className={styles.journal}
+      data-open={open ? "" : undefined}
+      aria-label="Journal de l’agent"
+    >
+      <button
+        type="button"
+        className={styles.bar}
+        aria-expanded={open}
+        aria-controls={panel}
+        onClick={() => setOpen((value) => !value)}
+      >
+        <span className={styles.icon} aria-hidden="true">
+          <ScrollText />
+          {count > 0 ? (
+            <span key={count} className={styles.count}>
+              {count}
+            </span>
+          ) : null}
+        </span>
+        <span>
+          <span className={styles.title}>Journal de l’agent</span>
+          <span className={styles.sub}>
+            {count === 0
+              ? "Tout ce que fait l’agent s’y inscrit, à la seconde près."
+              : `${count} ${count > 1 ? "actions tracées" : "action tracée"} : qui a fait quoi, et quand.`}
+          </span>
+        </span>
+        <span className={styles.toggle}>
+          {open ? "Masquer" : "Afficher"}
+          <ChevronDown aria-hidden="true" />
+        </span>
+      </button>
 
-      <p className={styles.about}>
-        Chaque action de l’agent est horodatée. En production, c’est cette
-        trace qui permet de vérifier après coup ce qu’il a fait, et pourquoi.
-      </p>
+      {open ? (
+        <div id={panel} className={styles.panel}>
+          <p className={styles.about}>
+            En production, cette trace sert à vérifier après coup ce que
+            l’agent a fait, et pourquoi : chaque étape y est, ainsi que
+            chacune de vos validations.
+          </p>
 
-      {entries.length === 0 ? (
-        <p className={ui.hint}>
-          Lancez un agent : ses étapes s’inscrivent ici au fur et à mesure.
-        </p>
-      ) : (
-        // A table wider than a phone scrolls sideways: it must be reachable
-        // with the keyboard to be scrolled.
-        <div
-          className={styles.scroll}
-          tabIndex={0}
-          role="region"
-          aria-labelledby="log-title"
-        >
-          <table className={styles.table}>
-            <thead>
-              <tr>
-                <th scope="col">Heure</th>
-                <th scope="col">Demande</th>
-                <th scope="col">Étape</th>
-                <th scope="col">Durée simulée</th>
-              </tr>
-            </thead>
-            <tbody>
-              {entries.map((entry) => (
-                <tr key={entry.id}>
-                  <td className={styles.time}>{entry.time}</td>
-                  <td className={styles.subject}>
-                    {entry.subject}
-                    <span className={styles.detail}>{entry.agent}</span>
-                  </td>
-                  <td>
-                    <span
-                      className={entry.duration === null ? styles.human : ""}
-                    >
-                      {entry.label}
-                    </span>
+          {count === 0 ? (
+            <p className={ui.hint} style={{ paddingBottom: 12 }}>
+              Rien pour l’instant : lancez l’agent, ses étapes s’inscriront
+              ici au fur et à mesure.
+            </p>
+          ) : (
+            <ol className={styles.entries}>
+              {entries.map((entry, index) => (
+                <li key={entry.id} className={styles.entry}>
+                  <span className={styles.time}>
+                    <span className={ui.srOnly}>À </span>
+                    {entry.time}
+                  </span>
+                  <span>
+                    <span className={styles.label}>{entry.label}</span>
                     {entry.detail ? (
                       <span className={styles.detail}>{entry.detail}</span>
                     ) : null}
-                  </td>
-                  <td className={styles.duration}>
-                    {entry.duration === null ? (
-                      <>
-                        <span aria-hidden="true">—</span>
-                        <span className={ui.srOnly}>
-                          Sans objet : action humaine
-                        </span>
-                      </>
-                    ) : (
-                      formatDuration(entry.duration)
+                    {/* What it was about, said once per run of entries. */}
+                    {entries[index - 1]?.subject === entry.subject ? null : (
+                      <span className={styles.detail}>« {entry.subject} »</span>
                     )}
-                  </td>
-                </tr>
+                  </span>
+                  {entry.duration === null ? (
+                    <span className={styles.human}>
+                      <UserCheck aria-hidden="true" />
+                      Humain
+                    </span>
+                  ) : (
+                    <span className={styles.duration}>
+                      <span className={ui.srOnly}>Durée simulée : </span>
+                      {formatDuration(entry.duration)}
+                    </span>
+                  )}
+                </li>
               ))}
-            </tbody>
-          </table>
+            </ol>
+          )}
         </div>
-      )}
+      ) : null}
     </section>
   );
 }

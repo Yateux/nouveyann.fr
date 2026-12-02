@@ -27,8 +27,8 @@ export type Agent = {
   /** The same, shorter, for the list of agents. */
   pitch: string;
   company: { name: string; fictional: string; activity: string };
-  /** What it would be plugged into at a customer's, in place of the demo data. */
-  plugs: string[];
+  /** What stands in the demo, and what takes its place at a customer's. */
+  atHome: { topic: string; demo: string; real: string }[];
   /** The title and the introduction of its page. */
   page: {
     title: string;
@@ -52,10 +52,27 @@ export const AGENTS: Record<AgentId, Agent> = {
       fictional: COMPANY.fictional,
       activity: "Artisan plombier",
     },
-    plugs: [
-      "Votre grille tarifaire et vos conditions, écrites dans le code",
-      "Votre messagerie : le brouillon arrive là où vous répondez déjà",
-      "Votre outil de devis et de facturation, pour ne rien ressaisir",
+    atHome: [
+      {
+        topic: "Les demandes",
+        demo: "Cinq mails écrits pour l’exemple",
+        real: "Votre messagerie : le brouillon arrive là où vous répondez déjà",
+      },
+      {
+        topic: "Les prix",
+        demo: "Une grille inventée",
+        real: "Votre grille tarifaire et vos conditions, écrites dans le code",
+      },
+      {
+        topic: "L’IA",
+        demo: "Simulée : des résultats préparés à l’avance",
+        real: "Un vrai modèle, qui lit chaque nouvelle demande",
+      },
+      {
+        topic: "La suite",
+        demo: "Un devis et une facture à l’écran",
+        real: "Votre outil de devis et de facturation, pour ne rien ressaisir",
+      },
     ],
     page: {
       title: "Du mail au devis, sans ressaisie.",
@@ -78,10 +95,27 @@ export const AGENTS: Record<AgentId, Agent> = {
       fictional: SHOP.fictional,
       activity: SHOP.activity,
     },
-    plugs: [
-      "Votre base de commandes et votre catalogue, en lecture",
-      "Vos règles : délais de retour, seuils, cas à transmettre à l’équipe",
-      "Votre boutique : Shopify, PrestaShop, WooCommerce ou site sur mesure",
+    atHome: [
+      {
+        topic: "La boutique",
+        demo: "Un site dessiné, six produits",
+        real: "Votre boutique : Shopify, PrestaShop, WooCommerce ou site sur mesure",
+      },
+      {
+        topic: "Les données",
+        demo: "Quatre commandes fictives",
+        real: "Vos commandes et votre catalogue, lus en temps réel",
+      },
+      {
+        topic: "L’IA",
+        demo: "Simulée : quatre questions prévues",
+        real: "Un vrai modèle, qui comprend les questions comme elles sont posées",
+      },
+      {
+        topic: "Les règles",
+        demo: "Un délai de retour et un seuil d’exemple",
+        real: "Vos conditions de vente, et les cas à transmettre à votre équipe",
+      },
     ],
     page: {
       title: "Sur votre site, il répond et il guide.",
@@ -104,10 +138,27 @@ export const AGENTS: Record<AgentId, Agent> = {
       fictional: PRACTICE.fictional,
       activity: PRACTICE.activity,
     },
-    plugs: [
-      "Votre agenda existant : Google Agenda, Outlook ou logiciel métier",
-      "Vos horaires, vos durées de séance, vos règles de réservation",
-      "Un écran de confirmation : rien n’est écrit sans votre accord",
+    atHome: [
+      {
+        topic: "L’agenda",
+        demo: "Une semaine fictive de quinze rendez-vous",
+        real: "Votre agenda : Google Agenda, Outlook ou logiciel métier",
+      },
+      {
+        topic: "La voix",
+        demo: "Simulée : quatre phrases prévues",
+        real: "Un vrai micro : vous parlez, il transcrit et comprend",
+      },
+      {
+        topic: "Les règles",
+        demo: "Des horaires et une pause d’exemple",
+        real: "Vos horaires, vos durées de séance, vos règles de réservation",
+      },
+      {
+        topic: "Les messages",
+        demo: "Des SMS annoncés, jamais envoyés",
+        real: "Les confirmations et les annulations envoyées à vos clients",
+      },
     ],
     page: {
       title: "Votre agenda, à la voix.",

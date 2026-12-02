@@ -455,5 +455,5 @@
 }
 
 .log {
-  margin-top: clamp(40px, 6vw, 72px);
+  margin-top: 16px;
 }

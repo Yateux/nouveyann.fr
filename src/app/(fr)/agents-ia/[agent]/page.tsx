@@ -83,37 +83,64 @@ export default async function AgentDemoPage({ params }: Params) {
           <VoiceAgenda />
         )}
 
-        <section className="sec" aria-labelledby="chez-vous-title">
-          <div className="grid gap-x-[clamp(24px,4vw,64px)] gap-y-5 min-[901px]:grid-cols-[minmax(0,4fr)_minmax(0,8fr)]">
-            <div className="flex flex-col items-start gap-3">
-              <h2 id="chez-vous-title" className="text-headline-lg">
-                Et chez vous ?
-              </h2>
-              <p className="text-ink-muted">
-                Cette démo tourne sur des données fictives. Chez vous, je
-                branche le même agent sur vos outils et vos règles.
-              </p>
-              <Link href={path("contact", "fr")} className="go">
-                <span className="link-underline">Parlons de votre cas</span>
-                <ArrowRight aria-hidden="true" className="ico" />
-              </Link>
-            </div>
-            <ul>
-              {agent.plugs.map((plug) => (
-                <li
-                  key={plug}
-                  className="border-t border-rule py-4 text-body-lg first:border-t-0 first:pt-0"
-                >
-                  {plug}
-                </li>
-              ))}
-            </ul>
-          </div>
-        </section>
-
         <div className="sec">
           <HowItWorks />
         </div>
+
+        <section className="sec" aria-labelledby="chez-vous-title">
+          <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-5">
+            <div className="flex flex-col gap-2.5">
+              <h2 id="chez-vous-title" className="text-headline-lg">
+                Et chez vous ?
+              </h2>
+              <p className="max-w-[34rem] text-body-lg text-ink-muted">
+                Ce que vous venez d’essayer tourne sur des données fictives.
+                Chez vous, je branche le même agent sur vos outils.
+              </p>
+            </div>
+            <Link href={path("contact", "fr")} className="btn btn-line">
+              Parlons de votre cas
+              <ArrowRight aria-hidden="true" className="ico" />
+            </Link>
+          </div>
+
+          {/* Row by row: what stands in the demo, what replaces it. */}
+          <div className="mt-[clamp(24px,3.5vw,40px)] overflow-hidden rounded-[20px] border border-line-strong">
+            <div
+              aria-hidden="true"
+              className="hidden grid-cols-[minmax(0,2.4fr)_minmax(0,4fr)_28px_minmax(0,5.6fr)] gap-x-5 border-b border-line-strong bg-soft px-[clamp(16px,2.4vw,28px)] py-3 text-[0.82rem] font-semibold tracking-[0.04em] text-ink-muted uppercase md:grid"
+            >
+              <span />
+              <span>Dans cette démo</span>
+              <span />
+              <span>Chez vous</span>
+            </div>
+            <dl>
+              {agent.atHome.map((row) => (
+                <div
+                  key={row.topic}
+                  className="grid items-baseline gap-x-5 gap-y-1.5 border-t border-rule px-[clamp(16px,2.4vw,28px)] py-[clamp(16px,2vw,22px)] first:border-t-0 md:grid-cols-[minmax(0,2.4fr)_minmax(0,4fr)_28px_minmax(0,5.6fr)]"
+                >
+                  <dt className="font-display text-[1.15rem] leading-[1.3] font-semibold">
+                    {row.topic}
+                  </dt>
+                  <dd className="text-ink-muted">
+                    <span className="sr-only">Dans cette démo : </span>
+                    {row.demo}
+                  </dd>
+                  <ArrowRight
+                    aria-hidden="true"
+                    className="size-[18px] self-center text-ink-muted max-md:hidden"
+                  />
+                  <dd className="text-body-lg font-medium">
+                    <span className="sr-only">Chez vous : </span>
+                    {row.real}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </section>
       </Container>
 
       <CTA
