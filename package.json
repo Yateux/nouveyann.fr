@@ -8,8 +8,8 @@
     "start": "next start",
     "lint": "eslint",
     "validate": "tsx scripts/validate-content.ts",
-    "prebuild": "npm run validate",
-    "check": "npm run validate && npm run security && tsc --noEmit && eslint .",
+    "prebuild": "pnpm run validate",
+    "check": "pnpm run validate && pnpm run security && tsc --noEmit && eslint .",
     "security": "tsx scripts/security-checks.ts",
     "screenshots": "tsx scripts/sync-screenshots.ts"
   },
@@ -28,8 +28,17 @@
     "@types/react-dom": "^19",
     "eslint": "^9",
     "eslint-config-next": "16.3.3",
+    "sharp": "0.35.4",
     "tailwindcss": "^4",
     "tsx": "^4.23.12",
     "typescript": "^5"
+  },
+  "packageManager": "pnpm@10.12.4",
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "esbuild",
+      "sharp",
+      "unrs-resolver"
+    ]
   }
 }

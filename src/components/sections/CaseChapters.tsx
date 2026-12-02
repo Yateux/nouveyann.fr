@@ -12,7 +12,12 @@ export function CaseChapters({
   chapters,
   label,
 }: {
-  chapters: { label: string; text: string }[];
+  chapters: {
+    label: string;
+    text?: string;
+    /** A chapter in several points, each under its own name. */
+    items?: { term: string; text: string }[];
+  }[];
   label: string;
 }) {
   const ref = useRef<HTMLDivElement>(null);
@@ -61,9 +66,21 @@ export function CaseChapters({
             <h2 className="mb-3.5 text-[clamp(1.5rem,2.6vw,2.1rem)] leading-[1.15] font-semibold tracking-[-0.02em]">
               {chapter.label}
             </h2>
-            <p className="max-w-[40rem] text-body-md text-ink-muted">
-              {chapter.text}
-            </p>
+            {chapter.text ? (
+              <p className="max-w-[40rem] text-body-md text-ink-muted">
+                {chapter.text}
+              </p>
+            ) : null}
+            {chapter.items ? (
+              <dl className="flex max-w-[40rem] flex-col gap-4 text-body-md">
+                {chapter.items.map((item) => (
+                  <div key={item.term} className="flex flex-col gap-1">
+                    <dt className="font-semibold">{item.term}</dt>
+                    <dd className="text-ink-muted">{item.text}</dd>
+                  </div>
+                ))}
+              </dl>
+            ) : null}
           </section>
         ))}
       </div>

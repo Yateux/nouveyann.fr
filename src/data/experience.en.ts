@@ -3,13 +3,14 @@ import { jobs } from "@/data/experience";
 
 const copy: Record<
   string,
-  { period: string; role: string; description: string }
+  { period: string; role: string; team?: string; description: string }
 > = {
-  "sept. 2023 → aujourd’hui": {
-    period: "Sept 2023 → today",
-    role: "Full-stack developer, React / Next.js",
+  "févr. 2023 → aujourd’hui": {
+    period: "Feb 2023 → today",
+    role: "Senior React / Next.js developer",
+    team: "AI platform team",
     description:
-      "Within the AI platform team: the interfaces of an internal MLOps platform for data scientists, with VS Code embedded in the browser, self-service LLM deployment, pipeline graphs and realtime log reading. Plus the documentation portal in Next.js and Strapi, versioned and searchable through Meilisearch.",
+      "The interfaces of the internal MLOps platform used by data scientists: self-service LLM deployment and management, VS Code embedded in the browser, pipelines shown as graphs, realtime logs. Plus the documentation platform in Next.js and Strapi: custom Strapi modules, several versions side by side, search with Meilisearch.",
   },
   "sept. 2022 → déc. 2022": {
     period: "Sept 2022 → Dec 2022",

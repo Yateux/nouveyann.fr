@@ -15,7 +15,7 @@ import { reducedMotion } from "@/lib/motion";
 
 export type ShowcaseItem = {
   title: string;
-  /** The name on its bar: short, so all six read alike. */
+  /** The name on its bar: short, so they all read alike. */
   tab: string;
   description: string;
   link: { href: string; label: string };

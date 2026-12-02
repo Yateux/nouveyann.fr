@@ -1,0 +1,109 @@
+/* The sheet sizes itself on the room it is given, not on the screen: it sits
+   in a reading pane that is narrow even on a wide display. */
+.frame {
+  container-type: inline-size;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
+}
+
+@container (min-width: 540px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.groupTitle {
+  font-family: var(--font-sans);
+  margin-bottom: 8px;
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 650;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.fields {
+  display: grid;
+  gap: 8px;
+}
+
+.field {
+  display: grid;
+  grid-template-columns: 6.2rem minmax(0, 1fr);
+  gap: 10px;
+}
+
+/* Too narrow for two columns of text: the name goes above its value. */
+@container (max-width: 380px) {
+  .field {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+
+  .field dt {
+    font-size: 0.82rem;
+  }
+}
+
+.field dt {
+  color: var(--muted);
+  font-size: 0.93rem;
+}
+
+.field dd {
+  overflow-wrap: anywhere;
+}
+
+.absent {
+  color: var(--warn);
+  font-style: italic;
+}
+
+.wide {
+  grid-column: 1 / -1;
+}
+
+.missing {
+  display: grid;
+  gap: 6px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: var(--warn-soft);
+  color: var(--warn);
+}
+
+.missing li {
+  display: grid;
+  grid-template-columns: 1.2em minmax(0, 1fr);
+}
+
+.confidence {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.track {
+  flex: 1;
+  max-width: 220px;
+  height: 8px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--line-soft);
+}
+
+.fill {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--accent);
+}
+
+.value {
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}

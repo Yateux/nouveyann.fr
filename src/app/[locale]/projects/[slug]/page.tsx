@@ -18,7 +18,12 @@ import { getProjectMedia } from "@/lib/media";
 import { breadcrumbJsonLd, creativeWorkJsonLd } from "@/lib/jsonLd";
 import { safeUrl } from "@/lib/safeUrl";
 import { getDictionary } from "@/i18n/dictionaries";
-import { getCategories, getNeighbours, getProject } from "@/i18n/getProjects";
+import {
+  getCategories,
+  getNeighbours,
+  getProject,
+  getVisibleFeature,
+} from "@/i18n/getProjects";
 import { path, projectPath } from "@/i18n/config";
 import { buildMetadata, resolveLocale } from "@/i18n/page";
 
@@ -87,6 +92,9 @@ export default async function ProjectPage({ params }: Params) {
     { term: t.caseStudy.facts.tech, value: project.tech.join(", ") },
   ];
 
+  // A feature chapter still in draft is absent from a build: see its type.
+  const feature = getVisibleFeature(project);
+
   const chapters = [
     { label: t.caseStudy.chapters.need, text: project.study.need },
     { label: t.caseStudy.chapters.solution, text: project.study.solution },
@@ -96,6 +104,21 @@ export default async function ProjectPage({ params }: Params) {
       text: project.study.development,
     },
     { label: t.caseStudy.chapters.result, text: project.study.result },
+    ...(feature
+      ? [
+          {
+            label: feature.draft
+              ? `${feature.title} (${t.caseStudy.feature.draft})`
+              : feature.title,
+            items: (
+              ["problem", "solution", "data", "stack", "result", "takeaway"] as const
+            ).map((key) => ({
+              term: t.caseStudy.feature[key],
+              text: feature[key],
+            })),
+          },
+        ]
+      : []),
   ];
 
   return (

@@ -15,7 +15,19 @@ export const siteConfig = {
   linkedin: "https://www.linkedin.com/in/nouve-yann/",
   malt: "https://www.malt.fr/profile/nouveyann",
   description:
-    "Développeur freelance en Île-de-France. Je conçois et développe sites web, boutiques e-commerce et applications sur mesure. Découvrez mes réalisations.",
+    "Lead développeur fullstack freelance en Île-de-France et à distance : sites, e-commerce, applications web et mobiles, intégration de l’IA dans vos outils.",
+} as const;
+
+/**
+ * The availability line of the hero and of the contact page. Set `enabled`
+ * to false to remove it from both.
+ */
+export const availability = {
+  enabled: true,
+  text: {
+    fr: "Disponible pour une mission freelance à partir de janvier 2027",
+    en: "Available for a freelance engagement from January 2027",
+  },
 } as const;
 
 export const externalLinks = [

@@ -111,7 +111,17 @@ export function ServiceRows({
                   <ArrowRight aria-hidden="true" className="ico" />
                 </Link>
               ) : (
-                conversations[(loop ?? 0) % conversations.length]
+                <>
+                  {service.demoHref ? (
+                    <Link href={service.demoHref} className="go">
+                      <span className="link-underline">
+                        {t.expertise.seeDemo}
+                      </span>
+                      <ArrowRight aria-hidden="true" className="ico" />
+                    </Link>
+                  ) : null}
+                  {conversations[(loop ?? 0) % conversations.length]}
+                </>
               )}
             </div>
 
@@ -158,7 +168,7 @@ export function ServiceRows({
                 ))}
               </ul>
             ) : (
-              <ServiceVisual order={loop ?? 0} locale={locale} />
+              <ServiceVisual kind={service.visual} locale={locale} />
             )}
           </Arm>
         );

@@ -1,0 +1,697 @@
+/* Two parts, kept well apart: what the customer sees, then what happens
+   behind it. Each opens with its own caption. */
+.caption {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 600;
+}
+
+.captionRank {
+  display: grid;
+  width: 26px;
+  height: 26px;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--on-accent);
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.captionHint {
+  color: var(--muted);
+  font-family: var(--font-sans);
+  font-size: 0.93rem;
+  font-weight: 400;
+}
+
+/* ---------- A browser window on the shop ---------- */
+
+.browser {
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--surface);
+}
+
+.chrome {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--line);
+  background: var(--bg);
+}
+
+.dots {
+  display: flex;
+  gap: 6px;
+}
+
+.dots i {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--line);
+}
+
+.address {
+  flex: 1;
+  min-width: 0;
+  max-width: 560px;
+  overflow: hidden;
+  padding: 7px 14px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.address b {
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.viewport {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+@media (min-width: 900px) {
+  .viewport {
+    grid-template-columns: minmax(0, 1fr) 400px;
+    min-height: 680px;
+  }
+}
+
+/* ---------- The shop page ---------- */
+
+.page {
+  min-width: 0;
+  scroll-margin-top: 64px;
+}
+
+.page:focus {
+  outline: none;
+}
+
+.shopBar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px 24px;
+  padding: 18px clamp(18px, 3vw, 32px);
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.shopName {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.shopNav {
+  display: flex;
+  gap: 20px;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.content {
+  padding: clamp(22px, 3vw, 36px) clamp(18px, 3vw, 32px);
+  animation: page 320ms ease-out both;
+}
+
+@keyframes page {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+.crumb {
+  margin-bottom: 8px;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.pageTitle {
+  font-size: clamp(1.5rem, 2.8vw, 2rem);
+  line-height: 1.2;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.filter {
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--on-accent);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(14px, 2vw, 22px);
+  margin-top: 22px;
+}
+
+@media (min-width: 560px) {
+  .grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.tile {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.art {
+  display: block;
+  width: 100%;
+  margin-bottom: 8px;
+  border-radius: 12px;
+  background: var(--bg);
+}
+
+.tileName {
+  font-weight: 650;
+}
+
+.tileMeta {
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+.tilePrice {
+  font-variant-numeric: tabular-nums;
+}
+
+.subTitle {
+  margin-top: 30px;
+  color: var(--muted);
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  font-weight: 650;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.dim {
+  opacity: 0.55;
+}
+
+.track {
+  display: grid;
+  margin-top: 22px;
+}
+
+.trackStep {
+  position: relative;
+  display: grid;
+  grid-template-columns: 18px minmax(0, 1fr);
+  gap: 14px;
+  padding-bottom: 22px;
+}
+
+.trackStep:not(:last-child)::before {
+  position: absolute;
+  top: 20px;
+  bottom: 0;
+  left: 8px;
+  width: 2px;
+  background: var(--line);
+  content: "";
+}
+
+.trackDot {
+  width: 18px;
+  height: 18px;
+  margin-top: 3px;
+  border: 2px solid var(--line);
+  border-radius: 50%;
+  background: var(--surface);
+}
+
+.trackStep[data-state="done"] .trackDot {
+  border-color: var(--ink);
+  background: var(--ink);
+}
+
+.trackStep[data-state="late"] .trackDot {
+  border-color: var(--warn);
+  background: var(--warn-soft);
+}
+
+.trackWhat {
+  font-weight: 600;
+}
+
+.trackStep[data-state="late"] .trackWhat {
+  color: var(--warn);
+}
+
+.trackWhen {
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.facts {
+  display: grid;
+  gap: 12px;
+  max-width: 34rem;
+  margin-top: 22px;
+}
+
+.fact {
+  display: grid;
+  grid-template-columns: 8rem minmax(0, 1fr);
+  gap: 12px;
+}
+
+.fact dt {
+  color: var(--muted);
+}
+
+/* ---------- The chat widget: a card floating over the page ---------- */
+
+.widget {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  margin: 0 12px 12px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--surface);
+  box-shadow: 0 14px 34px rgb(12 18 24 / 0.14);
+}
+
+@media (min-width: 900px) {
+  .widget {
+    align-self: end;
+    margin: 20px 20px 20px 0;
+  }
+}
+
+.widgetHead {
+  display: grid;
+  grid-template-columns: 38px minmax(0, 1fr);
+  gap: 12px;
+  align-items: center;
+  padding: 14px 16px;
+  background: var(--ink);
+  color: var(--on-accent);
+}
+
+.widgetMark {
+  display: grid;
+  width: 38px;
+  height: 38px;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--on-accent);
+  color: var(--ink);
+}
+
+.widgetMark svg {
+  width: 20px;
+  height: 20px;
+}
+
+.widgetName {
+  font-weight: 650;
+  line-height: 1.3;
+}
+
+.widgetSub {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.82rem;
+  opacity: 0.85;
+}
+
+.widgetSub i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--color-live);
+}
+
+.messages {
+  display: flex;
+  /* A fixed height: the thread scrolls inside the widget, as a chat does. */
+  flex: none;
+  flex-direction: column;
+  gap: 12px;
+  height: 400px;
+  padding: 16px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.bubble {
+  max-width: 88%;
+  padding: 11px 14px;
+  border-radius: 16px;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  animation: page 260ms ease-out both;
+}
+
+.fromAgent {
+  align-self: flex-start;
+  border-bottom-left-radius: 5px;
+  background: var(--bg);
+}
+
+.fromVisitor {
+  align-self: flex-end;
+  border-bottom-right-radius: 5px;
+  background: var(--ink);
+  color: var(--on-accent);
+}
+
+.bubbleWho {
+  display: block;
+  margin-bottom: 2px;
+  font-size: 0.75rem;
+  font-weight: 650;
+  opacity: 0.75;
+}
+
+.picks {
+  display: grid;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.pick {
+  display: grid;
+  grid-template-columns: 54px minmax(0, 1fr);
+  gap: 10px;
+  align-items: center;
+  padding: 8px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+}
+
+.pick .art {
+  margin: 0;
+  border-radius: 8px;
+}
+
+.bubbleActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.bubbleBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 38px;
+  padding: 0 14px;
+  border: 1px solid var(--ink);
+  border-radius: 999px;
+  background: var(--surface);
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.bubbleBtn svg {
+  width: 14px;
+  height: 14px;
+}
+
+.bubbleBtnSolid {
+  background: var(--ink);
+  color: var(--on-accent);
+}
+
+.handoff {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 10px;
+  color: var(--warn);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.handoff svg {
+  width: 14px;
+  height: 14px;
+}
+
+.typing {
+  display: inline-flex;
+  gap: 4px;
+  padding: 4px 0;
+}
+
+.typing i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--muted);
+  animation: typing 1s ease-in-out infinite;
+}
+
+.typing i:nth-child(2) {
+  animation-delay: 150ms;
+}
+
+.typing i:nth-child(3) {
+  animation-delay: 300ms;
+}
+
+@keyframes typing {
+  0%,
+  60%,
+  100% {
+    opacity: 0.3;
+    transform: translateY(0);
+  }
+
+  30% {
+    opacity: 1;
+    transform: translateY(-3px);
+  }
+}
+
+.composer {
+  display: grid;
+  gap: 10px;
+  padding: 12px 16px 16px;
+  border-top: 1px solid var(--line-soft);
+}
+
+.quick {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.quickBtn {
+  min-height: 36px;
+  padding: 0 13px;
+  border: 1px solid var(--ink);
+  border-radius: 999px;
+  font-size: 0.86rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background-color 150ms ease,
+    color 150ms ease;
+}
+
+.quickBtn:hover:not(:disabled) {
+  background: var(--ink);
+  color: var(--on-accent);
+}
+
+.quickBtn:disabled {
+  border-color: var(--line);
+  color: var(--muted);
+  cursor: not-allowed;
+}
+
+.input {
+  padding: 10px 14px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+/* ---------- Behind the answer ---------- */
+
+.behind {
+  margin-top: clamp(36px, 5vw, 60px);
+}
+
+.behindText {
+  max-width: 62ch;
+  margin-bottom: clamp(20px, 3vw, 28px);
+  color: var(--muted);
+}
+
+.pipeline {
+  display: grid;
+  gap: 22px;
+}
+
+@media (min-width: 900px) {
+  .pipeline {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: clamp(16px, 2vw, 28px);
+  }
+}
+
+.stage {
+  padding-top: 14px;
+  border-top: 2px solid var(--line);
+  transition: border-color 300ms ease;
+}
+
+.stage[data-state="done"],
+.stage[data-state="running"] {
+  border-top-color: var(--ink);
+}
+
+.stageHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  margin-bottom: 6px;
+}
+
+.stageRank {
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 0.82rem;
+}
+
+.stageName {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  line-height: 1.3;
+  font-weight: 600;
+}
+
+.stage[data-state="pending"] .stageName {
+  color: var(--muted);
+}
+
+.who {
+  padding: 2px 8px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--muted);
+  font-size: 0.72rem;
+  font-weight: 650;
+  letter-spacing: 0.03em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.whoAi {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--on-accent);
+}
+
+.stageExplain {
+  color: var(--muted);
+  font-size: 0.93rem;
+}
+
+.stageResult {
+  margin-top: 12px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--bg);
+  font-size: 0.93rem;
+  overflow-wrap: anywhere;
+  animation: page 280ms ease-out both;
+}
+
+.stageWait {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.spinner {
+  width: 14px;
+  height: 14px;
+  border: 2px solid var(--line);
+  border-top-color: var(--ink);
+  border-radius: 50%;
+  animation: spin 800ms linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.reset {
+  min-height: 36px;
+  margin-top: 20px;
+  color: var(--muted);
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.log {
+  margin-top: 16px;
+}
+
+/* On a phone the caption's hint goes under it instead of beside it. */
+@media (max-width: 640px) {
+  .caption {
+    flex-wrap: wrap;
+    gap: 2px 10px;
+  }
+
+  .captionHint {
+    flex-basis: 100%;
+  }
+}

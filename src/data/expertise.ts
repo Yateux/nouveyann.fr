@@ -1,10 +1,18 @@
+import { agentsPath } from "@/i18n/config";
+
 export type Service = {
   title: string;
   /** A shorter name, for labels with little room. Defaults to the title. */
   short?: string;
   description: string;
   exampleSlug?: string;
+  /** The animation of a service with no project to show. */
+  visual?: ServiceVisualKind;
+  /** A demo to try, on the site itself. */
+  demoHref?: string;
 };
+
+export type ServiceVisualKind = "flow" | "redesign" | "upkeep";
 
 export const services: Service[] = [
   {
@@ -26,6 +34,13 @@ export const services: Service[] = [
     exampleSlug: "wooskill",
   },
   {
+    title: "Intégration IA",
+    description:
+      "Automatiser des tâches et brancher l’IA dans vos outils : mails, documents, devis.",
+    visual: "flow",
+    demoHref: agentsPath,
+  },
+  {
     title: "Applications mobiles",
     short: "Apps mobiles",
     description:
@@ -36,11 +51,13 @@ export const services: Service[] = [
     title: "Refonte",
     description:
       "Moderniser un site existant : son image, sa vitesse, son expérience.",
+    visual: "redesign",
   },
   {
     title: "Maintenance",
     description:
       "Mises à jour, correctifs et évolutions une fois le site en ligne.",
+    visual: "upkeep",
   },
 ];
 

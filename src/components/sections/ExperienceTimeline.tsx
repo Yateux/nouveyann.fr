@@ -24,6 +24,14 @@ export function ExperienceTimeline({ jobs }: { jobs: Job[] }) {
             <div className="flex max-w-[40rem] flex-col gap-1">
               <h3 className="text-[1.35rem] leading-[1.25] font-semibold tracking-[-0.01em]">
                 {job.role}
+                {job.team ? (
+                  <>
+                    <span className="sr-only"> — </span>{" "}
+                    <span className="tag align-middle tracking-normal text-ink">
+                      {job.team}
+                    </span>
+                  </>
+                ) : null}
               </h3>
               {/* The employer is a name, in ink like the title; the
                   description is running text, in the same grey as everywhere

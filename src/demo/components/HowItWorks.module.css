@@ -1,0 +1,132 @@
+/* Who does what, as one line read from left to right: three points on a
+   rail, the same rail as everywhere else on the site. */
+.how {
+  padding: clamp(24px, 4vw, 48px);
+  border-radius: 20px;
+  background: var(--bg);
+}
+
+.title {
+  font-size: var(--text-headline-lg, 2rem);
+  line-height: 1.1;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.lead {
+  max-width: 52ch;
+  margin-top: 10px;
+  color: var(--muted);
+  font-size: 1.05rem;
+}
+
+.flow {
+  display: grid;
+  gap: 28px;
+  margin-top: clamp(28px, 4vw, 44px);
+}
+
+.node {
+  position: relative;
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr);
+  gap: 16px;
+}
+
+/* The rail to the next point: down on a phone, across on a wide screen. */
+.node:not(:last-child)::before {
+  position: absolute;
+  top: 54px;
+  bottom: -22px;
+  left: 23px;
+  width: 2px;
+  background: var(--line);
+  content: "";
+}
+
+.point {
+  position: relative;
+  display: grid;
+  width: 48px;
+  height: 48px;
+  place-items: center;
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--ink);
+}
+
+.point svg {
+  width: 22px;
+  height: 22px;
+}
+
+.node[data-who="ia"] .point {
+  background: var(--ink);
+  color: var(--on-accent);
+}
+
+.name {
+  font-size: 1.3rem;
+  line-height: 1.25;
+  font-weight: 600;
+}
+
+.text {
+  max-width: 34ch;
+  margin-top: 6px;
+  color: var(--muted);
+}
+
+@media (min-width: 820px) {
+  .flow {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(20px, 3vw, 40px);
+  }
+
+  .node {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+  }
+
+  .node:not(:last-child)::before {
+    top: 23px;
+    right: calc(-1 * clamp(20px, 3vw, 40px) + 6px);
+    bottom: auto;
+    left: 58px;
+    width: auto;
+    height: 2px;
+  }
+
+  /* The arrowhead at the end of each rail. */
+  .node:not(:last-child)::after {
+    position: absolute;
+    top: 19px;
+    right: calc(-1 * clamp(20px, 3vw, 40px) + 6px);
+    width: 8px;
+    height: 8px;
+    border-top: 2px solid var(--line);
+    border-right: 2px solid var(--line);
+    content: "";
+    transform: rotate(45deg);
+  }
+}
+
+.note {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  max-width: 62ch;
+  margin-top: clamp(24px, 3vw, 36px);
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.note svg {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin-top: 3px;
+}

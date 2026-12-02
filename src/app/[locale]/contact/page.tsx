@@ -4,6 +4,7 @@ import { ArrowRight } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { ContactForm } from "@/components/ui/ContactForm";
+import { Availability } from "@/components/ui/Availability";
 import { CopyButton } from "@/components/ui/CopyButton";
 import { NewTab } from "@/components/ui/NewTab";
 import { JsonLd } from "@/components/ui/JsonLd";
@@ -45,7 +46,9 @@ export default async function ContactPage({
 
   return (
     <>
-      <PageHeader title={t.contact.title} lead={t.contact.lead} />
+      <PageHeader title={t.contact.title} lead={t.contact.lead}>
+        <Availability locale={locale} style={step(2)} />
+      </PageHeader>
 
       <Container className="grid items-start gap-[clamp(32px,6vw,96px)] pt-[clamp(28px,4vw,56px)] min-[901px]:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)]">
         {/* The quick way in, as the one inverted block of the page: the call,

@@ -23,6 +23,9 @@ export const routes = {
   privacy: { fr: "/politique-de-confidentialite", en: "/en/privacy-policy" },
 } as const;
 
+/** The AI agents page and its demos. French only, so not in the table. */
+export const agentsPath = "/agents-ia";
+
 export type RouteKey = keyof typeof routes;
 
 export function path(key: RouteKey, locale: Locale): string {

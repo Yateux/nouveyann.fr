@@ -1,0 +1,177 @@
+.sheet {
+  padding: clamp(16px, 2.6vw, 28px);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+}
+
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px 24px;
+  padding-bottom: 16px;
+  border-bottom: 2px solid var(--ink);
+}
+
+.kind {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  line-height: 1.2;
+  font-weight: 700;
+}
+
+.number {
+  display: block;
+  margin-top: 2px;
+  font-family: var(--mono);
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.parties {
+  display: grid;
+  gap: 16px;
+  margin: 18px 0;
+}
+
+@media (min-width: 560px) {
+  .parties {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.partyLabel {
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 650;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.party {
+  font-size: 0.95rem;
+  overflow-wrap: anywhere;
+}
+
+.party strong {
+  display: block;
+  font-size: 1rem;
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 28px;
+  margin-bottom: 16px;
+  font-size: 0.95rem;
+}
+
+.meta div {
+  display: flex;
+  gap: 6px;
+}
+
+.meta dt {
+  color: var(--muted);
+}
+
+.meta dd {
+  font-weight: 600;
+}
+
+.scroll {
+  /* Positioned, so the visually hidden labels inside scroll with the table
+     instead of widening the page. */
+  position: relative;
+  overflow-x: auto;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+
+.table th,
+.table td {
+  padding: 9px 8px;
+  border-bottom: 1px solid var(--line-soft);
+  text-align: right;
+  vertical-align: top;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.table th:first-child,
+.table td:first-child {
+  padding-left: 0;
+  text-align: left;
+  white-space: normal;
+}
+
+.table th:last-child,
+.table td:last-child {
+  padding-right: 0;
+}
+
+.table thead th {
+  border-bottom-color: var(--line);
+  color: var(--muted);
+  font-size: 0.82rem;
+  font-weight: 650;
+}
+
+.table tbody th {
+  font-weight: 400;
+}
+
+.totals {
+  display: grid;
+  gap: 6px;
+  width: min(100%, 300px);
+  margin: 16px 0 0 auto;
+}
+
+.totals div {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  font-variant-numeric: tabular-nums;
+}
+
+.totals dt {
+  color: var(--muted);
+}
+
+.totals .grand {
+  margin-top: 4px;
+  padding-top: 10px;
+  border-top: 2px solid var(--ink);
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.totals .grand dt {
+  color: var(--ink);
+}
+
+.note {
+  margin-top: 16px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: var(--bg);
+  font-size: 0.93rem;
+}
+
+.mentions {
+  display: grid;
+  gap: 6px;
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line-soft);
+  color: var(--muted);
+  font-size: 0.84rem;
+  line-height: 1.5;
+}

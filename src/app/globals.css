@@ -903,8 +903,10 @@
   }
 
   .show-tabs {
+    /* One row, shared evenly, however many services there are. */
     display: grid;
-    grid-template-columns: repeat(6, minmax(0, 1fr));
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
     gap: 10px;
   }
 
@@ -1697,6 +1699,144 @@
     }
 
     94%,
+    100% {
+      opacity: 0;
+      transform: scale(0.6);
+    }
+  }
+
+  /* AI integration: what comes in on the left runs through one node and
+     lands in the tools on the right. No sheet here, unlike its neighbours:
+     the wiring is the picture. Drawn complete, the pulses travel over it. */
+  .fx-flow {
+    color: var(--color-deep);
+    font-size: clamp(0.68rem, 2.5cqw, 1.05rem);
+    line-height: 1;
+  }
+
+  .fx-wires {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    fill: none;
+    stroke-width: 0.35;
+  }
+
+  .fx-wire {
+    stroke: var(--color-paper-line);
+  }
+
+  .fx-pulse {
+    stroke: var(--color-deep);
+    stroke-width: 0.6;
+    stroke-dasharray: 12 112;
+    stroke-dashoffset: -100;
+    animation: fx-travel var(--fx-dur) var(--ease-in-out-strong) infinite;
+    animation-delay: calc(var(--i) * var(--fx-dur) * 0.1);
+  }
+
+  @keyframes fx-travel {
+    0% {
+      stroke-dashoffset: 12;
+    }
+
+    16%,
+    100% {
+      stroke-dashoffset: -100;
+    }
+  }
+
+  .fx-chip {
+    position: absolute;
+    top: var(--y);
+    display: flex;
+    align-items: center;
+    gap: 0.5em;
+    padding: 0.6em 0.9em;
+    background: #ffffff;
+    border: 1px solid var(--color-paper-line);
+    border-radius: 999px;
+    font-weight: 600;
+    white-space: nowrap;
+    transform: translateY(-50%);
+  }
+
+  .fx-chip svg {
+    width: 1.1em;
+    height: 1.1em;
+    color: var(--color-paper-ink);
+  }
+
+  .fx-in {
+    right: 63%;
+  }
+
+  .fx-out {
+    left: 69%;
+  }
+
+  .fx-hub {
+    position: absolute;
+    left: 53%;
+    top: 50%;
+    display: grid;
+    width: 14%;
+    aspect-ratio: 1;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--color-deep);
+    color: var(--color-chalk);
+    transform: translate(-50%, -50%);
+    animation: fx-think 2.2s ease-out infinite;
+  }
+
+  .fx-hub svg {
+    width: 46%;
+    height: 46%;
+  }
+
+  @keyframes fx-think {
+    0% {
+      box-shadow: 0 0 0 0 rgb(34 50 63 / 0.3);
+    }
+
+    100% {
+      box-shadow: 0 0 0 1.1em rgb(34 50 63 / 0);
+    }
+  }
+
+  .fx-out .fx-check {
+    position: absolute;
+    top: -0.55em;
+    right: -0.55em;
+    width: 1.35em;
+    height: 1.35em;
+    animation-name: fx-land;
+    animation-delay: 0s;
+  }
+
+  .fx-out .fx-check svg {
+    width: 0.8em;
+    height: 0.8em;
+    color: var(--color-deep);
+  }
+
+  /* The tick lands when the last pulse reaches the tools. */
+  @keyframes fx-land {
+    0%,
+    54% {
+      opacity: 0;
+      transform: scale(0.6);
+    }
+
+    60%,
+    90% {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    97%,
     100% {
       opacity: 0;
       transform: scale(0.6);

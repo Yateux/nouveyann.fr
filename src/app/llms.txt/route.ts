@@ -1,8 +1,11 @@
 import { siteConfig } from "@/data/site";
+import { services } from "@/data/expertise";
+import { AGENT_LIST, SURFACE_LABELS } from "@/demo/lib/agents";
+import { AGENT_FAQ, OTHER_TASKS } from "@/demo/lib/offer";
 import { projects, categories } from "@/data/projects";
 import { jobs } from "@/data/experience";
 import { getSkills } from "@/data/skills";
-import { path, projectPath } from "@/i18n/config";
+import { agentsPath, path, projectPath } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 
 export const dynamic = "force-static";
@@ -18,14 +21,38 @@ export function GET() {
     "## Pages",
     "",
     `- [Accueil](${url(path("home", "fr"))}) : présentation et sélection de projets`,
-    `- [Projets](${url(path("projects", "fr"))}) : les 12 réalisations, par catégorie`,
+    `- [Projets](${url(path("projects", "fr"))}) : les ${projects.length} réalisations, par catégorie`,
     `- [Expertise](${url(path("expertise", "fr"))}) : types de projets, méthode, technologies`,
     `- [À propos](${url(path("about", "fr"))}) : présentation, parcours, compétences`,
     `- [Contact](${url(path("contact", "fr"))}) : formulaire et réservation d'appel`,
+    `- [Agents IA](${url(agentsPath)}) : mise en place d’agents IA dans les outils d’une entreprise, avec trois démos à essayer`,
+    "",
+    "## Services",
+    "",
+    ...services.map((service) => `- ${service.title} : ${service.description}`),
+    "",
+    "## Agents IA",
+    "",
+    "Yann Nouve met en place des agents IA dans les outils d’une entreprise : messagerie, site, agenda. Le principe est toujours le même : l’IA comprend la demande, le code applique les règles et calcule ce qui doit être exact, un humain valide avant toute action.",
+    "",
+    "Trois démos à essayer. Elles sont simulées : entreprises et données fictives, aucune IA n’est appelée.",
+    "",
+    ...AGENT_LIST.map(
+      (a) =>
+        `- [${a.name}](${url(`${agentsPath}/${a.slug}`)}) (${SURFACE_LABELS[a.surface].toLowerCase()}) : ${a.role} Pour qui : ${a.audience.charAt(0).toLowerCase()}${a.audience.slice(1)}.`,
+    ),
+    "",
+    "Autres tâches qu’un agent peut prendre en charge :",
+    "",
+    ...OTHER_TASKS.map((task) => `- ${task.name} : ${task.text}`),
+    "",
+    "### Questions fréquentes",
+    "",
+    ...AGENT_FAQ.map((item) => `**${item.question}** ${item.answer}\n`),
     "",
     "## English",
     "",
-    "The same site exists in English, with the same projects and the same wording.",
+    "The same site exists in English, with the same projects and the same wording. The AI agents page and its demos are in French only.",
     "",
     `- [Home](${url(path("home", "en"))})`,
     `- [Work](${url(path("projects", "en"))})`,
@@ -48,7 +75,7 @@ export function GET() {
     "## Parcours",
     "",
     ...jobs.map(
-      (j) => `- ${j.period} : ${j.role}, ${j.company}. ${j.description}`,
+      (j) => `- ${j.period} : ${j.role}${j.team ? ` — ${j.team}` : ""}, ${j.company}. ${j.description}`,
     ),
     "",
     "## Contact",

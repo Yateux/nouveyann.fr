@@ -15,6 +15,11 @@ const copy: Record<string, { title: string; description: string }> = {
     title: "Web apps",
     description: "Internal tools, platforms, services built to measure.",
   },
+  "Intégration IA": {
+    title: "AI integration",
+    description:
+      "Automate tasks and wire AI into your tools: emails, documents, quotes.",
+  },
   "Applications mobiles": {
     title: "Mobile apps",
     description: "iOS and Android, notifications included, one codebase.",

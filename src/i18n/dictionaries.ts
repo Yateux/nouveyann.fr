@@ -48,9 +48,11 @@ export type Dictionary = {
     title: string;
     lead: string;
     seeProjects: (count: number) => string;
+    seeDemo: string;
     technologies: string;
     redesign: { before: string; after: string };
     maintenance: [string, string, string];
+    flow: { inputs: [string, string, string]; output: string };
   };
   projects: {
     metaTitle: string;
@@ -80,6 +82,15 @@ export type Dictionary = {
       design: string;
       development: string;
       result: string;
+    };
+    feature: {
+      problem: string;
+      solution: string;
+      data: string;
+      stack: string;
+      result: string;
+      takeaway: string;
+      draft: string;
     };
     gallery: (name: string) => string;
     views: { desktop: string; mobile: string };
@@ -150,7 +161,7 @@ export type Dictionary = {
     privacy: string;
   };
   skills: { label: string };
-  jsonLd: { jobTitle: string };
+  jsonLd: { jobTitle: string; knowsAbout: string[] };
 };
 
 const fr: Dictionary = {
@@ -171,9 +182,10 @@ const fr: Dictionary = {
     switchLanguage: "English",
   },
   home: {
-    metaTitle: "Yann Nouve, développeur web freelance en Île-de-France",
+    metaTitle:
+      "Yann Nouve, lead développeur fullstack freelance en Île-de-France",
     metaDescription:
-      "Développeur freelance en Île-de-France. Je conçois et développe sites web, boutiques e-commerce et applications sur mesure. Découvrez mes réalisations.",
+      "Lead développeur fullstack freelance en Île-de-France et à distance : sites, e-commerce, applications web et mobiles, intégration de l’IA dans vos outils.",
     headline: { name: "Yann Nouve,", role: "lead développeur fullstack." },
     title: {
       lead: "Du premier appel à la mise en ligne,",
@@ -181,7 +193,7 @@ const fr: Dictionary = {
     },
     lede: {
       strong: "Yann Nouve, lead développeur fullstack en freelance.",
-      rest: "Je conçois et je développe des sites, des boutiques en ligne et des applications sur mesure.",
+      rest: "Je conçois et je développe des sites, des boutiques en ligne et des applications sur mesure, et j’y intègre l’IA quand elle est utile.",
     },
     demo: {
       label: "Les étapes d’un projet",
@@ -205,15 +217,17 @@ const fr: Dictionary = {
   expertise: {
     metaTitle: "Expertise : sites web, e-commerce et applications",
     metaDescription:
-      "Sites web, boutiques e-commerce, applications web et mobiles, refonte et maintenance : ce que conçoit et développe Yann Nouve, développeur freelance.",
+      "Sites web, e-commerce, applications web et mobiles, intégration IA, refonte et maintenance : ce que conçoit et développe Yann Nouve, lead développeur fullstack freelance.",
     label: "Expertise",
     title: "Ce que je fais.",
     lead: "J’accompagne directement les entrepreneurs, les commerces et les entreprises dans la création de leurs produits digitaux : sites web, boutiques en ligne, applications web et mobiles.",
     seeProjects: (count) =>
       count > 1 ? `Voir les ${count} projets` : "Voir le projet",
+    seeDemo: "Voir des agents en démo",
     technologies: "Technologies",
     redesign: { before: "Avant", after: "Après" },
     maintenance: ["Mises à jour", "Correctifs", "Évolutions"],
+    flow: { inputs: ["Mails", "Documents", "Devis"], output: "Vos outils" },
   },
   projects: {
     metaTitle: "Projets",
@@ -244,6 +258,15 @@ const fr: Dictionary = {
       design: "Le design",
       development: "Le développement",
       result: "Le résultat",
+    },
+    feature: {
+      problem: "Problème",
+      solution: "Solution",
+      data: "Données",
+      stack: "Stack",
+      result: "Résultat",
+      takeaway: "Ce que j’en retiens",
+      draft: "brouillon",
     },
     gallery: (name) => `Galerie du projet ${name}`,
     views: { desktop: "vue sur ordinateur", mobile: "vue sur mobile" },
@@ -336,7 +359,18 @@ const fr: Dictionary = {
     privacy: "Politique de confidentialité",
   },
   skills: { label: "Compétences" },
-  jsonLd: { jobTitle: "Développeur freelance" },
+  jsonLd: {
+    jobTitle: "Lead développeur fullstack freelance",
+    knowsAbout: [
+      "React",
+      "Next.js",
+      "Node.js",
+      "NestJS",
+      "React Native",
+      "intégration de LLM",
+      "agents IA",
+    ],
+  },
 };
 
 const en: Dictionary = {
@@ -357,9 +391,10 @@ const en: Dictionary = {
     switchLanguage: "Français",
   },
   home: {
-    metaTitle: "Yann Nouve, freelance full-stack web developer in Paris",
+    metaTitle:
+      "Yann Nouve, freelance lead full-stack developer near Paris",
     metaDescription:
-      "Freelance web developer based near Paris, France. I design and build websites, online stores and custom applications, end to end. See the work.",
+      "Freelance lead full-stack developer near Paris and remote: websites, e-commerce, web and mobile apps, AI integrated into your tools.",
     headline: { name: "Yann Nouve,", role: "lead full-stack developer." },
     title: {
       lead: "From the first call to launch day,",
@@ -367,7 +402,7 @@ const en: Dictionary = {
     },
     lede: {
       strong: "Yann Nouve, freelance lead full-stack developer.",
-      rest: "I design and build websites, online stores and custom applications.",
+      rest: "I design and build websites, online stores and custom applications, and I bring AI into them when it is useful.",
     },
     demo: {
       label: "The stages of a project",
@@ -390,15 +425,17 @@ const en: Dictionary = {
   expertise: {
     metaTitle: "Expertise: websites, online stores and apps",
     metaDescription:
-      "Websites, online stores, web and mobile apps, redesign and maintenance: what Yann Nouve, freelance full-stack developer near Paris, designs and builds.",
+      "Websites, online stores, web and mobile apps, AI integration, redesign and maintenance: what Yann Nouve, freelance lead full-stack developer near Paris, builds.",
     label: "Expertise",
     title: "What I do.",
     lead: "I work directly with founders, local businesses and companies on their digital products: websites, online stores, web and mobile applications.",
     seeProjects: (count) =>
       count > 1 ? `See all ${count} projects` : "See the project",
+    seeDemo: "See agents in demo (in French)",
     technologies: "Stack",
     redesign: { before: "Before", after: "After" },
     maintenance: ["Updates", "Fixes", "New features"],
+    flow: { inputs: ["Emails", "Documents", "Quotes"], output: "Your tools" },
   },
   projects: {
     metaTitle: "Work",
@@ -429,6 +466,15 @@ const en: Dictionary = {
       design: "The design",
       development: "The build",
       result: "The outcome",
+    },
+    feature: {
+      problem: "Problem",
+      solution: "Solution",
+      data: "Data",
+      stack: "Stack",
+      result: "Result",
+      takeaway: "What I take from it",
+      draft: "draft",
     },
     gallery: (name) => `${name} project gallery`,
     views: { desktop: "desktop view", mobile: "mobile view" },
@@ -519,7 +565,18 @@ const en: Dictionary = {
     privacy: "Privacy policy",
   },
   skills: { label: "Skills" },
-  jsonLd: { jobTitle: "Freelance full-stack developer" },
+  jsonLd: {
+    jobTitle: "Freelance lead full-stack developer",
+    knowsAbout: [
+      "React",
+      "Next.js",
+      "Node.js",
+      "NestJS",
+      "React Native",
+      "LLM integration",
+      "AI agents",
+    ],
+  },
 };
 
 const dictionaries: Record<Locale, Dictionary> = { fr, en };

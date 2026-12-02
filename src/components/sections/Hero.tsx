@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { Container } from "@/components/ui/Container";
+import { Availability } from "@/components/ui/Availability";
 import { HeroDemo } from "@/components/demo/HeroDemo";
 import { defaultLocale, path, type Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
@@ -35,6 +36,8 @@ export function Hero({ locale = defaultLocale }: { locale?: Locale } = {}) {
               {t.getInTouch}
             </Link>
           </div>
+
+          <Availability locale={locale} />
         </div>
 
         <HeroDemo

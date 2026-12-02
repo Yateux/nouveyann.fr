@@ -1,5 +1,6 @@
 import type { CSSProperties } from "react";
-import { Check } from "lucide-react";
+import { Check, FileText, Mail, ReceiptText, Sparkles } from "lucide-react";
+import type { ServiceVisualKind } from "@/data/expertise";
 import { defaultLocale, type Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 
@@ -73,26 +74,106 @@ function MaintenanceVisual({
   );
 }
 
+/** The wires of the flow, in a 100 × 50 box: three in, one out. */
+const WIRES = [
+  "M37 11 C45 11 41 25 46 25",
+  "M37 25 L46 25",
+  "M37 39 C45 39 41 25 46 25",
+  "M60 25 L69 25",
+];
+
+const INPUT_ICONS = [Mail, FileText, ReceiptText];
+
 /**
- * The animation of a service that has no project to show, by its rank among
- * them: the redesign first, then maintenance. Used wherever the services are
- * listed, so each one looks the same everywhere.
+ * AI integration: mails, documents and quotes come in, run through one node
+ * and land in the customer's tools, ticked. Decorative, like the others.
+ */
+function FlowVisual({
+  inputs,
+  output,
+}: {
+  inputs: readonly string[];
+  output: string;
+}) {
+  return (
+    <div className="fx fx-flow" aria-hidden="true">
+      <svg
+        className="fx-wires"
+        viewBox="0 0 100 50"
+        preserveAspectRatio="none"
+      >
+        {WIRES.map((path) => (
+          <path key={path} className="fx-wire" d={path} />
+        ))}
+        {WIRES.map((path, index) => (
+          <path
+            key={path}
+            className="fx-pulse"
+            d={path}
+            pathLength={100}
+            // The three inputs leave one after the other; the output goes
+            // once they have all arrived.
+            style={delay(index === 3 ? 4 : index)}
+          />
+        ))}
+      </svg>
+
+      {inputs.map((input, index) => {
+        const Icon = INPUT_ICONS[index] ?? FileText;
+        return (
+          <span
+            key={input}
+            className="fx-chip fx-in"
+            style={{ "--y": `${22 + index * 28}%` } as CSSProperties}
+          >
+            <Icon />
+            {input}
+          </span>
+        );
+      })}
+
+      <span className="fx-hub">
+        <Sparkles />
+      </span>
+
+      <span
+        className="fx-chip fx-out"
+        style={{ "--y": "50%" } as CSSProperties}
+      >
+        {output}
+        <span className="fx-check">
+          <Check strokeWidth={3} />
+        </span>
+      </span>
+    </div>
+  );
+}
+
+/**
+ * The animation of a service that has no project to show, named by the
+ * service itself. Used wherever the services are listed, so each one looks
+ * the same everywhere.
  */
 export function ServiceVisual({
-  order,
+  kind = "redesign",
   locale = defaultLocale,
 }: {
-  order: number;
+  kind?: ServiceVisualKind;
   locale?: Locale;
 }) {
   const t = getDictionary(locale);
 
-  return order % 2 === 0 ? (
-    <RedesignVisual {...t.expertise.redesign} />
-  ) : (
-    <MaintenanceVisual
-      tasks={t.expertise.maintenance}
-      live={t.home.demo.live}
-    />
-  );
+  switch (kind) {
+    case "flow":
+      return <FlowVisual {...t.expertise.flow} />;
+    case "upkeep":
+      return (
+        <MaintenanceVisual
+          tasks={t.expertise.maintenance}
+          live={t.home.demo.live}
+        />
+      );
+    default:
+      return <RedesignVisual {...t.expertise.redesign} />;
+  }
 }

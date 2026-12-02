@@ -1,0 +1,88 @@
+/* The demo was built on its own small set of tokens. Here they take their
+   values from the site's, so it follows the site in both themes. */
+.root {
+  --bg: var(--color-soft);
+  --surface: var(--color-canvas);
+  --ink: var(--color-ink);
+  --muted: var(--color-ink-muted);
+  --line: var(--color-line-strong);
+  --line-soft: var(--color-rule);
+  --accent: var(--color-ink);
+  --accent-strong: var(--color-ink-hover);
+  --accent-soft: var(--color-soft);
+  --on-accent: var(--color-on-ink);
+  --ok: #17693c;
+  --ok-soft: #e3f3e9;
+  --warn: #8a4a00;
+  --warn-soft: #fff3de;
+  --radius: var(--radius-card, 12px);
+  --mono: var(--font-mono);
+}
+
+:global(:root[data-theme="dark"]) .root {
+  --ok: #7fd6a2;
+  --ok-soft: #12291c;
+  --warn: #f0b962;
+  --warn-soft: #2e2210;
+}
+
+.title {
+  font-size: clamp(1.3rem, 2.4vw, 1.7rem);
+  line-height: 1.2;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  margin-bottom: 10px;
+}
+
+.text {
+  max-width: 62ch;
+  color: var(--muted);
+}
+
+.steps {
+  display: grid;
+  gap: 24px;
+  margin-top: 28px;
+}
+
+@media (min-width: 720px) {
+  .steps {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(20px, 3vw, 40px);
+  }
+}
+
+.step {
+  padding-top: 16px;
+  border-top: 2px solid var(--ink);
+}
+
+.stepRank {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 0.82rem;
+}
+
+.stepWho {
+  display: block;
+  margin-bottom: 6px;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  line-height: 1.25;
+  font-weight: 600;
+}
+
+.stepWhat {
+  color: var(--muted);
+}
+
+.simulated {
+  max-width: 62ch;
+  margin-top: 28px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line-soft);
+  color: var(--muted);
+  font-size: 0.95rem;
+}

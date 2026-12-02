@@ -6,7 +6,8 @@ import { services } from "@/data/expertise";
 import { externalLinks, isPlaceholder, siteConfig } from "@/data/site";
 import { isComplete, jobs } from "@/data/experience";
 import { safeUrl } from "@/lib/safeUrl";
-import { untranslatedSlugs } from "@/i18n/getProjects";
+import { placeholdersIn, untranslatedSlugs } from "@/i18n/getProjects";
+import { projectsEn } from "@/data/projects.en";
 import { untranslatedJobs } from "@/data/experience.en";
 import { untranslatedServices } from "@/data/expertise.en";
 
@@ -57,6 +58,40 @@ for (const project of projects) {
 
   if (project.year !== undefined && !/^\d{4}$/.test(project.year)) {
     fail(`${where}: invalid year "${project.year}".`);
+  }
+}
+
+// A feature chapter is written ahead of its figures, with [placeholders]. It
+// may stay that way as a draft, never once published.
+for (const project of projects) {
+  const feature = project.feature;
+  if (!feature) continue;
+
+  const where = `project "${project.name}", feature chapter "${feature.title}"`;
+  const { published, ...french } = feature;
+  const english = projectsEn[project.slug]?.feature;
+  const left = [
+    ...new Set(
+      [...Object.values(french), ...Object.values(english ?? {})].flatMap(
+        placeholdersIn,
+      ),
+    ),
+  ];
+
+  if (!published) {
+    warn(`${where}: draft (published: false), left out of the build.`);
+    continue;
+  }
+
+  if (left.length > 0) {
+    fail(
+      `${where}: published while placeholder(s) remain: ${left.join(", ")}. ` +
+        `Replace them in src/data/projects.ts and src/data/projects.en.ts, ` +
+        `or set "published" back to false.`,
+    );
+  }
+  if (!english) {
+    fail(`${where}: published without its English copy in projects.en.ts.`);
   }
 }
 
