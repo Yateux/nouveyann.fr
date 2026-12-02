@@ -34,7 +34,7 @@ export const services: Service[] = [
     exampleSlug: "wooskill",
   },
   {
-    title: "Intégration IA",
+    title: "Agents IA",
     description:
       "Automatiser des tâches et brancher l’IA dans vos outils : mails, documents, devis.",
     visual: "flow",

@@ -27,7 +27,7 @@ export function Hero({ locale = defaultLocale }: { locale?: Locale } = {}) {
             {t.lede.rest}
           </p>
 
-          <div className="flex flex-wrap gap-3">
+          <div className="btn-row">
             <Link href={path("projects", locale)} className="btn btn-solid">
               {t.seeWork}
               <ArrowRight aria-hidden="true" className="ico" />

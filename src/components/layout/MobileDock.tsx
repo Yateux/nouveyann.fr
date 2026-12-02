@@ -3,14 +3,30 @@
 import { useEffect, useRef } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { House, Layers, LayoutGrid, Mail, UserRound } from "lucide-react";
-import { defaultLocale, path, type Locale, type RouteKey } from "@/i18n/config";
+import {
+  House,
+  Layers,
+  LayoutGrid,
+  Mail,
+  Sparkles,
+  UserRound,
+} from "lucide-react";
+import {
+  agentsPath,
+  defaultLocale,
+  path,
+  type Locale,
+  type RouteKey,
+} from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 
-const ITEMS: { route: RouteKey; icon: typeof House }[] = [
+type Item = { route: RouteKey | "agents"; icon: typeof House };
+
+const ITEMS: Item[] = [
   { route: "home", icon: House },
   { route: "projects", icon: LayoutGrid },
   { route: "expertise", icon: Layers },
+  { route: "agents", icon: Sparkles },
   { route: "about", icon: UserRound },
   { route: "contact", icon: Mail },
 ];
@@ -37,7 +53,13 @@ export function MobileDock({ locale = defaultLocale }: { locale?: Locale }) {
     expertise: t.expertise,
     about: t.about,
     contact: t.contact,
+    // Shorter than in the header: six entries share the bar.
+    agents: "Agents",
   };
+  // The agents pages exist in French only.
+  const items = ITEMS.filter(
+    (item) => item.route !== "agents" || locale === "fr",
+  );
 
   // Hide on the way down, show on the way up. Written straight to the DOM
   // from one frame per scroll: scrolling never re-renders anything.
@@ -99,8 +121,8 @@ export function MobileDock({ locale = defaultLocale }: { locale?: Locale }) {
   return (
     <nav ref={dockRef} aria-label={t.mainNavigation} className="dock">
       <span ref={pillRef} aria-hidden="true" className="dock-pill" />
-      {ITEMS.map(({ route, icon: Icon }) => {
-        const href = path(route, locale);
+      {items.map(({ route, icon: Icon }) => {
+        const href = route === "agents" ? agentsPath : path(route, locale);
         const active =
           route === "home"
             ? pathname === href

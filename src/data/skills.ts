@@ -13,7 +13,7 @@ const groups: Record<Locale, SkillGroup[]> = {
       text: "Node.js avec Fastify ou NestJS, PHP et Symfony avec API Platform, des API REST documentées sous Swagger. Strapi quand le contenu doit être édité par l’équipe elle-même, avec des modules et des plugins CKEditor sur mesure pour qu’une documentation se mette en page sans passer par un développeur. Sur Janaza Jamaa, c’est une API NestJS adossée à PostgreSQL et Redis qui porte la géolocalisation et l’envoi des notifications push.",
     },
     {
-      title: "Intégration IA",
+      title: "Agents IA",
       text: "Brancher un LLM dans un outil existant : extraction de données depuis des mails ou des documents, assistants, automatisation de tâches répétitives. Le modèle répond dans un format imposé (sortie structurée), le code valide ce qu’il renvoie et calcule ce qui doit être exact, et rien ne part sans validation humaine. Les données sensibles sont masquées avant l’appel, les coûts restent maîtrisés. Chez BNP Paribas Personal Finance, je développe les interfaces de la plateforme MLOps interne, où les data scientists déploient et gèrent leurs LLM en libre-service.",
     },
     {
@@ -47,7 +47,7 @@ const groups: Record<Locale, SkillGroup[]> = {
       text: "Node.js with Fastify or NestJS, PHP and Symfony with API Platform, REST APIs documented in Swagger. Strapi when content has to be edited by the team itself, with custom modules and CKEditor plugins so documentation can be laid out without a developer. On Janaza Jamaa, a NestJS API backed by PostgreSQL and Redis handles the geolocation and the push notifications.",
     },
     {
-      title: "AI integration",
+      title: "AI agents",
       text: "Wiring an LLM into an existing tool: data extraction from emails or documents, assistants, automation of repetitive tasks. The model answers in an enforced format (structured output), the code validates what it returns and computes whatever has to be exact, and nothing goes out without human validation. Sensitive data is masked before the call, and costs stay under control. At BNP Paribas Personal Finance, I build the interfaces of the internal MLOps platform, where data scientists deploy and manage their LLMs in self-service.",
     },
     {
