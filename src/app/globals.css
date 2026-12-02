@@ -1024,8 +1024,7 @@
   }
 
   .show .fx-page,
-  .show .fx-panel,
-  .show .fx-code {
+  .show .fx-panel {
     border: 1px solid var(--color-line);
   }
 
@@ -1749,113 +1748,6 @@
 
   .fx-msg i:nth-child(4) {
     width: 52%;
-  }
-
-  /* Takeover: a sheet of code, three lines of it mended one after the
-     other, each ticked when done. */
-  .fx-code {
-    position: absolute;
-    inset: 12% 14%;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    gap: 0.6em;
-    padding: 5% 7%;
-    background: #ffffff;
-    border-radius: 8px;
-    color: var(--color-deep);
-    font-size: clamp(0.72rem, 2.3cqw, 1rem);
-    line-height: 1;
-  }
-
-  .fx-code li {
-    display: flex;
-    align-items: center;
-    gap: 0.8em;
-    height: 1.2em;
-  }
-
-  .fx-ln {
-    display: block;
-    width: var(--w);
-    height: 0.4em;
-    margin-left: var(--in);
-    background: var(--color-sand);
-    border-radius: 999px;
-  }
-
-  .fx-flaw {
-    background: var(--color-deep);
-    animation: fx-mend var(--fx-dur) var(--ease-out-strong) infinite;
-    animation-delay: calc(var(--i) * var(--fx-dur) * 0.186);
-  }
-
-  @keyframes fx-mend {
-    0%,
-    15% {
-      background: var(--color-paper-line);
-    }
-
-    20%,
-    86% {
-      background: var(--color-deep);
-    }
-
-    94%,
-    100% {
-      background: var(--color-paper-line);
-    }
-  }
-
-  .fx-code .fx-check {
-    width: 1.2em;
-    height: 1.2em;
-  }
-
-  .fx-code .fx-check svg {
-    width: 0.7em;
-    height: 0.7em;
-  }
-
-  /* The label turns once the last line is mended, later than a redesign. */
-  .fx-fix .fx-before {
-    animation-name: fx-proto;
-  }
-
-  .fx-fix .fx-after {
-    animation-name: fx-prod;
-  }
-
-  @keyframes fx-proto {
-    0%,
-    58% {
-      opacity: 1;
-    }
-
-    64%,
-    92% {
-      opacity: 0;
-    }
-
-    100% {
-      opacity: 1;
-    }
-  }
-
-  @keyframes fx-prod {
-    0%,
-    58% {
-      opacity: 0;
-    }
-
-    64%,
-    92% {
-      opacity: 1;
-    }
-
-    100% {
-      opacity: 0;
-    }
   }
 
   .mq-track {

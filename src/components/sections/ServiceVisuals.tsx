@@ -106,57 +106,6 @@ function ExtractVisual({ fields }: { fields: readonly string[] }) {
   );
 }
 
-/** The lines of the code sheet: width, indent, and whether it gets mended. */
-const CODE_LINES: { width: string; indent: string; flaw?: number }[] = [
-  { width: "46%", indent: "0%" },
-  { width: "58%", indent: "8%", flaw: 0 },
-  { width: "34%", indent: "8%" },
-  { width: "50%", indent: "16%", flaw: 1 },
-  { width: "40%", indent: "8%", flaw: 2 },
-];
-
-/**
- * Takeover of an AI-built app: the code is already there, a few lines of it
- * are mended one after the other, and the prototype becomes production.
- */
-function TakeoverVisual({
-  before,
-  after,
-}: {
-  before: string;
-  after: string;
-}) {
-  return (
-    <div className="fx fx-fix" aria-hidden="true">
-      <span className="fx-tag">
-        <span className="fx-before">{before}</span>
-        <span className="fx-after">{after}</span>
-      </span>
-      <ul className="fx-code">
-        {CODE_LINES.map((line, index) => (
-          <li
-            key={index}
-            style={
-              {
-                "--i": line.flaw ?? 0,
-                "--w": line.width,
-                "--in": line.indent,
-              } as CSSProperties
-            }
-          >
-            <i className={line.flaw === undefined ? "fx-ln" : "fx-ln fx-flaw"} />
-            {line.flaw === undefined ? null : (
-              <span className="fx-check">
-                <Check strokeWidth={3} />
-              </span>
-            )}
-          </li>
-        ))}
-      </ul>
-    </div>
-  );
-}
-
 /**
  * The animation of a service that has no project to show, named by the
  * service itself. Used wherever the services are listed, so each one looks
@@ -174,8 +123,6 @@ export function ServiceVisual({
   switch (kind) {
     case "extract":
       return <ExtractVisual fields={t.expertise.extract} />;
-    case "takeover":
-      return <TakeoverVisual {...t.expertise.takeover} />;
     case "upkeep":
       return (
         <MaintenanceVisual

@@ -8,7 +8,7 @@ export type Service = {
   visual?: ServiceVisualKind;
 };
 
-export type ServiceVisualKind = "extract" | "takeover" | "redesign" | "upkeep";
+export type ServiceVisualKind = "extract" | "redesign" | "upkeep";
 
 export const services: Service[] = [
   {
@@ -34,13 +34,6 @@ export const services: Service[] = [
     description:
       "Un LLM branché dans vos outils : extraction, assistants, automatisation.",
     visual: "extract",
-  },
-  {
-    title: "Reprise d’app faite avec l’IA",
-    short: "Reprise d’app IA",
-    description:
-      "Votre app faite avec l’IA, auditée et rendue fiable en production.",
-    visual: "takeover",
   },
   {
     title: "Applications mobiles",
