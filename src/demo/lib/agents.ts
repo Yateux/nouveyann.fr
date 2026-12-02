@@ -77,14 +77,14 @@ export const AGENTS: Record<AgentId, Agent> = {
     plugs: [
       "Votre base de commandes et votre catalogue, en lecture",
       "Vos règles : délais de retour, seuils, cas à transmettre à l’équipe",
-      "Votre site, WooCommerce, Next.js ou autre : la fenêtre s’y intègre",
+      "Votre boutique : Shopify, PrestaShop, WooCommerce ou site sur mesure",
     ],
     page: {
       title: "Sur votre site, il répond et il guide.",
-      lede: "Un visiteur pose sa question dans la fenêtre de discussion. L’assistant retrouve sa commande dans la base, répond avec vos règles et l’amène sur la bonne page : suivi, retour, demande.",
+      lede: "« Où est ma commande ? », « Je cherche une lampe en laiton à moins de 100 € » : l’assistant cherche dans votre boutique, répond avec vos règles et amène le client sur la bonne page.",
       metaTitle: "Démo : assistant IA sur un site e-commerce",
       metaDescription:
-        "Démo simulée d’un assistant IA intégré à une boutique en ligne : suivi de commande, retour, question produit, passage à un humain. Données fictives.",
+        "Démo simulée d’un assistant IA intégré à une boutique en ligne (Shopify, PrestaShop, WooCommerce) : suivi de commande, retour, recherche de produit. Données fictives.",
     },
   },
   agenda: {

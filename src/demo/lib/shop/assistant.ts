@@ -1,26 +1,31 @@
 import { formatDay } from "@/demo/lib/dates";
 import { formatEuro } from "@/demo/lib/money";
-import { PRODUCT } from "@/demo/lib/shop/catalogue";
+import {
+  KIND_LABELS,
+  search,
+  type Criteria,
+  type Product,
+} from "@/demo/lib/shop/catalogue";
 import { POLICY, SHOP } from "@/demo/lib/support/company";
 import { findOrder } from "@/demo/lib/support/orders";
 import { decideSupport } from "@/demo/lib/support/rules";
 import type { SupportCategory } from "@/demo/lib/support/types";
 
-export type Intent = "suivi" | "retour" | "litige" | "produit";
+export type Intent = "suivi" | "retour" | "litige" | "recherche";
 
 export const INTENT_LABELS: Record<Intent, string> = {
   suivi: "Suivi de commande",
   retour: "Demande de retour",
   litige: "Produit endommagé",
-  produit: "Question sur un produit",
+  recherche: "Recherche d’un produit",
 };
 
 /** What is understood from one sentence typed in the widget. */
 export type Understanding = {
   intent: Intent;
   orderNumber: string | null;
-  /** What is asked about, for a product question. */
-  topic: string | null;
+  /** What is looked for, for a product search. */
+  criteria: Criteria | null;
   /** Between 0 and 1. */
   confidence: number;
 };
@@ -28,6 +33,8 @@ export type Understanding = {
 /** A question a visitor can ask in the demo, with what the AI makes of it. */
 export type Question = {
   id: string;
+  /** The few words on its button in the widget. */
+  short: string;
   /** Who is asking: the demo plays a different customer each time. */
   who: string;
   text: string;
@@ -41,61 +48,68 @@ export type Question = {
 export const QUESTIONS: Question[] = [
   {
     id: "suivi",
+    short: "Où est ma commande ?",
     who: "Thomas",
     text: "Où en est ma commande LUM-10418 ? Elle devait arriver le 6 janvier.",
     understanding: {
       intent: "suivi",
       orderNumber: "LUM-10418",
-      topic: null,
+      criteria: null,
       confidence: 0.96,
     },
   },
   {
     id: "retour",
+    short: "Retourner un article",
     who: "Inès",
     text: "Je voudrais retourner la suspension de ma commande LUM-10436, elle est trop sombre.",
     understanding: {
       intent: "retour",
       orderNumber: "LUM-10436",
-      topic: null,
+      criteria: null,
       confidence: 0.94,
     },
   },
   {
     id: "casse",
+    short: "Produit reçu cassé",
     who: "Bruno",
     text: "Mon lampadaire est arrivé cassé, je veux être remboursé. Commande LUM-10440.",
     understanding: {
       intent: "litige",
       orderNumber: "LUM-10440",
-      topic: null,
+      criteria: null,
       confidence: 0.92,
     },
   },
   {
-    id: "produit",
-    who: "Un visiteur",
-    text: "La suspension Orbe existe-t-elle en verre clair ?",
+    id: "recherche",
+    short: "Chercher un produit",
+    who: "Une visiteuse",
+    text: "Je cherche une lampe de chevet en laiton, à moins de 100 euros.",
     understanding: {
-      intent: "produit",
+      intent: "recherche",
       orderNumber: null,
-      topic: "Suspension Orbe, verre clair",
-      confidence: 0.9,
+      criteria: { kind: "poser", material: "Laiton", maxPrice: 10_000 },
+      confidence: 0.91,
     },
   },
 ];
 
 /** A page of the shop the assistant can send the visitor to. */
 export type ShopPage =
-  | { kind: "produit"; variant: string }
+  | { kind: "accueil" }
+  | { kind: "recherche"; criteria: Criteria }
   | { kind: "suivi"; order: string }
   | { kind: "retour"; order: string }
   | { kind: "demande"; order: string };
 
 export function pagePath(page: ShopPage): string {
   switch (page.kind) {
-    case "produit":
-      return "/luminaires/suspension-orbe";
+    case "accueil":
+      return "/luminaires";
+    case "recherche":
+      return `/luminaires?type=${page.criteria.kind ?? "tous"}&matiere=${(page.criteria.material ?? "toutes").toLowerCase()}&prix-max=${page.criteria.maxPrice === null ? "" : page.criteria.maxPrice / 100}`;
     case "suivi":
       return `/compte/commandes/${page.order}`;
     case "retour":
@@ -105,7 +119,18 @@ export function pagePath(page: ShopPage): string {
   }
 }
 
-export const HOME_PAGE: ShopPage = { kind: "produit", variant: PRODUCT.variants[0] };
+export const HOME_PAGE: ShopPage = { kind: "accueil" };
+
+/** The criteria of a search, as the filters a shop would show. */
+export function criteriaLabels(criteria: Criteria): string[] {
+  return [
+    ...(criteria.kind ? [KIND_LABELS[criteria.kind]] : []),
+    ...(criteria.material ? [criteria.material] : []),
+    ...(criteria.maxPrice === null
+      ? []
+      : [`Moins de ${(criteria.maxPrice / 100).toLocaleString("fr-FR")} €`]),
+  ];
+}
 
 /** What the assistant answers, and what it may do next. */
 export type Answer = {
@@ -114,6 +139,8 @@ export type Answer = {
   /** The rule that applies, in one sentence. */
   rule: string;
   text: string;
+  /** Products shown under the answer, for a search. */
+  products?: Product[];
   /** A page to open for the visitor. */
   link?: { label: string; page: ShopPage };
   /** Something that changes the order: never done without a click. */
@@ -121,7 +148,7 @@ export type Answer = {
   escalated: boolean;
 };
 
-const CATEGORY: Record<Exclude<Intent, "produit">, SupportCategory> = {
+const CATEGORY: Record<Exclude<Intent, "recherche">, SupportCategory> = {
   suivi: "livraison",
   retour: "retour",
   litige: "litige",
@@ -133,15 +160,30 @@ const CATEGORY: Record<Exclude<Intent, "produit">, SupportCategory> = {
  * visitor wants.
  */
 export function answer(understanding: Understanding, today: string): Answer {
-  if (understanding.intent === "produit") {
-    const variants = PRODUCT.variants.map((v) => v.toLowerCase());
+  if (understanding.intent === "recherche") {
+    const criteria = understanding.criteria ?? {
+      kind: null,
+      material: null,
+      maxPrice: null,
+    };
+    const { matches, near } = search(criteria);
+    const filters = criteriaLabels(criteria).join(", ").toLowerCase();
+    const aside =
+      near.length > 0
+        ? ` ${near[0]!.name} correspond aussi, mais à ${formatEuro(near[0]!.price)} : au-dessus de votre budget.`
+        : "";
+
     return {
-      found: `Fiche produit « ${PRODUCT.name} » : ${PRODUCT.variants.length} finitions au catalogue, ${variants.join(" et ")}.`,
-      rule: "L’assistant ne répond qu’avec ce qui figure au catalogue : il n’invente pas une finition.",
-      text: `La suspension Orbe existe en ${variants.join(" et en ")}. Elle n’est pas proposée en verre clair. La version ambrée est la plus lumineuse des deux.`,
+      found: `Catalogue filtré sur ${filters} : ${matches.length} produit${matches.length > 1 ? "s" : ""} dans le budget, ${near.length} au-dessus.`,
+      rule: "L’assistant ne propose que ce qui est au catalogue et dans le budget ; ce qui le dépasse est dit comme tel.",
+      text:
+        matches.length > 0
+          ? `J’ai ${matches.length > 1 ? `${matches.length} lampes` : "une lampe"} qui correspond${matches.length > 1 ? "ent" : ""} : ${matches.map((p) => `${p.name}, ${formatEuro(p.price)}`).join(" ; ")}.${aside}`
+          : `Je n’ai rien qui corresponde exactement.${aside}`,
+      products: matches,
       link: {
-        label: "Voir la version verre ambré",
-        page: { kind: "produit", variant: PRODUCT.variants[1] },
+        label: "Voir la sélection",
+        page: { kind: "recherche", criteria },
       },
       escalated: false,
     };
